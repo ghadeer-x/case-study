@@ -1,0 +1,59 @@
+# Contacts Blueprint: one contact for each party, and the contact points of each contact.
+format: 1
+blueprint: contacts
+objects:
+  contact:
+    relationships:
+      party:
+        target_interface: party
+        cardinality: one_to_one
+    properties:
+      nickname: {type: text, optional: true, pii: person}
+      personal_relationship: {type: text, optional: true, pii: sensitive_field}
+      favorite: {type: boolean, default: false}
+      note: {type: text, optional: true, pii: sensitive_field}
+    actions:
+      add_contact:
+        from: new
+        writes: [party, nickname, personal_relationship, favorite, note]
+      edit_contact:
+        writes: [nickname, personal_relationship, favorite, note]
+
+  contact_point:
+    properties:
+      kind:
+        type: choice
+        choices:
+          email_address: {}
+          phone_number: {}
+          website: {}
+          social_profile: {}
+      channels:
+        type: choice
+        many: true
+        optional: true
+        choices:
+          voice_call: {}
+          sms: {}
+          whatsapp: {}
+          email: {}
+          direct_message: {}
+          web: {}
+      value: {type: text, optional: true, pii: sensitive_field}
+    relationships:
+      contact:
+        target: contact
+        cardinality: many_to_one
+        inverse: contact_points
+    actions:
+      add_contact_point:
+        from: new
+        writes: [contact, kind, value, channels]
+      edit_contact_point:
+        writes: [value, channels]
+
+roles:
+  reader:
+    permissions: [read]
+  editor:
+    permissions: [read, add_contact, edit_contact, add_contact_point, edit_contact_point]

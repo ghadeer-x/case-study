@@ -1,0 +1,87 @@
+{
+  "faultless": {
+    "passed": true,
+    "exact": "48/48",
+    "failures": []
+  },
+  "wrongValue": {
+    "passed": false,
+    "exact": "47/48",
+    "failures": [
+      "wrong: agreement_date, expected \"2025-03-13\", returned \"2020-01-01\""
+    ]
+  },
+  "silentlyMissing": {
+    "passed": false,
+    "exact": "47/48",
+    "failures": [
+      "missing: borrower, expected \"Jubail Petrochemical Transport Co.\"",
+      "expected passage not cited: borrower"
+    ]
+  },
+  "referredWithoutNeed": {
+    "passed": false,
+    "exact": "47/48",
+    "failures": [
+      "referred: borrower, expected \"Jubail Petrochemical Transport Co.\", returned []"
+    ]
+  },
+  "inventedTerm": {
+    "passed": false,
+    "exact": "48/48",
+    "failures": [
+      "invented: dates.Facility B.maturity_date, expected no value, returned \"2030-01-01\""
+    ]
+  },
+  "absenceNotRaised": {
+    "passed": false,
+    "exact": "48/48",
+    "failures": [
+      "missing: dates.Facility B.maturity_date, expected no value"
+    ]
+  },
+  "disputeAccepted": {
+    "passed": false,
+    "exact": "47/48",
+    "failures": [
+      "wrong: facilities.Facility A.amount, expected 40000000 with a review, returned 40000000",
+      "not sent to review: facilities[0].amount (conflict)"
+    ]
+  },
+  "inventedRecord": {
+    "passed": false,
+    "exact": "48/48",
+    "failures": [
+      "invented: covenants.Interest Cover Ratio, expected no value"
+    ]
+  },
+  "defectNotReported": {
+    "passed": false,
+    "exact": "48/48",
+    "failures": [
+      "defect not reported: UNDEFINED_UTILISATION_DATE at utilisation_and_maturity.utilisation_date"
+    ]
+  },
+  "defectThatIsNotThere": {
+    "passed": false,
+    "exact": "48/48",
+    "failures": [
+      "defect that is not there: MISSING_CURRENCY at facilities[0].currency"
+    ]
+  },
+  "falseQuote": {
+    "passed": false,
+    "exact": "48/48",
+    "failures": [
+      "quote not in 01_facility_agreement.pdf: \"Somebody else\"",
+      "expected passage not cited: borrower"
+    ]
+  },
+  "mergedSecurities": {
+    "passed": false,
+    "exact": "47/48",
+    "failures": [
+      "wrong: security.1.description, expected [\"Mortgage over the Property at Commercial Tower B, King Abdullah Financial District, Riyadh\"], returned \"Mortgage over the Property at Commercial Tower B, King Abdullah Financial District, Riyadh and Assignment of the Borrower's receivables under the Material Contracts\""
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "suggested": [
+    {
+      "context": "facilities",
+      "kind": "facility_agreement",
+      "score": 0.9
+    }
+  ],
+  "records": {
+    "covenant leverage": {
+      "metric": "\"leverage\" ← “Leverage” · facilities.covenant@1",
+      "operator": "\"lte\" ← “shall not exceed” · facilities.covenant@1",
+      "frequency": "\"quarterly\" ← “quarterly” · facilities.covenant@1"
+    },
+    "covenant_limit leverage.base": {
+      "threshold": "\"3.50\" ← “3.50:1” · facilities.covenant@1",
+      "covenant": "→ covenant leverage"
+    },
+    "covenant debt_service_cover": {
+      "metric": "\"debt_service_cover\" ← “Debt Service Cover Ratio” · facilities.covenant@1",
+      "operator": "\"gte\" ← “shall not be less than” · facilities.covenant@1",
+      "frequency": "\"quarterly\" ← “quarterly” · facilities.covenant@1"
+    },
+    "covenant_limit debt_service_cover.base": {
+      "threshold": "\"1.25\" ← “1.25:1” · facilities.covenant@1",
+      "covenant": "→ covenant debt_service_cover"
+    },
+    "facility A": {
+      "facility_name": "\"Facility A\" ← “Facility A” · facilities.facility@1",
+      "commitment_amount": "\"75000000\" ← “SAR 75,000,000” · facilities.facility@1",
+      "currency": "\"SAR\" ← “SAR 75,000,000” · facilities.facility@1",
+      "maturity_definition": "\"sixty (60) months after the Utilisation Date\" ← “sixty (60) months after the Utilisation Date” · facilities.facility@1"
+    },
+    "facility B": {
+      "facility_name": "\"Facility B\" ← “Facility B” · facilities.facility@1",
+      "commitment_amount": "\"25000000\" ← “SAR 25,000,000” · facilities.facility@1",
+      "currency": "\"SAR\" ← “SAR 25,000,000” · facilities.facility@1"
+    },
+    "pricing_term agreement": {
+      "margin_bps": "\"325\" ← “3.25%” · facilities.margin@1"
+    }
+  },
+  "reviews": [
+    {
+      "record": "facility B",
+      "field": "maturity_definition",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant leverage",
+      "field": "basis",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant leverage",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant_limit leverage.base",
+      "field": "effective_date",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant debt_service_cover",
+      "field": "basis",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant debt_service_cover",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant_limit debt_service_cover.base",
+      "field": "effective_date",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "facility A",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "facility B",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "pricing_term agreement",
+      "field": "rate_type",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "pricing_term agreement",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    }
+  ],
+  "rejected": [],
+  "withdrawn": [],
+  "skipped": [
+    [
+      "servicing",
+      "forbidden"
+    ]
+  ]
+}

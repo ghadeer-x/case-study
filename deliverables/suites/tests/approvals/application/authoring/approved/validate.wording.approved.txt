@@ -1,0 +1,25 @@
+{
+  "unlabeled": [
+    "missing_label core.tasks.task.properties.estimate has no label in core/messages/en.json",
+    "missing_meaning core.tasks.task.properties.estimate.meaning is not in core/messages/en.json",
+    "missing_label core.tasks.task.properties.estimate has no label in core/messages/ar.json",
+    "missing_meaning core.tasks.task.properties.estimate.meaning is not in core/messages/ar.json"
+  ],
+  "unexplained": [
+    "missing_meaning core.tasks.task.properties.estimate.meaning is not in core/messages/en.json",
+    "missing_meaning core.tasks.task.properties.estimate.meaning is not in core/messages/ar.json"
+  ],
+  "repeated": [
+    "missing_meaning core.tasks.task.properties.estimate.meaning only repeats the label in core/messages/en.json",
+    "missing_meaning core.tasks.task.properties.estimate.meaning only repeats the label in core/messages/ar.json"
+  ],
+  "complete": "valid",
+  "leftover": [
+    "unknown_label core.tasks.task.properties.estimate names nothing the Suites declare",
+    "unknown_label core.tasks.task.properties.estimate names nothing the Suites declare"
+  ],
+  "linkMeaning": [
+    "missing_meaning core.contacts.contact_point.relationships.contact.inverse.meaning is not in core/messages/en.json",
+    "missing_meaning core.contacts.contact_point.relationships.contact.inverse.meaning is not in core/messages/ar.json"
+  ]
+}

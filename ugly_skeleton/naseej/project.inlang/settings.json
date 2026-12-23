@@ -1,0 +1,19 @@
+{
+  "baseLocale": "en",
+  "locales": [
+    "en",
+    "ar"
+  ],
+  "modules": [
+    "./node_modules/@inlang/plugin-message-format/dist/index.js"
+  ],
+  "plugin.inlang.messageFormat": {
+    "pathPattern": [
+      "./src/foundation/pagination/messages/{locale}.json",
+      "./src/foundation/toast/messages/{locale}.json",
+      "./src/foundation/color_field/messages/{locale}.json",
+      "./src/foundation/calendar/messages/{locale}.json",
+      "./src/storybook/messages/{locale}.json"
+    ]
+  }
+}

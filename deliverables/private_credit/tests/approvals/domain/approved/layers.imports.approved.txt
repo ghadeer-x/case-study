@@ -1,0 +1,9 @@
+{
+  "sources": [],
+  "examples": [
+    "domain/limit.ts imports #application/aggregates/credit_bindings",
+    "policies/limit.ts imports @a27/ontology-sdk/objects",
+    "application/read.ts imports dexie",
+    "extraction/read.ts imports #application/queries/ledgers"
+  ]
+}

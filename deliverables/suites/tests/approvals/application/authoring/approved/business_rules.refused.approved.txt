@@ -1,0 +1,35 @@
+{
+  "policies": [
+    "invalid_schema /policies"
+  ],
+  "conditions": [
+    "invalid_schema /conditions"
+  ],
+  "functions": [
+    "invalid_schema /functions"
+  ],
+  "imports": [
+    "invalid_schema /imports"
+  ],
+  "moduleRules": [
+    "invalid_schema /rules"
+  ],
+  "objectRules": [
+    "invalid_schema /objects/calendar_event/rules"
+  ],
+  "dateOrder": [
+    "invalid_schema /objects/calendar_event/conditions"
+  ],
+  "stateCondition": [
+    "invalid_schema /objects/calendar_event/states/scheduled/must"
+  ],
+  "requirement": [
+    "invalid_schema /objects/agreement/actions/mark_ready/must"
+  ],
+  "calculation": [
+    "invalid_schema /objects/agreement/actions/mark_ready/calculation"
+  ],
+  "application": [
+    "invalid_schema /calculation"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "amended": "letter",
+  "after": "base",
+  "ambiguous": "conflicting_limits",
+  "missing": "incomplete_terms",
+  "early": "no_limit",
+  "equal": "compliant",
+  "above": "exception",
+  "below": "exception",
+  "belowLimit": [
+    "compliant",
+    "exception",
+    "exception"
+  ],
+  "aboveLimit": [
+    "exception",
+    "exception",
+    "compliant"
+  ],
+  "invalid": null
+}

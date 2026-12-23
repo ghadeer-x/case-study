@@ -1,0 +1,8 @@
+{
+  "secondListenerCalled": true,
+  "entryCount": 1,
+  "level": "error",
+  "message": "Event subscriber failed",
+  "properties": null,
+  "leakedRawSecretOrEmail": false
+}

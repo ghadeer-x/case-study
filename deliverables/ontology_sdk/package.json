@@ -1,0 +1,30 @@
+{
+  "name": "@a27/ontology-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./client/public_api.ts",
+    "./commands": "./commands/state_change.ts",
+    "./objects": "./client/objects.ts",
+    "./release": "./release/compiled_suite.ts",
+    "./rules": "./rules/public_api.ts",
+    "./suite": "./generated/suite_objects.ts",
+    "./values": "./values/public_api.ts"
+  },
+  "imports": {
+    "#contracts/*": "./contracts/*.ts",
+    "#transport/*": "./transport/*.ts",
+    "#generated/*": "./generated/*.ts",
+    "#release/*": "./release/*.ts",
+    "#rules/*": "./rules/*.ts",
+    "#values/*": "./values/*.ts",
+    "#commands/*": "./commands/*.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@a27/core": "workspace:*"
+  }
+}

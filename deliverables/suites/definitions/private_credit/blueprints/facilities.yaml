@@ -1,0 +1,347 @@
+# One agreement can cover several facilities. A term without a facility applies
+# to the agreement as a whole. Decimal strings preserve the stated precision.
+format: 1
+blueprint: facilities
+# A term of an agreement that evidence can support and a review can question. Each object that is one says so below.
+interfaces:
+  agreement_term:
+    properties:
+      id: {type: uuid}
+objects:
+  agreement:
+    implements: [agreement_term]
+    properties:
+      title: {type: text}
+      agreement_date: {type: date}
+      governing_law: {type: text}
+      document_revision: {type: revision_ref}
+      shariah_resolution: {type: text, optional: true}
+    # A signed agreement usually has at least one of each. An import that finds none asks a person.
+    expects: [agreement_party, facility, pricing_term, covenant, security]
+    states:
+      in_review: {state_group: open}
+      ready: {state_group: closed}
+    actions:
+      add_agreement:
+        from: new
+        to: in_review
+        writes: [title, agreement_date, governing_law, document_revision]
+      reopen_review: {from: ready, to: in_review}
+      mark_ready: {from: in_review, to: ready, derives: [shariah_resolution]}
+
+  # Each party's role on an agreement. One organization may hold several roles (such as financier and agent),
+  # but never both beneficiary and financier on the same agreement.
+  agreement_party:
+    implements: [agreement_term]
+    properties:
+      role:
+        type: choice
+        choices:
+          beneficiary: {}
+          financier: {}
+          guarantor: {}
+          agent: {}
+          security_trustee: {}
+      beneficiary_type:
+        type: choice
+        optional: true
+        choices:
+          corporate: {}
+          sme: {}
+          individual: {}
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true, aggregate: true}
+      party: {target_interface: party, cardinality: many_to_one}
+    # A party read from a document may be wrong. While the agreement is in review it can be corrected or withdrawn.
+    states:
+      named: {state_group: open}
+      withdrawn: {state_group: closed}
+    actions:
+      add_agreement_party:
+        from: new
+        to: named
+        writes: [agreement, party, role, beneficiary_type]
+      correct_agreement_party:
+        from: named
+        to: named
+        writes: [party, role, beneficiary_type]
+      withdraw_agreement_party: {from: named, to: withdrawn}
+
+  facility:
+    implements: [agreement_term]
+    groups:
+      commitment: {type: money, amount: commitment_amount, currency: currency}
+    properties:
+      facility_name: {type: text}
+      draw_structure:
+        type: choice
+        optional: true
+        choices: {term: {}, revolving: {}}
+      financing_form:
+        type: choice
+        optional: true
+        choices: {murabaha: {}}
+      purpose:
+        type: choice
+        optional: true
+        choices: {capital_expenditure: {}}
+      commitment_amount: {type: decimal}
+      currency: {type: text}
+      utilisation_date: {type: date, optional: true}
+      utilisation_definition: {type: text, optional: true}
+      maturity_date: {type: date, optional: true}
+      maturity_definition: {type: text, optional: true}
+      # The day the facility was recorded as matured. It cannot be before the maturity date in force on that day.
+      matured_on: {type: date, optional: true}
+      repayment_profile: {type: text, optional: true}
+      repayment_schedule_reference: {type: text, optional: true}
+      # Only when the agreement gives each facility its own reference rate. The margin stays on the pricing term.
+      benchmark: {type: text, optional: true}
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true}
+    states:
+      active: {state_group: open}
+      cancelled: {state_group: closed}
+      matured: {state_group: closed, required: [matured_on]}
+      repaid: {state_group: closed}
+    actions:
+      add_facility:
+        from: new
+        to: active
+        writes: [agreement, facility_name, draw_structure, financing_form, purpose, commitment_amount, currency,
+          utilisation_date, utilisation_definition, maturity_date, maturity_definition, repayment_profile,
+          repayment_schedule_reference, benchmark]
+      cancel_facility: {from: active, to: cancelled}
+      mature_facility: {from: active, to: matured, writes: [matured_on]}
+      mark_facility_repaid: {from: [active, matured], to: repaid}
+
+  pricing_term:
+    implements: [agreement_term]
+    properties:
+      rate_type:
+        type: choice
+        choices: {interest: {}, profit_rate: {}}
+      benchmark: {type: text, optional: true}
+      margin_bps: {type: decimal}
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true, aggregate: true}
+      facility: {target: facility, cardinality: many_to_one, optional: true}
+    actions:
+      add_pricing_term:
+        from: new
+        writes: [agreement, facility, rate_type, benchmark, margin_bps]
+      apply_reviewed_margin:
+        requires_action: review_item.resolve_review
+        writes: [margin_bps]
+
+  # A margin that replaces the stated one while its condition holds. A pricing grid gives one for each level.
+  margin_step:
+    implements: [agreement_term]
+    properties:
+      margin_bps: {type: decimal}
+      condition: {type: text}
+    relationships:
+      pricing_term: {target: pricing_term, cardinality: many_to_one, contains: true, aggregate: true}
+    actions:
+      add_margin_step:
+        from: new
+        writes: [pricing_term, margin_bps, condition]
+
+  covenant:
+    implements: [agreement_term]
+    properties:
+      metric:
+        type: choice
+        choices: {leverage: {}, debt_service_cover: {}, interest_cover: {}, tangible_net_worth: {}, liquidity: {}}
+      operator:
+        type: choice
+        choices: {lte: {}, gte: {}, lt: {}, gt: {}}
+      frequency:
+        type: choice
+        choices: {monthly: {}, quarterly: {}, semi_annually: {}, annually: {}}
+      basis: {type: text}
+      clause: {type: text, optional: true}
+      definition_reference: {type: text, optional: true}
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true, aggregate: true}
+      facility: {target: facility, cardinality: many_to_one, optional: true}
+    actions:
+      add_covenant:
+        from: new
+        writes: [agreement, facility, metric, operator, frequency, basis, clause, definition_reference]
+
+  # An override with listed test dates applies only on those dates.
+  covenant_limit:
+    implements: [agreement_term]
+    properties:
+      threshold: {type: decimal}
+      # A limit on an amount of money has a currency, and covenant code checks the threshold as money in it. A ratio has none.
+      currency: {type: text, unit: currency_code, optional: true}
+      effective_date: {type: date}
+      end_date: {type: date, optional: true}
+      test_dates: {type: date, many: true, optional: true}
+      clause: {type: text, optional: true}
+    relationships:
+      covenant: {target: covenant, cardinality: many_to_one, contains: true, aggregate: true}
+      amendment: {target: amendment, cardinality: many_to_one, optional: true}
+      overrides: {target: covenant_limit, cardinality: many_to_one, optional: true}
+    actions:
+      add_covenant_limit:
+        from: new
+        writes: [covenant, amendment, overrides, threshold, currency, effective_date, end_date, test_dates, clause]
+
+  security:
+    implements: [agreement_term]
+    properties:
+      security_type:
+        type: choice
+        choices: {mortgage: {}, charge: {}, pledge: {}, share_pledge: {}, account_pledge: {}, assignment: {}, guarantee: {}}
+      description: {type: text}
+      ranking: {type: text, optional: true}
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true, aggregate: true}
+      facility: {target: facility, cardinality: many_to_one, optional: true}
+    actions:
+      add_security:
+        from: new
+        writes: [agreement, facility, security_type, description, ranking]
+
+  amendment:
+    implements: [agreement_term]
+    properties:
+      letter_date: {type: date}
+      # When the letter takes effect. A change it makes starts then, unless the change states its own period.
+      effective_date: {type: date}
+      end_date: {type: date, optional: true}
+      test_dates: {type: date, many: true, optional: true}
+      clauses: {type: text, many: true}
+      document_revision: {type: revision_ref}
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true, aggregate: true}
+    actions:
+      add_amendment:
+        from: new
+        writes: [agreement, letter_date, effective_date, end_date, test_dates, clauses, document_revision]
+
+  # What a letter does to a margin, a committed amount or a maturity date. A covenant limit has its own object.
+  # The original term is never edited, so the terms on any day can still be worked out.
+  term_change:
+    implements: [agreement_term]
+    groups:
+      commitment: {type: money, amount: commitment_amount, currency: currency}
+    properties:
+      changed_term:
+        type: choice
+        choices: {margin: {}, commitment: {}, maturity: {}}
+      margin_bps: {type: decimal, optional: true}
+      commitment_amount: {type: decimal, optional: true}
+      currency: {type: text, optional: true}
+      maturity_date: {type: date, optional: true}
+      # Only when the letter gives this change its own period. Otherwise it follows the letter.
+      effective_date: {type: date, optional: true}
+      end_date: {type: date, optional: true}
+      clause: {type: text, optional: true}
+    relationships:
+      amendment: {target: amendment, cardinality: many_to_one, contains: true, aggregate: true}
+      pricing_term: {target: pricing_term, cardinality: many_to_one, optional: true}
+      facility: {target: facility, cardinality: many_to_one, optional: true}
+    actions:
+      add_term_change:
+        from: new
+        writes: [amendment, changed_term, pricing_term, facility, margin_bps, commitment_amount, currency, maturity_date,
+          effective_date, end_date, clause]
+      correct_changed_margin:
+        requires_action: review_item.resolve_review
+        writes: [margin_bps]
+
+  # Page numbers start at 1. Offsets are zero-based, with an exclusive end.
+  # An import also names the record each value was saved on, such as facility A. Evidence added by hand has none.
+  term_evidence:
+    properties:
+      # The field of the linked record the passage supports, such as `currency` on facility A.
+      field: {type: field_ref, of: subject}
+      value: {type: text}
+      confidence: {type: integer, unit: percent}
+      document_revision: {type: revision_ref}
+      page: {type: integer}
+      start_offset: {type: integer}
+      end_offset: {type: integer}
+      quote: {type: text}
+      # The document does not state the value. It was worked out from the quoted passage.
+      derived: {type: boolean, optional: true}
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true, aggregate: true}
+      amendment: {target: amendment, cardinality: many_to_one, optional: true}
+      # The record the value was saved on. Evidence always names it, so an agent can follow it to the field.
+      subject:
+        target_interface: agreement_term
+        cardinality: many_to_one
+    actions:
+      add_term_evidence:
+        from: new
+        writes: [agreement, amendment, subject, field, value, confidence, document_revision,
+          page, start_offset, end_offset, quote, derived]
+
+  review_item:
+    implements: [work_item]
+    relationships:
+      agreement: {target: agreement, cardinality: many_to_one, contains: true, aggregate: true}
+      # Only a contradiction names its facility. Any other review names its record in `subject`.
+      facility: {target: facility, cardinality: many_to_one, optional: true}
+      evidence: {target: term_evidence, cardinality: many_to_one, optional: true}
+      # The record in question. A contradiction found while a letter is saved has none yet: its issue says what it is.
+      subject:
+        target_interface: agreement_term
+        cardinality: many_to_one
+        optional: true
+    properties:
+      title: {type: text}
+      field: {type: field_ref, of: subject, optional: true}
+      issue: {type: text}
+      # What the document or the import found. It stays as found.
+      found_value: {type: text, optional: true}
+      # What the reviewer settles on: the found value when accepted, another when corrected.
+      decided_value: {type: text, optional: true}
+      reason: {type: text, optional: true}
+      reviewer: {type: text, optional: true}
+      decision:
+        type: choice
+        optional: true
+        choices:
+          accept: {}
+          correct: {}
+    states:
+      open: {state_group: open}
+      closed:
+        state_group: closed
+        required: [decision, decided_value, reviewer, reason]
+        locks: [title, subject, field, agreement, facility, evidence, issue, found_value, decision, decided_value, reviewer, reason]
+    actions:
+      add_review_item:
+        from: new
+        to: open
+        writes: [title, subject, field, agreement, evidence, issue, found_value]
+      # Adding a letter or a limit that contradicts the agreement opens this review in the same Action.
+      flag_contradiction:
+        from: new
+        to: open
+        requires_action: [amendment.add_amendment, covenant_limit.add_covenant_limit]
+        writes: [title, agreement, facility, issue, found_value]
+      resolve_review:
+        from: open
+        to: closed
+        writes: [decision, decided_value, evidence, reviewer, reason]
+
+roles:
+  review_router:
+    permissions: [read, add_review_item]
+  reader:
+    permissions: [read]
+  reviewer:
+    permissions: [read, resolve_review, apply_reviewed_margin, correct_changed_margin]
+  processor:
+    permissions: [read, add_agreement, add_agreement_party, correct_agreement_party, withdraw_agreement_party, reopen_review, mark_ready, add_facility,
+      add_pricing_term, add_margin_step, add_covenant, add_covenant_limit, add_security,
+      add_amendment, add_term_change, add_term_evidence, add_review_item, flag_contradiction]
+  operator:
+    permissions: [read, cancel_facility, mature_facility, mark_facility_repaid]

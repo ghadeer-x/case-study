@@ -1,0 +1,6 @@
+{
+  "bound": "inverse:knowledge.classification.concept.materials",
+  "shadowed": [
+    "duplicate_field"
+  ]
+}

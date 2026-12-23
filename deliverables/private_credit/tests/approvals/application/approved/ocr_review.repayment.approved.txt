@@ -1,0 +1,10 @@
+{
+  "matching": "undisputed",
+  "changed": "conflict",
+  "rowDisagrees": "conflict",
+  "exact": "undisputed",
+  "otherCurrency": "undisputed",
+  "interestIncluded": "undisputed",
+  "revolver": "undisputed",
+  "several": "undisputed"
+}

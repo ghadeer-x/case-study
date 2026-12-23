@@ -1,0 +1,14 @@
+{
+  "dates": [
+    false,
+    true,
+    true,
+    false
+  ],
+  "openStart": true,
+  "openEnd": true,
+  "unbounded": true,
+  "malformed": false,
+  "impossible": false,
+  "reversed": false
+}

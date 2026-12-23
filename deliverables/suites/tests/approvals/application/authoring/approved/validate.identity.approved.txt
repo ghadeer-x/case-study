@@ -1,0 +1,4 @@
+{
+  "code": "duplicate_identity",
+  "path": "action:financing_servicing.financing_contract.approve_contract"
+}

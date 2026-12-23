@@ -1,0 +1,22 @@
+{
+  "name": "@a27/pii",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/public_api.ts"
+  },
+  "imports": {
+    "#domain/*": "./src/domain/*.ts",
+    "#tests/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --import tsx tests/run_approvals.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:tooling",
+    "@a27/testing": "workspace:*",
+    "tsx": "catalog:tooling"
+  }
+}

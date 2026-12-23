@@ -1,0 +1,51 @@
+{
+  "revolving": {
+    "id": "transfer",
+    "version": 2,
+    "semantics": 1,
+    "results": [
+      {
+        "ruleId": "r-7f3a",
+        "key": "minimum_transfer",
+        "status": "passed",
+        "actual": {
+          "amount": "1500000.00",
+          "currency": "SAR"
+        },
+        "expected": {
+          "amount": "1000000.00",
+          "currency": "SAR"
+        }
+      },
+      {
+        "ruleId": "r-91c2",
+        "key": "revolving_minimum",
+        "status": "failed",
+        "actual": {
+          "amount": "1500000.00",
+          "currency": "SAR"
+        },
+        "expected": {
+          "amount": "2000000.00",
+          "currency": "SAR"
+        }
+      }
+    ],
+    "status": "failed",
+    "ruleId": "r-91c2"
+  },
+  "term": [
+    "passed",
+    "not_applicable"
+  ],
+  "unreadable": {
+    "ruleId": "r-91c2",
+    "key": "revolving_minimum",
+    "status": "indeterminate"
+  },
+  "invalidChoice": "indeterminate",
+  "firstFailure": [
+    "r-7f3a",
+    1
+  ]
+}

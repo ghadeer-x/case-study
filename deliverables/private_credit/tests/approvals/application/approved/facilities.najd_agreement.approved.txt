@@ -1,0 +1,137 @@
+{
+  "records": {
+    "agreement_party beneficiary": {
+      "role": "\"beneficiary\" ← “Najd Logistics Holdings LLC” · facilities.agreement@4",
+      "party": "\"Najd Logistics Holdings LLC\" ← “Najd Logistics Holdings LLC” · facilities.agreement@4",
+      "agreement": "→ agreement agreement"
+    },
+    "agreement_party financier": {
+      "role": "\"financier\" ← “Al-Waha Commercial Bank” · facilities.agreement@4",
+      "party": "\"Al-Waha Commercial Bank\" ← “Al-Waha Commercial Bank” · facilities.agreement@4",
+      "agreement": "→ agreement agreement"
+    },
+    "agreement agreement": {
+      "agreement_date": "\"2025-03-14\" ← “14 March 2025” · facilities.agreement@4",
+      "title": "\"FACILITY AGREEMENT dated 14 March 2025\" ← “FACILITY AGREEMENT dated 14 March 2025” · facilities.agreement@4",
+      "governing_law": "\"Kingdom of Saudi Arabia\" ← “Kingdom of Saudi Arabia” · facilities.agreement@4"
+    },
+    "facility A": {
+      "facility_name": "\"Facility A\" ← “Facility A” · facilities.facility@4",
+      "draw_structure": "\"term\" ← “term loan” · facilities.facility@4",
+      "commitment_amount": "\"75000000\" ← “SAR 75,000,000” · facilities.facility@4",
+      "currency": "\"SAR\" ← “SAR 75,000,000” · facilities.facility@4",
+      "utilisation_definition": "\"the date the Lender confirms satisfaction of all conditions precedent\" ← “the date the Lender confirms satisfaction of all conditions precedent” · facilities.facility_terms@5",
+      "maturity_definition": "\"sixty (60) months after the Utilisation Date\" ← “sixty (60) months after the Utilisation Date” · facilities.facility_terms@5",
+      "repayment_profile": "\"quarterly instalments as set out in Schedule 2\" ← “quarterly instalments as set out in Schedule 2” · facilities.facility_terms@5",
+      "agreement": "→ agreement agreement"
+    },
+    "facility B": {
+      "facility_name": "\"Facility B\" ← “Facility B” · facilities.facility@4",
+      "draw_structure": "\"revolving\" ← “revolving credit facility” · facilities.facility@4",
+      "commitment_amount": "\"25000000\" ← “SAR 25,000,000” · facilities.facility@4",
+      "currency": "\"SAR\" ← “SAR 25,000,000” · facilities.facility@4",
+      "agreement": "→ agreement agreement"
+    },
+    "pricing_term agreement": {
+      "benchmark": "\"3-month SAIBOR\" ← “3-month SAIBOR” · facilities.pricing@2",
+      "margin_bps": "\"325\" ← “3.25%” · facilities.pricing@2",
+      "rate_type": "\"interest\" ← “Interest accrues” · facilities.pricing@2",
+      "agreement": "→ agreement agreement"
+    },
+    "margin_step agreement.1": {
+      "margin_bps": "\"300\" ← “3.00%” · facilities.pricing@2",
+      "condition": "\"for any Interest Period commencing after delivery of a Compliance Certificate showing Leverage below 2.5:1\" ← “for any Interest Period commencing after delivery of a Compliance Certificate showing Leverage below 2.5:1” · facilities.pricing@2",
+      "pricing_term": "→ pricing_term agreement"
+    },
+    "covenant leverage": {
+      "metric": "\"leverage\" ← “Leverage” · facilities.covenant@3",
+      "clause": "\"5(a)\" ← “(a)” · facilities.covenant@3",
+      "frequency": "\"quarterly\" ← “quarterly” · facilities.covenant@3",
+      "basis": "\"rolling twelve-month basis\" ← “rolling twelve-month basis” · facilities.covenant@3",
+      "operator": "\"lte\" ← “shall not exceed” · facilities.covenant@3",
+      "agreement": "→ agreement agreement"
+    },
+    "covenant_limit leverage": {
+      "threshold": "\"3.50\" ← “3.50:1” · facilities.covenant@3",
+      "effective_date": "\"2025-03-14\" ← “14 March 2025” · facilities.base_limit_dates@2",
+      "covenant": "→ covenant leverage"
+    },
+    "covenant debt_service_cover": {
+      "metric": "\"debt_service_cover\" ← “Debt Service Cover Ratio” · facilities.covenant@3",
+      "clause": "\"5(b)\" ← “(b)” · facilities.covenant@3",
+      "frequency": "\"quarterly\" ← “quarterly” · facilities.covenant@3",
+      "basis": "\"rolling twelve-month basis\" ← “rolling twelve-month basis” · facilities.covenant@3",
+      "operator": "\"gte\" ← “shall not be less than” · facilities.covenant@3",
+      "agreement": "→ agreement agreement"
+    },
+    "covenant_limit debt_service_cover": {
+      "threshold": "\"1.25\" ← “1.25:1” · facilities.covenant@3",
+      "effective_date": "\"2025-03-14\" ← “14 March 2025” · facilities.base_limit_dates@2",
+      "covenant": "→ covenant debt_service_cover"
+    },
+    "security 1": {
+      "security_type": "\"mortgage\" ← “mortgage” · facilities.security@3",
+      "description": "\"First-ranking mortgage over the Property at Plot 14, Second Industrial City, Riyadh\" ← “First-ranking mortgage over the Property at Plot 14, Second Industrial City, Riyadh” · facilities.security@3",
+      "ranking": "\"first-ranking\" ← “First-ranking” · facilities.security@3",
+      "agreement": "→ agreement agreement"
+    },
+    "security 2": {
+      "security_type": "\"assignment\" ← “assignment” · facilities.security@3",
+      "description": "\"assignment of the Borrower's receivables under the Material Contracts\" ← “assignment of the Borrower's receivables under the Material Contracts” · facilities.security@3",
+      "agreement": "→ agreement agreement"
+    }
+  },
+  "reviews": [
+    {
+      "record": "facility A",
+      "field": "repayment_schedule_reference",
+      "gap": "uncertain",
+      "found": [
+        "\"Schedule 2\" ← “Schedule 2” (0.96)"
+      ]
+    },
+    {
+      "record": "covenant leverage",
+      "field": "definition_reference",
+      "gap": "uncertain",
+      "found": [
+        "\"Schedule 4\" ← “Schedule 4” (0.96)"
+      ]
+    },
+    {
+      "record": "covenant debt_service_cover",
+      "field": "definition_reference",
+      "gap": "uncertain",
+      "found": [
+        "\"Schedule 4\" ← “Schedule 4” (0.96)"
+      ]
+    },
+    {
+      "record": "security 2",
+      "field": "ranking",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "facility B",
+      "field": "utilisation_date",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "facility B",
+      "field": "maturity_date",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "facility B",
+      "field": "repayment_profile",
+      "gap": "missing",
+      "found": []
+    }
+  ],
+  "rejected": [],
+  "withdrawn": [],
+  "skipped": []
+}

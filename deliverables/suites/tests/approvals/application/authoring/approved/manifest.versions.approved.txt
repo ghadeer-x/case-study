@@ -1,0 +1,10 @@
+{
+  "field": {
+    "contacts": 1,
+    "directory": 0
+  },
+  "wording": 0,
+  "nothing": 0,
+  "unsynced": "blueprint:contacts",
+  "synced": null
+}

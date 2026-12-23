@@ -1,0 +1,7 @@
+format: 1
+application: covenant_desk
+root: credit_monitoring
+sources:
+  covenant_monitoring: shared
+  facilities: shared
+  directory: shared

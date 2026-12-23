@@ -1,0 +1,37 @@
+[
+  [
+    "1",
+    "Amendments Effective 1 July 2025",
+    "(a) Clause 3 (Interest): The initial Margin is reduced from 3.75% per annum to 3.50% per annum."
+  ],
+  [
+    "4",
+    "Repayment & Maturity",
+    "Facility A matures forty-eight (48) months after the Utilisation Date."
+  ],
+  [
+    "7",
+    "Governing law",
+    "The laws of the Kingdom of Saudi Arabia."
+  ],
+  [
+    "8",
+    null,
+    "8. Costs incurred by the\nLender are paid by the Borrower."
+  ],
+  [
+    "9",
+    null,
+    "9. The Margin is fixed\nThe Borrower accepts it."
+  ],
+  [
+    "10",
+    null,
+    "10. Notices given under this Agreement and every Finance Document signed with it by an\nObligor are in writing."
+  ],
+  [
+    "11",
+    "Maturity",
+    "The Final Maturity Date is extended by twelve (12) months to\n1 February 2030 (60 months after the Utilisation Date)."
+  ]
+]

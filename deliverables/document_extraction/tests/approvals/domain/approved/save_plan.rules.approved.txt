@@ -1,0 +1,47 @@
+{
+  "creatingAction": "action:facilities.covenant_limit.add_covenant_limit",
+  "ordered": [
+    [
+      "r1",
+      "id:action:facilities.agreement.add_agreement",
+      {
+        "title": "Agreement",
+        "document_revision": "doc-r1"
+      }
+    ],
+    [
+      "r0",
+      "id:action:facilities.facility.add_facility",
+      {
+        "currency": "SAR",
+        "agreement": {
+          "ref": "r1"
+        }
+      }
+    ]
+  ],
+  "revisionFromText": [
+    "undeclared_target",
+    "object:facilities.agreement agreement property:facilities.agreement.document_revision"
+  ],
+  "cycle": [
+    "link_cycle",
+    "object:facilities.covenant_limit"
+  ],
+  "listValue": [
+    [
+      "r0",
+      "id:action:facilities.amendment.add_amendment",
+      {
+        "clauses": [
+          "5(a)",
+          "7"
+        ]
+      }
+    ]
+  ],
+  "linkOutside": [
+    "unknown_record",
+    "object:facilities.facility A relationship:facilities.facility.agreement"
+  ]
+}

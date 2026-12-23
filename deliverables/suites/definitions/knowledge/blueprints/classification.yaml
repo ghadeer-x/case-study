@@ -1,0 +1,60 @@
+# A concept belongs to one scheme. Its labels may change without breaking references.
+format: 1
+blueprint: classification
+objects:
+  scheme:
+    properties:
+      name_en: {type: text}
+      name_ar: {type: text}
+    actions:
+      add_scheme:
+        from: new
+        writes: [name_en, name_ar]
+      edit_scheme:
+        writes: [name_en, name_ar]
+
+  concept:
+    properties:
+      label_en: {type: text}
+      label_ar: {type: text}
+      aliases_en: {type: tag, many: true, optional: true}
+      aliases_ar: {type: tag, many: true, optional: true}
+      definition_en: {type: text, optional: true}
+      definition_ar: {type: text, optional: true}
+    relationships:
+      scheme:
+        target: scheme
+        cardinality: many_to_one
+      broader:
+        target: concept
+        cardinality: many_to_many
+        inverse: narrower
+        optional: true
+      related:
+        target: concept
+        cardinality: many_to_many
+        optional: true
+    states:
+      active: {state_group: open}
+      retired: {state_group: closed}
+    actions:
+      add_concept:
+        from: new
+        to: active
+        writes: [scheme, label_en, label_ar, aliases_en, aliases_ar, definition_en, definition_ar, broader, related]
+      edit_concept:
+        from: active
+        to: active
+        writes: [label_en, label_ar, aliases_en, aliases_ar, definition_en, definition_ar, broader, related]
+      remove_related:
+        from: [active, retired]
+        writes: [related]
+      retire_concept:
+        from: active
+        to: retired
+
+roles:
+  reader:
+    permissions: [read]
+  curator:
+    permissions: [read, add_scheme, edit_scheme, add_concept, edit_concept, remove_related, retire_concept]

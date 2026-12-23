@@ -1,0 +1,46 @@
+# Standalone calendar events have their own schedule and lifecycle.
+format: 1
+blueprint: calendar
+objects:
+  calendar_event:
+    implements: [work_item, schedule]
+    properties:
+      title: {type: text}
+      scheduled_start: {type: date_time}
+      scheduled_end: {type: date_time}
+      location: {type: text, optional: true, pii: sensitive_field}
+      description: {type: text, optional: true, pii: sensitive_field}
+    states:
+      scheduled:
+        state_group: open
+      completed:
+        state_group: closed
+        locks: [title, scheduled_start, scheduled_end, location, description]
+      cancelled:
+        state_group: closed
+        locks: [title, scheduled_start, scheduled_end, location, description]
+    actions:
+      schedule:
+        from: new
+        to: scheduled
+        writes: [title, scheduled_start, scheduled_end, location, description]
+      edit_details:
+        from: scheduled
+        to: scheduled
+        writes: [title, location, description]
+      reschedule:
+        from: scheduled
+        to: scheduled
+        writes: [scheduled_start, scheduled_end]
+      complete:
+        from: scheduled
+        to: completed
+      cancel:
+        from: scheduled
+        to: cancelled
+
+roles:
+  reader:
+    permissions: [read]
+  editor:
+    permissions: [read, schedule, edit_details, reschedule, complete, cancel]

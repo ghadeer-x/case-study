@@ -1,0 +1,15 @@
+{
+  "native": {},
+  "scan": {
+    "agreement_date": "uncertain · 2025-06-01 · 1 June 2025",
+    "commitment_amount": "conflict · 18200000 · KWD 18,200,000",
+    "currency": "uncertain · KWD · KWD 18,200,000",
+    "margin_bps": "uncertain · 310 · 3.10%"
+  },
+  "noScores": {
+    "agreement_date": "uncertain · 2025-06-01 · 1 June 2025",
+    "commitment_amount": "uncertain · 18200000 · KWD 18,200,000",
+    "currency": "uncertain · KWD · KWD 18,200,000",
+    "margin_bps": "uncertain · 310 · 3.10%"
+  }
+}

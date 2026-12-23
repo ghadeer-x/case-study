@@ -1,0 +1,179 @@
+{
+  "case_id": "FAC-003",
+  "title": "Qassim Agri-Industrial Co. (Islamic Murabaha & Permanent Amendment)",
+  "description": "KSA Shariah-compliant Commodity Murabaha using Customer/Financier and Profit Rate terminology, Shariah governing-law qualification, plus a permanent DSCR covenant amendment.",
+  "difficulty": "intermediate",
+  "tags": [
+    "murabaha",
+    "islamic_finance",
+    "permanent_amendment",
+    "sar",
+    "ksa"
+  ],
+  "documents": [
+    {
+      "filename": "01_facility_agreement.pdf",
+      "role": "facility_agreement",
+      "pdf_mode": "native",
+      "document_date": "2025-04-05",
+      "page_count": 1
+    },
+    {
+      "filename": "02_amendment_letter.pdf",
+      "role": "amendment_letter",
+      "pdf_mode": "native",
+      "document_date": "2025-10-12",
+      "page_count": 1
+    }
+  ],
+  "expected": {
+    "borrower": "Qassim Agri-Industrial Co.",
+    "lender": "Desert Horizon Islamic Bank",
+    "agreement_date": "2025-04-05",
+    "facilities": [
+      {
+        "name": "Facility A",
+        "facility_type": "murabaha_facility",
+        "amount": 60000000,
+        "currency": "SAR"
+      },
+      {
+        "name": "Facility B",
+        "facility_type": "revolving_credit_facility",
+        "amount": 20000000,
+        "currency": "SAR"
+      }
+    ],
+    "interest": {
+      "benchmark": "6-month SAIBOR",
+      "margin_pct": 2.75,
+      "step_downs": [],
+      "rate_type": "profit_rate",
+      "facility_benchmarks": {}
+    },
+    "utilisation_and_maturity": {
+      "utilisation_date": "2025-04-20",
+      "utilisation_definition": "20 April 2025 subject to Commodity Murabaha Offer and Acceptance",
+      "maturity_date": "2028-04-20",
+      "maturity_definition": "36 months after the Utilisation Date, on 20 April 2028",
+      "tenor_months": 36,
+      "maturity_basis": "fixed_date",
+      "applies_to_facilities": [
+        "Facility A"
+      ],
+      "unstated_facilities": [
+        "Facility B"
+      ]
+    },
+    "repayment_profile": {
+      "frequency": "quarterly",
+      "summary": "Repayable in equal quarterly instalments.",
+      "schedule_reference": null,
+      "schedule_provided": false,
+      "applies_to_facilities": [
+        "Facility A"
+      ]
+    },
+    "financial_covenants": [
+      {
+        "metric": "Leverage",
+        "operator": "<=",
+        "threshold": 3,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(a)",
+        "definition_provided": false
+      },
+      {
+        "metric": "Debt Service Cover Ratio",
+        "operator": ">=",
+        "threshold": 1.35,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(b)",
+        "definition_provided": false
+      }
+    ],
+    "effective_covenants_snapshots": [
+      {
+        "as_of_date": "2026-03-31",
+        "covenants": [
+          {
+            "metric": "Leverage",
+            "operator": "<=",
+            "threshold": 3,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          },
+          {
+            "metric": "Debt Service Cover Ratio",
+            "operator": ">=",
+            "threshold": 1.2,
+            "unit": "ratio",
+            "source_document": "02_amendment_letter.pdf",
+            "amendment_applied": true,
+            "is_temporary": false,
+            "effective_from": "2025-12-31",
+            "effective_until": null
+          }
+        ]
+      }
+    ],
+    "collateral_and_security": [
+      {
+        "security_type": "share_pledge",
+        "description": "100% of the shares in Qassim Processing Subsidiary LLC",
+        "ranking": "first-ranking"
+      },
+      {
+        "security_type": "guarantee",
+        "description": "Corporate guarantee from Qassim Holding Group",
+        "ranking": null
+      }
+    ],
+    "governing_law": "The laws of the Kingdom of Saudi Arabia, to the extent not inconsistent with the principles of Islamic Shariah",
+    "amendments": [
+      {
+        "document_filename": "02_amendment_letter.pdf",
+        "amendment_date": "2025-10-12",
+        "clauses_affected": [
+          "5(b)"
+        ],
+        "effective_from": "2025-12-31",
+        "effective_until": null,
+        "effective_test_dates": [],
+        "is_temporary": false,
+        "summary": "Minimum Debt Service Cover Ratio permanently reduced from 1.35:1 to 1.20:1.",
+        "changes": [
+          {
+            "target_field": "financial_covenants.Debt Service Cover Ratio.threshold",
+            "clause_referenced": "5(b)",
+            "previous_value": 1.35,
+            "new_value": 1.2,
+            "status": "effective"
+          }
+        ]
+      }
+    ],
+    "effective_overrides": {}
+  },
+  "expected_evidence": {
+    "interest.margin_pct": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "6-month SAIBOR plus a Profit Margin of 2.75% per annum",
+      "clause": "3"
+    },
+    "amendments[0]": {
+      "document_filename": "02_amendment_letter.pdf",
+      "supporting_text": "minimum Debt Service Cover Ratio in Clause 5(b) is permanently reduced from 1.35:1 to 1.20:1",
+      "clause": "1"
+    }
+  },
+  "expected_validation_issues": [],
+  "expected_review_flags": [],
+  "generator_seed": null
+}

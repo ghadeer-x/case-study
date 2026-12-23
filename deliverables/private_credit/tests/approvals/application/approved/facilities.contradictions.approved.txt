@@ -1,0 +1,143 @@
+{
+  "wordsAndFigures": {
+    "settled": {
+      "agreement agreement agreement_date": "2025-06-01",
+      "agreement agreement title": "FACILITY AGREEMENT dated 1 June 2025",
+      "facility A facility_name": "Facility A",
+      "facility A draw_structure": "term",
+      "facility A currency": "SAR"
+    },
+    "reviews": [
+      "A: property:facility.commitment_amount conflict, facilities.words_figures_differ [\"120000000\",\"125000000\"]",
+      "A: property:facility.utilisation_date missing",
+      "A: property:facility.maturity_date missing",
+      "A: property:facility.repayment_profile missing",
+      "agreement: object:agreement_party missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:covenant missing",
+      "agreement: object:security missing"
+    ],
+    "rejected": []
+  },
+  "wordsAgree": {
+    "settled": {
+      "agreement agreement agreement_date": "2025-06-01",
+      "agreement agreement title": "FACILITY AGREEMENT dated 1 June 2025",
+      "facility A facility_name": "Facility A",
+      "facility A draw_structure": "term",
+      "facility A commitment_amount": "120000000",
+      "facility A currency": "SAR"
+    },
+    "reviews": [
+      "A: property:facility.utilisation_date missing",
+      "A: property:facility.maturity_date missing",
+      "A: property:facility.repayment_profile missing",
+      "agreement: object:agreement_party missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:covenant missing",
+      "agreement: object:security missing"
+    ],
+    "rejected": []
+  },
+  "noCurrency": {
+    "settled": {
+      "agreement agreement agreement_date": "2025-06-01",
+      "agreement agreement title": "FACILITY AGREEMENT dated 1 June 2025",
+      "facility A facility_name": "Facility A",
+      "facility A draw_structure": "term",
+      "facility A commitment_amount": "120000000",
+      "facility A currency": "SAR",
+      "facility B facility_name": "Facility B",
+      "facility B draw_structure": "revolving",
+      "facility B commitment_amount": "15000000"
+    },
+    "reviews": [
+      "B: property:facility.currency missing, facilities.currency_not_stated",
+      "A: property:facility.utilisation_date missing",
+      "A: property:facility.maturity_date missing",
+      "A: property:facility.repayment_profile missing",
+      "B: property:facility.utilisation_date missing",
+      "B: property:facility.maturity_date missing",
+      "B: property:facility.repayment_profile missing",
+      "agreement: object:agreement_party missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:covenant missing",
+      "agreement: object:security missing"
+    ],
+    "rejected": []
+  },
+  "unreadCovenant": {
+    "settled": {
+      "agreement agreement agreement_date": "2025-06-01",
+      "agreement agreement title": "FACILITY AGREEMENT dated 1 June 2025",
+      "covenant leverage metric": "leverage",
+      "covenant leverage clause": "5(a)",
+      "covenant leverage frequency": "quarterly",
+      "covenant leverage operator": "lte",
+      "covenant_limit leverage threshold": "3.75",
+      "covenant_limit leverage effective_date": "2025-06-01"
+    },
+    "reviews": [
+      "agreement: object:covenant uncertain, facilities.covenant_not_read",
+      "agreement: object:agreement_party missing",
+      "agreement: object:facility missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:security missing"
+    ],
+    "rejected": []
+  },
+  "noFigure": {
+    "settled": {
+      "agreement agreement agreement_date": "2025-06-01",
+      "agreement agreement title": "FACILITY AGREEMENT dated 1 June 2025",
+      "covenant liquidity metric": "liquidity",
+      "covenant liquidity clause": "5(a)",
+      "covenant liquidity frequency": "quarterly"
+    },
+    "reviews": [
+      "liquidity: object:covenant_limit uncertain, facilities.threshold_not_stated",
+      "agreement: object:agreement_party missing",
+      "agreement: object:facility missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:security missing"
+    ],
+    "rejected": []
+  },
+  "unreadSecurity": {
+    "settled": {
+      "agreement agreement agreement_date": "2025-06-01",
+      "agreement agreement title": "FACILITY AGREEMENT dated 1 June 2025",
+      "security a security_type": "mortgage",
+      "security a description": "First-ranking mortgage over the Property",
+      "security a ranking": "first-ranking"
+    },
+    "reviews": [
+      "agreement: object:security uncertain, facilities.security_not_read",
+      "agreement: object:agreement_party missing",
+      "agreement: object:facility missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:covenant missing"
+    ],
+    "rejected": []
+  },
+  "statedDates": {
+    "settled": {
+      "agreement agreement agreement_date": "2025-06-01",
+      "agreement agreement title": "FACILITY AGREEMENT dated 1 June 2025",
+      "facility A facility_name": "Facility A",
+      "facility A draw_structure": "term",
+      "facility A commitment_amount": "120000000",
+      "facility A currency": "SAR",
+      "facility A utilisation_date": "2025-02-01",
+      "facility A maturity_date": "2029-02-01"
+    },
+    "reviews": [
+      "A: property:facility.repayment_profile missing",
+      "agreement: object:agreement_party missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:covenant missing",
+      "agreement: object:security missing"
+    ],
+    "rejected": []
+  }
+}

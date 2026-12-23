@@ -1,0 +1,4 @@
+[
+  "quarterly instalments as set out in Schedule 2",
+  "دفعات ربع سنوية"
+]

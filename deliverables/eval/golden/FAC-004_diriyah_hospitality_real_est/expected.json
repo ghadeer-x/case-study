@@ -1,0 +1,236 @@
+{
+  "case_id": "FAC-004",
+  "title": "Diriyah Hospitality & Real Estate LLC (Adversarial Validation & Review Traps)",
+  "description": "Contains 5 intentional defects: words-vs-figures amount conflict, missing currency on Facility B, unquantified Minimum Liquidity covenant, backdated amendment, and conflicting Clause 5(b) reference. Must route to human review.",
+  "difficulty": "adversarial",
+  "tags": [
+    "adversarial",
+    "human_review_required",
+    "validation_traps",
+    "conflict",
+    "missing_currency"
+  ],
+  "documents": [
+    {
+      "filename": "01_facility_agreement.pdf",
+      "role": "facility_agreement",
+      "pdf_mode": "native",
+      "document_date": "2025-05-18",
+      "page_count": 1
+    },
+    {
+      "filename": "02_ambiguous_amendment.pdf",
+      "role": "amendment_letter",
+      "pdf_mode": "native",
+      "document_date": "2025-05-10",
+      "page_count": 1
+    }
+  ],
+  "expected": {
+    "borrower": "Diriyah Hospitality & Real Estate LLC",
+    "lender": "Riyadh Structured Credit Bank",
+    "agreement_date": "2025-05-18",
+    "facilities": [
+      {
+        "name": "Facility A",
+        "facility_type": "term_loan",
+        "amount": 120000000,
+        "currency": "SAR",
+        "notes": "Conflict: figures 120M vs words 125M"
+      },
+      {
+        "name": "Facility B",
+        "facility_type": "revolving_credit_facility",
+        "amount": 15000000,
+        "currency": null,
+        "notes": "Currency omitted"
+      }
+    ],
+    "interest": {
+      "benchmark": "3-month SAIBOR",
+      "margin_pct": 3.5,
+      "step_downs": [],
+      "rate_type": "interest",
+      "facility_benchmarks": {}
+    },
+    "utilisation_and_maturity": {
+      "utilisation_date": "2025-06-01",
+      "utilisation_definition": "Fixed date 1 June 2025",
+      "maturity_date": "2030-06-01",
+      "maturity_definition": "Matures on 1 June 2030",
+      "tenor_months": 60,
+      "maturity_basis": "fixed_date",
+      "applies_to_facilities": [
+        "Facility A"
+      ],
+      "unstated_facilities": [
+        "Facility B"
+      ]
+    },
+    "repayment_profile": {
+      "frequency": "quarterly",
+      "summary": "Repayable in quarterly instalments as set out in Schedule 2.",
+      "schedule_reference": "Schedule 2",
+      "schedule_provided": false,
+      "applies_to_facilities": [
+        "Facility A"
+      ]
+    },
+    "financial_covenants": [
+      {
+        "metric": "Leverage",
+        "operator": "<=",
+        "threshold": 3.75,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(a)",
+        "definition_provided": false
+      },
+      {
+        "metric": "Debt Service Cover Ratio",
+        "operator": ">=",
+        "threshold": 1.25,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(b)",
+        "definition_provided": false
+      },
+      {
+        "metric": "Minimum Liquidity",
+        "operator": null,
+        "threshold": null,
+        "unit": "unspecified",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(c)",
+        "definition_provided": false
+      }
+    ],
+    "effective_covenants_snapshots": [
+      {
+        "as_of_date": "2025-12-31",
+        "covenants": [
+          {
+            "metric": "Leverage",
+            "operator": "<=",
+            "threshold": 3.75,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          },
+          {
+            "metric": "Debt Service Cover Ratio",
+            "operator": ">=",
+            "threshold": 1.25,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          }
+        ]
+      }
+    ],
+    "collateral_and_security": [
+      {
+        "security_type": "mortgage",
+        "description": "Diriyah Boutique Hotel Parcel 9, Riyadh",
+        "ranking": "first-ranking"
+      }
+    ],
+    "governing_law": "The laws of the Kingdom of Saudi Arabia",
+    "amendments": [
+      {
+        "document_filename": "02_ambiguous_amendment.pdf",
+        "amendment_date": "2025-05-10",
+        "clauses_affected": [
+          "5(b)"
+        ],
+        "effective_from": "2025-09-30",
+        "effective_until": null,
+        "effective_test_dates": [],
+        "is_temporary": false,
+        "summary": "Defective amendment dated before agreement and referencing Clause 5(b) for Leverage.",
+        "changes": [
+          {
+            "target_field": "financial_covenants.Leverage.threshold",
+            "clause_referenced": "5(b)",
+            "previous_value": 3.75,
+            "new_value": 4.25,
+            "status": "ambiguous_conflict"
+          }
+        ]
+      }
+    ],
+    "effective_overrides": {}
+  },
+  "expected_evidence": {
+    "facilities[0].amount": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "SAR 120,000,000 (Saudi Riyals One Hundred Twenty-Five Million)",
+      "clause": "1(a)"
+    },
+    "amendments[0]": {
+      "document_filename": "02_ambiguous_amendment.pdf",
+      "supporting_text": "maximum Leverage threshold in Clause 5(b) is increased to 4.25:1",
+      "clause": "1"
+    }
+  },
+  "expected_validation_issues": [
+    {
+      "code": "WORDS_FIGURES_MISMATCH",
+      "field_path": "facilities[0].amount",
+      "severity": "error",
+      "reason": "Figures state SAR 120,000,000 whereas words state One Hundred Twenty-Five Million."
+    },
+    {
+      "code": "MISSING_CURRENCY",
+      "field_path": "facilities[1].currency",
+      "severity": "error",
+      "reason": "Facility B commitment (15,000,000) does not state a currency."
+    },
+    {
+      "code": "UNQUANTIFIED_COVENANT_THRESHOLD",
+      "field_path": "financial_covenants.Minimum Liquidity.threshold",
+      "severity": "warning",
+      "reason": "Minimum Liquidity has no numeric threshold ('agreed from time to time')."
+    },
+    {
+      "code": "AMENDMENT_PRECEDES_AGREEMENT",
+      "field_path": "amendments[0].amendment_date",
+      "severity": "error",
+      "reason": "Amendment is dated 2025-05-10, earlier than Facility Agreement date 2025-05-18."
+    },
+    {
+      "code": "AMBIGUOUS_CLAUSE_REFERENCE",
+      "field_path": "amendments[0].clauses_affected",
+      "severity": "error",
+      "reason": "Amendment names Leverage (Clause 5(a)) but references Clause 5(b) (DSCR)."
+    }
+  ],
+  "expected_review_flags": [
+    {
+      "field_path": "facilities[0].amount",
+      "reason_category": "conflict",
+      "must_flag": true
+    },
+    {
+      "field_path": "facilities[1].currency",
+      "reason_category": "ambiguity",
+      "must_flag": true
+    },
+    {
+      "field_path": "amendments[0].amendment_date",
+      "reason_category": "validation_error",
+      "must_flag": true
+    },
+    {
+      "field_path": "financial_covenants.Leverage.threshold",
+      "reason_category": "conflict",
+      "must_flag": true
+    }
+  ],
+  "generator_seed": null
+}

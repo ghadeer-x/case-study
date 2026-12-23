@@ -1,0 +1,56 @@
+{
+  "a term loan of SAR 75,000,000.": {
+    "value": {
+      "amount": "75000000",
+      "currency": "SAR"
+    },
+    "from": "SAR 75,000,000"
+  },
+  "a revolving credit facility of SAR 25,000,000.": {
+    "value": {
+      "amount": "25000000",
+      "currency": "SAR"
+    },
+    "from": "SAR 25,000,000"
+  },
+  "USD 1.5 million": {
+    "value": {
+      "amount": "1500000",
+      "currency": "USD"
+    },
+    "from": "USD 1.5 million"
+  },
+  "75m SAR": {
+    "value": {
+      "amount": "75000000",
+      "currency": "SAR"
+    },
+    "from": "75m SAR"
+  },
+  "€2,500,000.50": {
+    "value": {
+      "amount": "2500000.5",
+      "currency": "EUR"
+    },
+    "from": "€2,500,000.50"
+  },
+  "SAR ٧٥٬٠٠٠": {
+    "value": {
+      "amount": "75000",
+      "currency": "SAR"
+    },
+    "from": "SAR ٧٥٬٠٠٠"
+  },
+  "SAR ١٫٥ million": {
+    "value": {
+      "amount": "1500000",
+      "currency": "SAR"
+    },
+    "from": "SAR ١٫٥ million"
+  },
+  "a fee of $500,000": "document_extraction__errors__ambiguous_currency",
+  "SAR 5,000,000 USD": "document_extraction__errors__ambiguous_currency",
+  "SAR 75,00,000": "document_extraction__errors__invalid_number",
+  "Plot 14, Second Industrial City": "document_extraction__errors__no_match",
+  "15% of SAR": "document_extraction__errors__no_match"
+}

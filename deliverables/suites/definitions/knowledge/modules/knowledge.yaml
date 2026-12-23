@@ -1,0 +1,27 @@
+# The Library shares concepts with Classification.
+format: 1
+module: knowledge
+blueprints: [source_material, directory, classification]
+relationships:
+  classifications:
+    object: source_material.material
+    target: classification.concept
+    cardinality: many_to_many
+    inverse: materials
+    optional: true
+    actions: [source_material.add_material, source_material.edit_metadata]
+    write_permissions: [classification.read]
+  published_via:
+    object: source_material.material
+    target: directory.social_account
+    cardinality: many_to_many
+    optional: true
+    properties:
+      post_url: {type: url, optional: true}
+      handle_at_publication: {type: text, optional: true}
+    write_permissions: [source_material.edit_metadata, directory.read]
+profiles:
+  researcher:
+    roles: [source_material.contributor, directory.reader, classification.reader]
+  librarian:
+    roles: [source_material.curator, directory.contributor, classification.curator]

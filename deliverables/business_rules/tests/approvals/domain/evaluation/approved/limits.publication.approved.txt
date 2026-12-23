@@ -1,0 +1,18 @@
+{
+  "empty": "invalid_draft",
+  "missingFact": "unknown_fact",
+  "wrongCurrency": "invalid_operand",
+  "extraDecimals": "invalid_operand",
+  "zero": "invalid_operand",
+  "negative": "invalid_operand",
+  "wrongType": "invalid_operand",
+  "unknownChoice": "invalid_condition",
+  "unknownOperator": "invalid_rule",
+  "script": "invalid_rule",
+  "duplicatedPosition": "duplicate_rule",
+  "duplicatedId": "duplicate_rule",
+  "duplicatedKey": "duplicate_rule",
+  "unreachable": "unreachable_rule",
+  "impossible": "contradiction",
+  "differentScopes": "accepted"
+}

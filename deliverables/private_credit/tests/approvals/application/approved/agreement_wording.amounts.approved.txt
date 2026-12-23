@@ -1,0 +1,50 @@
+{
+  "exception": {
+    "records": {
+      "covenant leverage": {
+        "metric": "leverage",
+        "clause": "5(a)",
+        "frequency": "annually",
+        "basis": "consolidated basis",
+        "operator": "lte",
+        "definition_reference": "Annex B"
+      },
+      "covenant_limit leverage": {
+        "threshold": "3.00",
+        "effective_date": "2025-06-01 (worked out)"
+      },
+      "covenant tangible_net_worth": {
+        "metric": "tangible_net_worth",
+        "clause": "5(b)",
+        "frequency": "quarterly",
+        "basis": "point in time (worked out)",
+        "operator": "gte"
+      },
+      "covenant_limit tangible_net_worth": {
+        "threshold": "5000000",
+        "currency": "USD",
+        "effective_date": "2025-06-01 (worked out)"
+      }
+    },
+    "asked": [
+      "agreement | covenant | uncertain | facilities.covenant_not_read"
+    ],
+    "rejected": []
+  },
+  "letter": {
+    "records": {
+      "covenant_limit tangible_net_worth": {
+        "threshold": "175000000",
+        "currency": "SAR",
+        "clause": "5(c)",
+        "covenant": "clause 5(c)",
+        "overrides": "clause 5(c)",
+        "effective_date": "2025-12-31"
+      }
+    },
+    "asked": [
+      "letter | covenant_limit | uncertain | facilities.change_not_read"
+    ],
+    "rejected": []
+  }
+}

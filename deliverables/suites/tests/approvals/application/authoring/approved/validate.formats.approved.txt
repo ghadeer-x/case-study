@@ -1,0 +1,14 @@
+[
+  {
+    "code": "unsupported_format",
+    "pointer": "/format"
+  },
+  {
+    "code": "invalid_schema",
+    "pointer": "/objects/contact/relationships/party/cardinality"
+  },
+  {
+    "code": "invalid_schema",
+    "pointer": "/objects/facility/properties/utilisation_date/optional"
+  }
+]

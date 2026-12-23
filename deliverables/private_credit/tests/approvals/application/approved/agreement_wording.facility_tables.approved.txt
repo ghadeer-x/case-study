@@ -1,0 +1,68 @@
+{
+  "rows": {
+    "records": {
+      "facility A": {
+        "facility_name": "Facility A",
+        "commitment_amount": "9000000",
+        "currency": "SAR"
+      },
+      "facility B": {
+        "facility_name": "Facility B",
+        "purpose": "capital_expenditure",
+        "commitment_amount": "8000000",
+        "currency": "SAR"
+      },
+      "facility C": {
+        "facility_name": "Facility C",
+        "draw_structure": "term",
+        "commitment_amount": "7000000"
+      }
+    },
+    "asked": [
+      "C | facility.currency | missing | facilities.currency_not_stated"
+    ],
+    "rejected": []
+  },
+  "disagrees": {
+    "records": {
+      "facility B": {
+        "facility_name": "Facility B",
+        "currency": "SAR"
+      }
+    },
+    "asked": [
+      "B | facility.draw_structure | conflict | term | revolving",
+      "B | facility.commitment_amount | conflict | 8000000 | 8500000"
+    ],
+    "rejected": []
+  },
+  "drawn": {
+    "records": {},
+    "asked": [],
+    "rejected": []
+  },
+  "sentence": {
+    "records": {},
+    "asked": [],
+    "rejected": []
+  },
+  "revolvingMurabaha": {
+    "records": {
+      "facility A": {
+        "facility_name": "Facility A",
+        "financing_form": "murabaha",
+        "commitment_amount": "6000000",
+        "currency": "SAR"
+      },
+      "facility B": {
+        "facility_name": "Facility B",
+        "draw_structure": "revolving",
+        "financing_form": "murabaha",
+        "commitment_amount": "7000000",
+        "currency": "SAR"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  }
+}

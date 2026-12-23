@@ -1,0 +1,34 @@
+# The engine supplies identity and lifecycle fields. Blueprints own the other values.
+format: 1
+data_sources:
+  shared: {}
+
+state_groups:
+  open: {}
+  closed: {}
+
+interfaces:
+  work_item:
+    properties:
+      id: {type: uuid}
+      title: {type: text}
+      state: {type: uuid}
+      state_group: {type: text}
+  party:
+    properties:
+      id: {type: uuid}
+      display_name: {type: text}
+  # The owning blueprint decides who may change the time range.
+  schedule:
+    properties:
+      id: {type: uuid}
+      title: {type: text}
+      scheduled_start: {type: date_time}
+      scheduled_end: {type: date_time}
+
+# A value made of several parts. Code implements each type, and activation refuses a release that differs from it.
+value_types:
+  money:
+    parts:
+      amount: {type: decimal}
+      currency: {type: text, unit: currency_code}

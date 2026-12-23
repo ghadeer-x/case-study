@@ -1,0 +1,5 @@
+{
+  "code": "invalid_binding",
+  "path": "core/modules/address_book.yaml",
+  "line": 7
+}

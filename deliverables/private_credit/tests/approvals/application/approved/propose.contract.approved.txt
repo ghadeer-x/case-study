@@ -1,0 +1,58 @@
+{
+  "records": {},
+  "reviews": [],
+  "rejected": [
+    [
+      "faulty.undeclared@1",
+      "undeclared_target",
+      "7",
+      "property:facilities.agreement.governing_law"
+    ],
+    [
+      "faulty.wrong_record@1",
+      "wrong_record",
+      "7",
+      "property:facilities.agreement.governing_law"
+    ],
+    [
+      "faulty.invented_quote@1",
+      "invalid_span",
+      "7",
+      "property:facilities.agreement.governing_law"
+    ],
+    [
+      "faulty.foreign_link@1",
+      "wrong_record",
+      "7",
+      "relationship:facilities.covenant_limit.covenant"
+    ],
+    [
+      "faulty.throws@1",
+      "rule_failed",
+      "7",
+      null
+    ],
+    [
+      "faulty.resolver_throws@1",
+      "rule_failed",
+      null,
+      null
+    ],
+    [
+      "faulty.resolver_invents@1",
+      "invalid_span",
+      null,
+      "property:facilities.agreement.governing_law"
+    ],
+    [
+      "faulty.resolver_withdraws_unknown@1",
+      "invalid_candidate",
+      null,
+      "property:facilities.agreement.governing_law"
+    ]
+  ],
+  "withdrawn": [
+    "faulty.honest@1 by faulty.resolver_withdraws@1: governing_law"
+  ],
+  "skipped": []
+}

@@ -1,0 +1,9 @@
+{
+  "parallel": true,
+  "outside": true,
+  "loop": true,
+  "mirrored": true,
+  "missing": [
+    "parent"
+  ]
+}

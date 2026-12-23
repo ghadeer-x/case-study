@@ -1,0 +1,13 @@
+{
+  "One Hundred Twenty-Five Million": "125000000",
+  "one hundred and twenty million five hundred thousand": "120500000",
+  "120.5 million": "120500000",
+  "75 Million": "75000000",
+  "Two Billion Three Million": "2003000000",
+  "million five": null,
+  "five thousand two million": null,
+  "Zero": null,
+  "1.2345 thousand": null,
+  "SAR 75 Million": null,
+  "the Lender": null
+}

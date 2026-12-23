@@ -1,0 +1,8 @@
+# Library Application: every material the shared data source holds, including files imported from other applications.
+format: 1
+application: library
+root: knowledge
+sources:
+  source_material: shared
+  directory: shared
+  classification: shared

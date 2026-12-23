@@ -1,0 +1,84 @@
+{
+  "Clause 3: The Margin is reduced to 3.25% per annum if Leverage is below 2.50:1.": {
+    "asked": [
+      "pricing_term: facilities.change_not_read",
+      "covenant_limit: facilities.change_not_read"
+    ]
+  },
+  "Clause 3: The Margin is reduced to 3.25% per annum for the Interest Period ending in September.": {
+    "asked": [
+      "pricing_term: facilities.change_not_read"
+    ]
+  },
+  "Clause 3: With effect from the next Interest Period, the Margin is reduced to 3.25% per annum.": {
+    "asked": [
+      "pricing_term: facilities.change_not_read"
+    ]
+  },
+  "Clause 3: The Margin is increased by 0.25% per annum.": {
+    "asked": [
+      "pricing_term: facilities.change_not_read"
+    ]
+  },
+  "Clause 3: The step-down Margin is reduced to 2.90% per annum.": {
+    "asked": [
+      "pricing_term: facilities.change_not_read"
+    ]
+  },
+  "Clause 3: The Margin is increased to 3% to 4% per annum.": {
+    "asked": [
+      "pricing_term: facilities.change_not_read"
+    ]
+  },
+  "Clause 1: The Commitment is increased to USD 55,000,000.": {
+    "asked": [
+      "facility: facilities.change_not_read"
+    ]
+  },
+  "Clause 1: The Commitments under Facility A and Facility B are increased to USD 55,000,000.": {
+    "asked": [
+      "facility: facilities.change_not_read"
+    ]
+  },
+  "Clause 1: The commitment fee under Facility A is increased to USD 100,000.": {
+    "asked": [
+      "facility: facilities.change_not_read"
+    ]
+  },
+  "Clause 4: The Final Maturity Date of Facility A is extended by twelve (12) months.": {
+    "asked": [
+      "facility: facilities.change_not_read"
+    ]
+  },
+  "Clause 3: The Margin is reduced to 3.25% per annum. The Final Maturity Date of Facility A is extended by one year.\n(b) Clause 5(a): Leverage is increased to 4.00:1.": {
+    "terms": [
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "325",
+        "pricing_term": "Margin"
+      }
+    ],
+    "asked": [
+      "facility: facilities.change_not_read"
+    ]
+  },
+  "Clause 3: The Margin is reduced to 3.25% per annum. The Commitment under Facility A is increased to USD 55,000,000.": {
+    "terms": [
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "325",
+        "pricing_term": "Margin"
+      }
+    ],
+    "asked": [
+      "facility: facilities.change_not_read"
+    ]
+  },
+  "Clause 9: The notice address is changed. Each Commitment under the Agreement, as amended by this letter, remains in force.": {
+    "asked": [
+      "clauses: facilities.change_not_read"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "production": {
+    "message": "Save failed: {code} for [removed] with email [EMAIL] and payload [removed]",
+    "properties": {
+      "command": "facilities.update",
+      "code": "persistence__errors__conflict",
+      "facilityId": "FAC-001",
+      "apiKey": "[SECRET]",
+      "note": "Contact [PHONE]"
+    }
+  },
+  "development": {
+    "message": "Save failed: {code} for {cause} with email [EMAIL] and payload {dto}",
+    "properties": {
+      "command": "facilities.update",
+      "code": "persistence__errors__conflict",
+      "facilityId": "FAC-001",
+      "apiKey": "[SECRET]",
+      "cause": "DB timeout at /Users/dev/app.ts for [EMAIL]",
+      "stack": "Error: at line 1",
+      "dto": {
+        "borrower": "Najd Logistics Holdings LLC",
+        "amount": 75000000
+      },
+      "note": "Contact [PHONE]",
+      "causeIsErrorInstance": true,
+      "causeIsSameErrorInstance": false
+    }
+  },
+  "originalCauseUntouched": "DB timeout at /Users/dev/app.ts for cfo@najd.example"
+}

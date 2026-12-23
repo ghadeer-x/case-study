@@ -1,0 +1,10 @@
+format: 1
+application: fund_desk
+root: fund_investments
+sources:
+  investments: shared
+  financing_servicing: shared
+  facilities: shared
+  credit_risk: shared
+  directory: shared
+  source_material: shared

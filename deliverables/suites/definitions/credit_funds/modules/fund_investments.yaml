@@ -1,0 +1,43 @@
+# Connects CMA financing funds, portfolios and acquisitions to their originators, servicers, obligor groups and underlying contracts.
+format: 1
+module: fund_investments
+blueprints: [investments, financing_servicing, facilities, credit_risk, directory, source_material]
+bindings:
+  - relationship: facilities.agreement_party.party
+    targets: [directory.organization]
+  - relationship: credit_risk.borrower_limit.borrower
+    targets: [directory.organization]
+  - relationship: credit_risk.obligor_group_member.organization
+    targets: [directory.organization]
+relationships:
+  acquisition_originator:
+    object: investments.portfolio_acquisition
+    target: directory.organization
+    cardinality: many_to_one
+    actions: [investments.record_acquisition]
+    write_permissions: [investments.record_acquisition, directory.read]
+  acquisition_servicer:
+    object: investments.portfolio_acquisition
+    target: directory.organization
+    cardinality: many_to_one
+    optional: true
+    actions: [investments.record_acquisition]
+    write_permissions: [investments.record_acquisition, directory.read]
+  acquisition_source:
+    object: investments.portfolio_acquisition
+    target: source_material.material
+    cardinality: many_to_one
+    optional: true
+    actions: [investments.record_acquisition]
+    write_permissions: [investments.record_acquisition, source_material.read]
+  right_contract:
+    object: investments.position_right
+    target: financing_servicing.financing_contract
+    cardinality: many_to_one
+    actions: [investments.add_position_right]
+    write_permissions: [investments.add_position_right, financing_servicing.read]
+profiles:
+  fund_reader:
+    roles: [investments.reader, financing_servicing.reader, facilities.reader, credit_risk.reader, directory.reader, source_material.reader]
+  fund_manager:
+    roles: [investments.manager, financing_servicing.reader, facilities.reader, credit_risk.reader, directory.reader, source_material.reader]

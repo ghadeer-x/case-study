@@ -1,0 +1,40 @@
+{
+  "The Margin is 3.25% per annum, reducing to 3.00% per annum": {
+    "value": {
+      "bps": "325",
+      "perAnnum": true
+    },
+    "from": "3.25%"
+  },
+  "reducing to 3.00% per annum": {
+    "value": {
+      "bps": "300",
+      "perAnnum": true
+    },
+    "from": "3.00%"
+  },
+  "a margin of 325 bps": {
+    "value": {
+      "bps": "325",
+      "perAnnum": false
+    },
+    "from": "325 bps"
+  },
+  "3.125 per cent": {
+    "value": {
+      "bps": "312.5",
+      "perAnnum": false
+    },
+    "from": "3.125 per cent"
+  },
+  "0.5%": {
+    "value": {
+      "bps": "50",
+      "perAnnum": false
+    },
+    "from": "0.5%"
+  },
+  "between 3-4%": "document_extraction__errors__ambiguous_rate",
+  "3% to 4% per annum": "document_extraction__errors__ambiguous_rate",
+  "Plot 14": "document_extraction__errors__no_match"
+}

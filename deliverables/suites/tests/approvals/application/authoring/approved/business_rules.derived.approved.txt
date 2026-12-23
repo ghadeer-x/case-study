@@ -1,0 +1,11 @@
+{
+  "same": [
+    "derived_field_write /objects/exposure_check/actions/measure_exposure/writes/2"
+  ],
+  "other": [
+    "derived_field_write /objects/exposure_check/actions/replace_result/writes/0"
+  ],
+  "unknown": [
+    "unknown_field /objects/exposure_check/actions/measure_exposure/derives/0"
+  ]
+}

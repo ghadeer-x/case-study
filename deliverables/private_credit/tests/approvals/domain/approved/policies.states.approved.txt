@@ -1,0 +1,82 @@
+{
+  "allocate": [
+    [],
+    [
+      "allocation_ready"
+    ],
+    [
+      "allocation_ready"
+    ]
+  ],
+  "allocateCancelled": [
+    "facility_active"
+  ],
+  "allocateOutsider": [
+    "named_lender"
+  ],
+  "transfer": [
+    [],
+    [
+      "transfer_ready"
+    ],
+    [
+      "transfer_ready"
+    ]
+  ],
+  "transferMatured": [
+    "facility_active"
+  ],
+  "cancel": {
+    "ready": [],
+    "openDraw": [
+      "no_open_drawdowns"
+    ],
+    "inReview": [
+      "terms_ready"
+    ]
+  },
+  "mature": {
+    "onMaturity": [],
+    "early": [
+      "maturity_reached"
+    ],
+    "noMaturityDate": [
+      "has_maturity_date"
+    ],
+    "inReview": [
+      "terms_ready"
+    ]
+  },
+  "repay": {
+    "ready": [],
+    "openDraw": [
+      "no_open_drawdowns"
+    ],
+    "inReview": [
+      "terms_ready"
+    ]
+  },
+  "clear": [
+    [],
+    [
+      "within_limit"
+    ],
+    [
+      "final_terms"
+    ],
+    [
+      "final_terms",
+      "within_limit"
+    ]
+  ],
+  "review": [
+    [],
+    [],
+    [
+      "final_terms"
+    ],
+    [
+      "final_terms"
+    ]
+  ]
+}

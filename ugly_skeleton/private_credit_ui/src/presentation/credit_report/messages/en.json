@@ -1,0 +1,14 @@
+{
+  "private_credit__report__mandate": "Borrower limit",
+  "private_credit__report__save": "Save exposure snapshot",
+  "private_credit__report__saving": "Saving exposure snapshot",
+  "private_credit__report__saved": "Snapshot saved in Outstanding positions.",
+  "private_credit__report__failed": "Could not save the snapshot. Check the date, facility data and access.",
+  "private_credit__report__dateRequired": "Choose a reporting date.",
+  "private_credit__find__borrower": "Borrowers",
+  "private_credit__find__agreements": "Agreements",
+  "private_credit__find__commitment": "Original commitment amount",
+  "private_credit__find__maturity": "Original maturity date",
+  "private_credit__find__basisPoints": "{value} bps",
+  "private_credit__report__asOf": "As of"
+}

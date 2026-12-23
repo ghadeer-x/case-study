@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:a27:suites:v1",
+  "title": "Suite definitions, Format 1",
+  "oneOf": [
+    { "$ref": "#/definitions/shared" },
+    { "$ref": "#/definitions/blueprint" },
+    { "$ref": "#/definitions/module" },
+    { "$ref": "#/definitions/application" }
+  ],
+  "definitions": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "path": { "type": "string", "pattern": "^[a-z][a-z0-9_]*([.][a-z][a-z0-9_]*)*$" },
+    "names": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/definitions/name" } },
+    "paths": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/definitions/path" } },
+    "pathOrPaths": { "anyOf": [{ "$ref": "#/definitions/path" }, { "$ref": "#/definitions/paths" }] },
+    "nameOrNames": { "anyOf": [{ "$ref": "#/definitions/name" }, { "$ref": "#/definitions/names" }] },
+    "scalar": { "type": ["string", "number", "boolean", "null"] },
+    "emptyDeclarations": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": { "type": "object", "maxProperties": 0 }
+    },
+    "shared": {
+      "type": "object", "required": ["format"], "minProperties": 2, "additionalProperties": false,
+      "properties": {
+        "format": { "const": 1 },
+        "data_sources": { "$ref": "#/definitions/emptyDeclarations" },
+        "state_groups": { "$ref": "#/definitions/emptyDeclarations" },
+        "interfaces": { "$ref": "#/definitions/interfaces" },
+        "value_types": { "$ref": "#/definitions/valueTypes" }
+      }
+    },
+    "valueTypes": {
+      "description": "Values made of several parts, such as an amount and its currency. Code implements each one.",
+      "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object", "required": ["parts"], "additionalProperties": false,
+        "properties": {
+          "parts": {
+            "type": "object", "minProperties": 2, "propertyNames": { "$ref": "#/definitions/name" },
+            "additionalProperties": {
+              "type": "object", "required": ["type"], "additionalProperties": false,
+              "properties": {
+                "type": { "enum": ["text", "integer", "decimal", "boolean", "date", "date_time"] },
+                "unit": { "$ref": "#/definitions/name" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "interfaces": {
+      "description": "Shared concepts several objects implement. A blueprint's own are implemented only by its own objects.",
+      "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object", "required": ["properties"], "additionalProperties": false,
+        "properties": {
+          "properties": { "$ref": "#/definitions/interfaceProperties" }
+        }
+      }
+    },
+    "blueprint": {
+      "type": "object", "required": ["format", "blueprint", "objects"], "additionalProperties": false,
+      "properties": {
+        "format": { "const": 1 },
+        "blueprint": { "$ref": "#/definitions/name" },
+        "interfaces": { "$ref": "#/definitions/interfaces" },
+        "objects": { "$ref": "#/definitions/objects" },
+        "roles": { "$ref": "#/definitions/roles" }
+      }
+    },
+    "objects": {
+      "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "implements": { "$ref": "#/definitions/names" },
+          "groups": {
+            "description": "Fields of the object that together form one value of a shared value type: each part names a field.",
+            "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+            "additionalProperties": {
+              "type": "object", "required": ["type"], "minProperties": 3,
+              "properties": { "type": { "$ref": "#/definitions/name" } },
+              "additionalProperties": { "$ref": "#/definitions/name" }
+            }
+          },
+          "read_permissions": { "$ref": "#/definitions/names" },
+          "work": {
+            "type": "object", "minProperties": 1, "additionalProperties": false,
+            "properties": {
+              "assignee": { "$ref": "#/definitions/name" },
+              "due": { "$ref": "#/definitions/name" },
+              "date": { "$ref": "#/definitions/name" }
+            }
+          },
+          "per_user": { "type": "boolean" },
+          "properties": { "$ref": "#/definitions/properties" },
+          "relationships": {
+            "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+            "additionalProperties": {
+              "type": "object", "required": ["cardinality"], "additionalProperties": false,
+              "oneOf": [{ "required": ["target"] }, { "required": ["target_interface"] }],
+              "properties": {
+                "target": {
+                  "description": "One object of this Blueprint, or a list of them: a link that may point at any one of these.",
+                  "$ref": "#/definitions/nameOrNames"
+                },
+                "target_interface": { "$ref": "#/definitions/name" },
+                "cardinality": { "$ref": "#/definitions/cardinality" },
+                "inverse": { "$ref": "#/definitions/name" },
+                "optional": { "type": "boolean" },
+                "contains": {
+                  "description": "This record belongs to the one the link points at. At most one per object, never optional, never in a cycle.",
+                  "const": true
+                },
+                "aggregate": {
+                  "description": "This record is a member of the aggregate of the record the link points at. Rules across an aggregate hold in one change. At most one per object, required, to one object, never in a cycle.",
+                  "const": true
+                }
+              }
+            }
+          },
+          "expects": { "$ref": "#/definitions/names" },
+          "states": {
+            "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+            "additionalProperties": {
+              "type": "object", "required": ["state_group"], "additionalProperties": false,
+              "properties": {
+                "state_group": { "$ref": "#/definitions/name" },
+                "locks": { "$ref": "#/definitions/names" },
+                "required": { "$ref": "#/definitions/names" }
+              }
+            }
+          },
+          "actions": {
+            "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+            "additionalProperties": {
+              "type": "object", "minProperties": 1, "additionalProperties": false,
+              "properties": {
+                "from": { "$ref": "#/definitions/nameOrNames" },
+                "requires_action": { "$ref": "#/definitions/pathOrPaths" },
+                "to": { "$ref": "#/definitions/nameOrNames" },
+                "writes": { "$ref": "#/definitions/names" },
+                "derives": { "$ref": "#/definitions/names" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "propertyType": { "enum": ["text", "boolean", "choice", "integer", "decimal", "date", "date_time", "url", "revision_ref", "tag", "field_ref"] },
+    "properties": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object", "required": ["type"], "additionalProperties": false,
+        "properties": {
+          "type": { "$ref": "#/definitions/propertyType" },
+          "optional": { "type": "boolean" },
+          "many": { "type": "boolean" },
+          "unit": { "$ref": "#/definitions/name" },
+          "pii": { "enum": ["person", "org", "id", "iban", "email", "phone", "secret", "sensitive_field"] },
+          "default": { "$ref": "#/definitions/scalar" },
+          "choices": { "allOf": [{ "$ref": "#/definitions/emptyDeclarations" }, { "type": "object", "minProperties": 1 }] },
+          "of": {
+            "description": "For a field_ref: the link whose record the value names a field of.",
+            "$ref": "#/definitions/name"
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "type": { "const": "choice" } } },
+            "then": { "required": ["choices"] },
+            "else": { "not": { "required": ["choices"] } }
+          },
+          {
+            "if": { "properties": { "type": { "const": "field_ref" } } },
+            "then": { "required": ["of"] },
+            "else": { "not": { "required": ["of"] } }
+          }
+        ]
+      }
+    },
+    "cardinality": { "enum": ["one_to_one", "one_to_many", "many_to_one", "many_to_many"] },
+    "roles": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object", "required": ["permissions"], "additionalProperties": false,
+        "properties": { "permissions": { "$ref": "#/definitions/names" } }
+      }
+    },
+    "module": {
+      "type": "object", "required": ["format", "module", "blueprints"], "additionalProperties": false,
+      "properties": {
+        "format": { "const": 1 },
+        "module": { "$ref": "#/definitions/name" },
+        "blueprints": { "$ref": "#/definitions/names" },
+        "bindings": { "$ref": "#/definitions/bindings" },
+        "relationships": { "$ref": "#/definitions/links" },
+        "profiles": { "$ref": "#/definitions/profiles" }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["relationship", "targets"], "additionalProperties": false,
+        "properties": {
+          "relationship": { "$ref": "#/definitions/path" },
+          "targets": { "$ref": "#/definitions/paths" },
+          "suite_wide": { "const": true }
+        }
+      }
+    },
+    "links": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object", "required": ["object", "target", "cardinality", "write_permissions"], "additionalProperties": false,
+        "properties": {
+          "object": { "$ref": "#/definitions/path" },
+          "target": { "$ref": "#/definitions/path" },
+          "cardinality": { "$ref": "#/definitions/cardinality" },
+          "inverse": { "$ref": "#/definitions/name" },
+          "actions": { "$ref": "#/definitions/paths" },
+          "write_permissions": { "$ref": "#/definitions/paths" },
+          "properties": { "$ref": "#/definitions/properties" },
+          "optional": { "type": "boolean" },
+          "aggregate": {
+            "description": "This record is a member of the aggregate of the record the link points at. Rules across an aggregate hold in one change. At most one per object, required, to one object, never in a cycle.",
+            "const": true
+          }
+        }
+      }
+    },
+    "profiles": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "type": "object", "required": ["roles"], "additionalProperties": false,
+        "properties": {
+          "roles": { "$ref": "#/definitions/paths" },
+          "through": {
+            "description": "A grant of this profile acts for one record, and reaches the records that belong to whatever links to it through this link.",
+            "type": "object", "required": ["link"], "additionalProperties": false,
+            "properties": {
+              "link": { "$ref": "#/definitions/path" },
+              "when": {
+                "description": "Only links from a record whose choice holds one of these values count.",
+                "type": "object", "propertyNames": { "$ref": "#/definitions/name" },
+                "additionalProperties": { "$ref": "#/definitions/names" }
+              },
+              "shows": {
+                "description": "Links from a reached record whose target the person may also read, but not change. The target's own links stay closed.",
+                "$ref": "#/definitions/paths"
+              }
+            }
+          }
+        }
+      }
+    },
+    "application": {
+      "type": "object", "required": ["format", "application", "root", "sources"], "additionalProperties": false,
+      "properties": {
+        "format": { "const": 1 },
+        "application": { "$ref": "#/definitions/name" },
+        "root": { "$ref": "#/definitions/name" },
+        "sources": { "$ref": "#/definitions/sources" }
+      }
+    },
+    "sources": {
+      "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": { "$ref": "#/definitions/name" }
+    },
+    "messages": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/path" },
+      "additionalProperties": { "type": "string", "pattern": "\\S" }
+    },
+    "interfaceProperties": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "$ref": "#/definitions/name" },
+      "additionalProperties": {
+        "anyOf": [
+          { "$ref": "#/definitions/properties/additionalProperties" },
+          {
+            "type": "object", "required": ["type"], "additionalProperties": false,
+            "properties": {
+              "type": { "const": "uuid" },
+              "many": { "type": "boolean" },
+              "optional": { "type": "boolean" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

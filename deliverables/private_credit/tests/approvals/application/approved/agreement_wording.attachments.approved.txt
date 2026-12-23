@@ -1,0 +1,48 @@
+{
+  "included": {
+    "records": {
+      "facility A": {
+        "facility_name": "Facility A",
+        "repayment_profile": "quarterly instalments as set out in Schedule 2",
+        "repayment_schedule_reference": "Schedule 2"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  },
+  "titled": {
+    "records": {
+      "facility A": {
+        "facility_name": "Facility A",
+        "repayment_profile": "quarterly instalments as set out in Schedule 2",
+        "repayment_schedule_reference": "Schedule 2"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  },
+  "mentioned": {
+    "records": {
+      "facility A": {
+        "facility_name": "Facility A",
+        "repayment_profile": "quarterly instalments as set out in Schedule 2 and the notice"
+      }
+    },
+    "asked": [
+      "A | facility.repayment_schedule_reference | uncertain | facilities.schedule_not_attached | Schedule 2"
+    ],
+    "rejected": []
+  },
+  "contents": {
+    "records": {
+      "facility A": {
+        "facility_name": "Facility A",
+        "repayment_profile": "quarterly instalments as set out in Schedule 2"
+      }
+    },
+    "asked": [
+      "A | facility.repayment_schedule_reference | uncertain | facilities.schedule_not_attached | Schedule 2"
+    ],
+    "rejected": []
+  }
+}

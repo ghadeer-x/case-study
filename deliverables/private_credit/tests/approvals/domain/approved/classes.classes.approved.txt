@@ -1,0 +1,43 @@
+{
+  "facility": {
+    "commitment": "1000.500 KWD",
+    "state": "active",
+    "zero": "invalid_amount"
+  },
+  "borrowerLimit": [
+    "kept",
+    "kept",
+    "single_limit_target",
+    "single_limit_target",
+    "invalid_amount"
+  ],
+  "exposure": [
+    "kept",
+    "invalid"
+  ],
+  "margins": [
+    "kept",
+    "kept",
+    "negative_margin",
+    "negative_margin"
+  ],
+  "covenantLimit": {
+    "ratio": "kept",
+    "amount": "1000.50 SAR",
+    "finer": "threshold_places"
+  },
+  "termChange": {
+    "margin": "negative_margin",
+    "commitment": "invalid_amount",
+    "maturity": "kept"
+  },
+  "evidence": [
+    "kept",
+    "invalid_location",
+    "invalid_location"
+  ],
+  "commitments": [
+    "kept",
+    "invalid_amount"
+  ]
+}

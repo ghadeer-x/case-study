@@ -1,0 +1,52 @@
+# Connects each accounting book to its fund or legal entity, and links journal entries to typed credit/fund source events.
+format: 1
+module: financial_accounting
+blueprints: [accounting, investments, financing_servicing, directory]
+relationships:
+  book_fund:
+    object: accounting.accounting_book
+    target: investments.fund
+    cardinality: many_to_one
+    optional: true
+    actions: [accounting.add_book]
+    write_permissions: [accounting.add_book, investments.read]
+  book_entity:
+    object: accounting.accounting_book
+    target: directory.organization
+    cardinality: many_to_one
+    optional: true
+    actions: [accounting.add_book]
+    write_permissions: [accounting.add_book, directory.read]
+  posting_contract:
+    object: accounting.journal_entry
+    target: financing_servicing.financing_contract
+    cardinality: many_to_one
+    optional: true
+    actions: [accounting.post_journal]
+    write_permissions: [accounting.post_journal, financing_servicing.read]
+  posting_receipt:
+    object: accounting.journal_entry
+    target: financing_servicing.receipt
+    cardinality: many_to_one
+    optional: true
+    actions: [accounting.post_journal]
+    write_permissions: [accounting.post_journal, financing_servicing.read]
+  posting_acquisition:
+    object: accounting.journal_entry
+    target: investments.portfolio_acquisition
+    cardinality: many_to_one
+    optional: true
+    actions: [accounting.post_journal]
+    write_permissions: [accounting.post_journal, investments.read]
+  posting_valuation:
+    object: accounting.journal_entry
+    target: investments.position_valuation
+    cardinality: many_to_one
+    optional: true
+    actions: [accounting.post_journal]
+    write_permissions: [accounting.post_journal, investments.read]
+profiles:
+  accounting_reader:
+    roles: [accounting.reader, investments.reader, financing_servicing.reader, directory.reader]
+  accountant:
+    roles: [accounting.accountant, investments.reader, financing_servicing.reader, directory.reader]

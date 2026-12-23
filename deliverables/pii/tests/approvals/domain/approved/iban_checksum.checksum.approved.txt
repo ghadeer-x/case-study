@@ -1,0 +1,6 @@
+{
+  "masked": "Task 019b4a3e-5d3f-7a12-af52-c97bbead6f18 pays [IBAN_1], not SA0380000000608010167518",
+  "reply": "Confirmed sa0380000000608010167519.",
+  "logLine": "pay [IBAN] today",
+  "modelText": "pay [IBAN_1] today"
+}

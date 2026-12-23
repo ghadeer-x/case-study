@@ -1,0 +1,6 @@
+{
+  "pagination__next": "التالي",
+  "pagination__previous": "السابق",
+  "pagination__size": "صفوف الصفحة",
+  "pagination__range": "{start}–{end} من {total}"
+}

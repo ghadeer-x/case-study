@@ -1,0 +1,9 @@
+{
+  "naseej__calendar__open": "فتح التقويم",
+  "naseej__calendar__previous": "الشهر السابق",
+  "naseej__calendar__next": "الشهر التالي",
+  "naseej__calendar__hour": "الساعة",
+  "naseej__calendar__minute": "الدقيقة",
+  "naseej__calendar__invalid": "التاريخ غير صحيح. مثال لتاريخ صحيح ⁦2026-01-31⁩.",
+  "naseej__calendar__invalidTime": "التاريخ أو الوقت غير صحيح. مثال ⁦2026-01-31 14:30⁩."
+}

@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Naseej/Foundation/Menu/Overview" />
+
+# Menus
+
+A menu shows a list of links in a floating panel. Select the menu for the users who must open it.
+
+- Use `ClickMenu` by default. A click, a touch, or the Enter key opens it. All users can open it.
+- Use `HoverMenu` only for a pointer shortcut. Only a mouse or pen hover opens it. Each link in the menu must also have a different path for touch users and keyboard users, for example the breadcrumb links and the sidebar.
+
+Import the menus from `@a27/naseej/foundation/menu/index.js`. Do not import the registry dropdown menu or the hover card.
+
+The two menus have the same props and the same look. Thus you can change one menu to the other with no other change.
+
+## Props
+
+- `label`: the translated name of the menu, for example "Spaces".
+- `links`: the links, in the order that the menu shows them. Each link has a `title` and an `href`. The menu shows each title as the user wrote it.
+- `currentHref`: the `href` of the current location. The menu marks this link with `aria-current="page"`.
+- `boundary`: optional. The element that the menu stays above, for example the main page. Without it, the window is the limit.
+- `moreLabel`: the translated text of the row that shows the omitted links, for example "40 more". The menu gives the number.
+- `trigger`: a snippet that renders the trigger. Spread its `props` on the trigger element.
+- `onOpenChange`: called when the menu opens or closes.
+
+If one use needs a different order, make the order in the application code beside that use. For example, the top bar address puts the current record first. Keep the menu general.
+
+## Long menus
+
+- A long menu opens with a short list: the first five links and a row with the number of the other links. If only one link is omitted, the menu shows all links.
+- The row shows all links in the same menu, beside its trigger. In `ClickMenu`, focus goes to the first link that the row adds.
+- Each opening starts with the short list again.
+- The menu ends 84 px above its lower edge: the window bottom, or the lower edge of the `boundary` element. It follows the window size, and each row keeps its height.
+- The rows scroll inside the menu. A fade at the bottom shows that more rows follow. A scroll at the end of the list does not move the page.
+
+## Access
+
+| Behavior | `ClickMenu` | `HoverMenu` |
+| --- | --- | --- |
+| Opens on | Click, touch, Enter key | Mouse or pen hover |
+| Trigger announces a popup | Yes, with `aria-haspopup` and `aria-expanded` | No |
+| Focus goes into the menu | Yes. The arrow keys move between the links. | No. The links are not in the tab order. |
+| Escape closes the menu | Yes. Focus goes back to the trigger. | Yes |
+
+Write a code comment where you use `HoverMenu` that tells the other path for touch users and keyboard users.
+
+## Theme and direction
+
+The menu is not in a portal. Thus it gets the `data-theme` of the area that contains it. The menu uses the text direction of its trigger, so it follows a space with a different locale.
+
+## Examples
+
+```svelte
+<ClickMenu label={m.workbench_spaces()} {links} currentHref={space.href}>
+    {#snippet trigger(props)}
+        <button {...props} type="button">{space.title}</button>
+    {/snippet}
+</ClickMenu>
+
+<!-- Touch users and keyboard users use the breadcrumb links and the sidebar. -->
+<HoverMenu label={m.workbench_pages()} {links} currentHref={page.href}>
+    {#snippet trigger(props)}
+        <a {...props} href={page.href}>{page.title}</a>
+    {/snippet}
+</HoverMenu>
+```
+
+Open a menu page to try each menu. Use the **Language** menu to see the menu in a right-to-left locale.

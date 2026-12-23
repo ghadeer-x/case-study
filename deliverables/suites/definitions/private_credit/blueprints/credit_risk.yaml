@@ -1,0 +1,77 @@
+# Borrower and obligor-group limits: one monitored organization or connected corporate group, currency and principal limit.
+# Snapshots measure settled principal across the selected facilities on a reporting date.
+format: 1
+blueprint: credit_risk
+objects:
+  obligor_group:
+    properties:
+      group_name: {type: text}
+      external_ref: {type: text, optional: true}
+    actions:
+      add_obligor_group:
+        from: new
+        writes: [group_name, external_ref]
+
+  obligor_group_member:
+    properties:
+      relationship_kind:
+        type: choice
+        choices:
+          parent: {}
+          subsidiary: {}
+          affiliate: {}
+    relationships:
+      obligor_group: {target: obligor_group, cardinality: many_to_one, aggregate: true}
+      organization: {target_interface: party, cardinality: many_to_one}
+    states:
+      active: {state_group: open}
+      removed: {state_group: closed}
+    actions:
+      add_group_member:
+        from: new
+        to: active
+        writes: [obligor_group, organization, relationship_kind]
+      remove_group_member: {from: active, to: removed}
+
+  borrower_limit:
+    groups:
+      limit: {type: money, amount: limit_amount, currency: currency}
+    properties:
+      currency: {type: text}
+      limit_amount: {type: decimal}
+      effective_date: {type: date}
+      end_date: {type: date, optional: true}
+    relationships:
+      borrower: {target_interface: party, cardinality: many_to_one, optional: true}
+      obligor_group: {target: obligor_group, cardinality: many_to_one, optional: true}
+    actions:
+      add_borrower_limit:
+        from: new
+        writes: [borrower, obligor_group, currency, limit_amount, effective_date, end_date]
+
+  exposure_check:
+    properties:
+      as_of: {type: date}
+      # Zero is a valid balance, and an exceeded limit has negative headroom, so neither is a monetary_amount.
+      outstanding_amount: {type: decimal}
+      headroom: {type: decimal}
+      outcome:
+        type: choice
+        choices:
+          within_limit: {}
+          over_limit: {}
+    relationships:
+      borrower_limit: {target: borrower_limit, cardinality: many_to_one}
+    actions:
+      measure_exposure:
+        from: new
+        writes: [borrower_limit, as_of]
+        derives: [outstanding_amount, headroom, outcome]
+
+roles:
+  reader:
+    permissions: [read]
+  limit_manager:
+    permissions: [read, add_obligor_group, add_group_member, remove_group_member, add_borrower_limit]
+  analyst:
+    permissions: [read, measure_exposure]

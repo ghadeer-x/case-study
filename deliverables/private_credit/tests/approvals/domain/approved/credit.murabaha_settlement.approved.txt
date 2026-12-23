@@ -1,0 +1,8 @@
+{
+  "atCostOnly": "funded",
+  "atFullSalePrice": "repaid",
+  "pricingMatch": true,
+  "pricingInterest": "interest_on_murabaha",
+  "pricingTooLow": "profit_pricing_mismatch",
+  "pricingOverridden": true
+}

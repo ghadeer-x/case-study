@@ -1,0 +1,74 @@
+{
+  "najdA": [
+    {
+      "value": "leverage",
+      "quoted": "Leverage",
+      "candidate": false,
+      "exact": true
+    }
+  ],
+  "najdB": [
+    {
+      "value": "debt_service_cover",
+      "quoted": "Debt Service Cover Ratio",
+      "candidate": false,
+      "exact": true
+    }
+  ],
+  "longest": [
+    {
+      "value": "leverage",
+      "quoted": "Leverage Ratio",
+      "candidate": false,
+      "exact": true
+    }
+  ],
+  "candidate": [
+    {
+      "value": "leverage",
+      "quoted": "Debt to EBITDA",
+      "candidate": true,
+      "exact": true
+    }
+  ],
+  "ocrSlip": [
+    {
+      "value": "leverage",
+      "quoted": "Leverege",
+      "candidate": false,
+      "exact": false
+    }
+  ],
+  "shortWordNoAllowance": [],
+  "wrappedLine": [
+    {
+      "value": "gte",
+      "quoted": "shall not be\nless than",
+      "candidate": false,
+      "exact": true
+    }
+  ],
+  "operators": [
+    {
+      "value": "lte",
+      "quoted": "shall not exceed",
+      "candidate": false,
+      "exact": true
+    },
+    {
+      "value": "gte",
+      "quoted": "shall not be less than",
+      "candidate": false,
+      "exact": true
+    }
+  ],
+  "arabicWithDiacritics": [
+    {
+      "value": "leverage",
+      "quoted": "نِسْبَة الرّافعة المالية",
+      "candidate": false,
+      "exact": true
+    }
+  ],
+  "unknownGroup": []
+}

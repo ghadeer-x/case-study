@@ -1,0 +1,8 @@
+{
+  "words": 68,
+  "attempts": 64,
+  "rateFirst": true,
+  "unfitCrops": [],
+  "rate": "٤٪",
+  "retry": null
+}

@@ -1,0 +1,21 @@
+{
+  "scrubbed": {
+    "facilityId": "FAC-001",
+    "authorization": "[SECRET]",
+    "apiKey": "[SECRET]",
+    "nested": {
+      "email": "[EMAIL]",
+      "note": "IBAN [IBAN]",
+      "err": {
+        "name": "Error",
+        "message": "Declined for [EMAIL] with [SECRET]"
+      }
+    },
+    "self": "[Circular]"
+  },
+  "originalUnchanged": {
+    "authorization": "Bearer raw-secret-header-value",
+    "apiKey": "opaque-non-prefixed-key",
+    "errorMessage": "Declined for cfo@najd.example with sk-live-secretkey1234567890"
+  }
+}

@@ -1,0 +1,8 @@
+# Follow a concept to the Library materials the reader can access.
+format: 1
+application: classifications
+root: knowledge
+sources:
+  source_material: shared
+  directory: shared
+  classification: shared

@@ -1,0 +1,44 @@
+{
+  "words": [
+    "الراجحي",
+    "المصرفيه",
+    "للاستثمار"
+  ],
+  "NAJD LOGISTICS HOLDINGS L.L.C.": {
+    "kind": "match",
+    "id": "najd"
+  },
+  "Najd Logistics Holdings Company Ltd": {
+    "kind": "match",
+    "id": "najd"
+  },
+  "Alwaha Commercial Bank": {
+    "kind": "match",
+    "id": "alwaha"
+  },
+  "AL WAHA COMMERCIAL BANK": {
+    "kind": "match",
+    "id": "alwaha"
+  },
+  "شركة الرّاجحي المصرفيّة للإستثمار ش.م.ع": {
+    "kind": "match",
+    "id": "rajhi"
+  },
+  "Gulf Capital Partners LLC": {
+    "kind": "match",
+    "id": "gulf-2"
+  },
+  "Gulf": {
+    "kind": "close",
+    "ids": [
+      "gulf-1",
+      "gulf-2"
+    ]
+  },
+  "Riyadh Cement Company": {
+    "kind": "new"
+  },
+  "LLC": {
+    "kind": "new"
+  }
+}

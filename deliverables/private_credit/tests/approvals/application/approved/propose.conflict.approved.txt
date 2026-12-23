@@ -1,0 +1,85 @@
+{
+  "records": {
+    "covenant leverage": {
+      "frequency": "\"quarterly\" ← “quarterly” · facilities.covenant@1"
+    },
+    "covenant_limit leverage.base": {},
+    "pricing_term agreement": {}
+  },
+  "reviews": [
+    {
+      "record": "covenant leverage",
+      "field": "metric",
+      "gap": "uncertain",
+      "found": [
+        "\"leverage\" ← “Leverege” (0.6)"
+      ]
+    },
+    {
+      "record": "covenant leverage",
+      "field": "operator",
+      "gap": "uncertain",
+      "found": [
+        "\"lte\" ← “shall not exceed” (0.6)"
+      ]
+    },
+    {
+      "record": "covenant_limit leverage.base",
+      "field": "threshold",
+      "gap": "uncertain",
+      "found": [
+        "\"3.00\" ← “3.00:1” (0.6)"
+      ]
+    },
+    {
+      "record": "covenant_limit leverage.base",
+      "field": "covenant",
+      "gap": "uncertain",
+      "found": [
+        "{\"object\":\"object:facilities.covenant\",\"key\":\"leverage\"} ← “(a) Leverege shall not exceed 3.00:1.” (0.6)"
+      ]
+    },
+    {
+      "record": "pricing_term agreement",
+      "field": "margin_bps",
+      "gap": "conflict",
+      "found": [
+        "\"310\" ← “310 bps” (0.96)",
+        "\"350\" ← “350 bps” (0.96)"
+      ]
+    },
+    {
+      "record": "covenant leverage",
+      "field": "basis",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant leverage",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "covenant_limit leverage.base",
+      "field": "effective_date",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "pricing_term agreement",
+      "field": "rate_type",
+      "gap": "missing",
+      "found": []
+    },
+    {
+      "record": "pricing_term agreement",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    }
+  ],
+  "rejected": [],
+  "withdrawn": [],
+  "skipped": []
+}

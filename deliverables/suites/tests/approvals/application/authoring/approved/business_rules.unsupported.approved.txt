@@ -1,0 +1,5 @@
+{
+  "retirement": [
+    "invalid_schema /objects/contact/actions/edit_contact/retire"
+  ]
+}

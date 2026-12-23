@@ -1,0 +1,5 @@
+[
+  [
+    "invalid_literal /objects/contact/properties/favorite/default"
+  ]
+]

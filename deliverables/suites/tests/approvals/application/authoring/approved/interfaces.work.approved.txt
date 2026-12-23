@@ -1,0 +1,24 @@
+{
+  "unknown": [
+    "invalid_work_field /objects/task/work/due"
+  ],
+  "dateAsDueTime": [
+    "invalid_work_field /objects/task/work/due"
+  ],
+  "multiple": [
+    "invalid_work_field /objects/task/work/assignee"
+  ],
+  "titleAsAssignee": [
+    "invalid_work_field /objects/task/work/assignee"
+  ],
+  "amountAsDate": [
+    "invalid_work_field /objects/covenant_test/work/date"
+  ],
+  "shadowedDate": [
+    "invalid_work_item /objects/calendar_event/work"
+  ],
+  "unrelated": [
+    "invalid_work_item /objects/person/work"
+  ],
+  "valid": "compiled"
+}

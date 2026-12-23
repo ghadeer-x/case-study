@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "unicorn"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "no-console": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "deliverables/core/src/adapters/console_logger.ts",
+        ".agents/skills/**/scripts/*.ts"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "storybook-static",
+    "**/src/paraglide",
+    "deliverables/eval/golden",
+    "deliverables/eval/external",
+    "deliverables/eval/regression*"
+  ]
+}

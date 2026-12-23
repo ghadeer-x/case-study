@@ -1,0 +1,38 @@
+# The initial commitment and dated transfers determine each lender's share.
+# All amounts are exact decimal strings in major currency units.
+format: 1
+blueprint: lender_commitments
+objects:
+  lender_commitment:
+    groups:
+      commitment: {type: money, amount: amount, currency: currency}
+    properties:
+      amount: {type: decimal}
+      currency: {type: text}
+      effective_date: {type: date}
+    # The facility and the lender party come from the Module that ties commitments to agreements.
+    actions:
+      add_commitment:
+        from: new
+        writes: [amount, currency, effective_date]
+
+  commitment_transfer:
+    groups:
+      transferred: {type: money, amount: amount, currency: currency}
+    properties:
+      amount: {type: decimal}
+      currency: {type: text}
+      effective_date: {type: date}
+    relationships:
+      source_commitment: {target: lender_commitment, cardinality: many_to_one, aggregate: true}
+      target_commitment: {target: lender_commitment, cardinality: many_to_one}
+    actions:
+      transfer_commitment:
+        from: new
+        writes: [source_commitment, target_commitment, amount, currency, effective_date]
+
+roles:
+  reader:
+    permissions: [read]
+  operator:
+    permissions: [read, add_commitment, transfer_commitment]

@@ -1,0 +1,7 @@
+format: 1
+application: facility_review
+root: credit_management
+sources:
+  facilities: shared
+  directory: shared
+  source_material: shared

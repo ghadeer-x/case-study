@@ -1,0 +1,9 @@
+format: 1
+application: exposure_desk
+root: portfolio_risk
+sources:
+  directory: shared
+  facilities: shared
+  financing_servicing: shared
+  lender_commitments: shared
+  credit_risk: shared

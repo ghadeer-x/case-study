@@ -1,0 +1,4 @@
+{
+  "letterDpi": 300,
+  "bounded": true
+}

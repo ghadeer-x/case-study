@@ -1,0 +1,13 @@
+{
+  "before": "unreadable",
+  "scanned": 6,
+  "outcome": "extracted",
+  "kind": "facility_agreement",
+  "needsReview": true,
+  "settled": [],
+  "quotes": {
+    "verified": 8,
+    "total": 8
+  },
+  "safetyIssues": []
+}

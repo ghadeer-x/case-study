@@ -1,0 +1,22 @@
+{
+  "private_credit__servicing__record": "Select a record",
+  "private_credit__servicing__previous": "Previous records",
+  "private_credit__servicing__next": "Next records",
+  "private_credit__servicing__addLender": "Add another lender",
+  "private_credit__servicing__removeLender": "Remove lender",
+  "private_credit__servicing__lender": "Lender {number}",
+  "private_credit__servicing__blocked": "Not available yet",
+  "private_credit__servicing__cancel": "Cancel",
+  "private_credit__servicing__choose": "Choose…",
+  "private_credit__servicing__denied": "You no longer have access to this action.",
+  "private_credit__servicing__loading": "Loading…",
+  "private_credit__servicing__readOnly": "No actions are available for this item.",
+  "private_credit__servicing__refresh": "Refresh",
+  "private_credit__servicing__save": "Save",
+  "private_credit__servicing__saved": "Saved.",
+  "private_credit__servicing__saving": "Saving…",
+  "private_credit__servicing__unavailable": "Could not complete the request. Try again.",
+  "private_credit__servicing__invalid": "Check the values and try again.",
+  "private_credit__servicing__stale": "This item changed. Reopen it to see the latest details.",
+  "private_credit__servicing__unsupported": "This action is unavailable."
+}

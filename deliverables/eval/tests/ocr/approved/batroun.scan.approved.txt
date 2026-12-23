@@ -1,0 +1,11 @@
+{
+  "scanned": [
+    5,
+    26
+  ],
+  "arabic": true,
+  "principal": true,
+  "rateEvidence": true,
+  "instalment": true,
+  "total": true
+}

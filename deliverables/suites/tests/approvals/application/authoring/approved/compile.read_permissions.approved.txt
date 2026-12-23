@@ -1,0 +1,19 @@
+{
+  "declared": [
+    "read_permission:source_material.material.discover",
+    "read_permission:source_material.material.index",
+    "read_permission:source_material.material.quote"
+  ],
+  "unknown": [
+    "unknown_permission"
+  ],
+  "collision": [
+    "ambiguous_permission"
+  ],
+  "reserved": [
+    "ambiguous_permission"
+  ],
+  "write": [
+    "unknown_permission"
+  ]
+}

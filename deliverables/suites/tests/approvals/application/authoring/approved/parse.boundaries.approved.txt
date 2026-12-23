@@ -1,0 +1,11 @@
+{
+  "traversal": "invalid_path",
+  "script": "invalid_path",
+  "duplicate": "duplicate_path",
+  "alias": "invalid_yaml",
+  "multi": "invalid_yaml",
+  "tooLarge": "source_too_large",
+  "tooDeep": "invalid_yaml",
+  "malformed": "invalid_yaml",
+  "duplicateMessage": "duplicate_key"
+}

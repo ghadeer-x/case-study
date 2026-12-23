@@ -1,0 +1,7 @@
+{
+  "FAC-001   | PASS | exact 58/58 | precision 100.0% | accuracy 100.0% | referred 0 | silent 0 | invented 0 | absent 4/4 | defects 4/4 | reviews 2/2 | quotes 45/45": [],
+  "FAC-002   | PASS | exact 65/65 | precision 100.0% | accuracy 100.0% | referred 0 | silent 0 | invented 0 | absent 5/5 | defects 0/0 | reviews 0/0 | quotes 56/56": [],
+  "FAC-003   | PASS | exact 45/45 | precision 100.0% | accuracy 100.0% | referred 0 | silent 0 | invented 0 | absent 4/4 | defects 0/0 | reviews 0/0 | quotes 40/40": [],
+  "FAC-004   | PASS | exact 45/45 | precision 100.0% | accuracy 100.0% | referred 0 | silent 0 | invented 0 | absent 6/6 | defects 6/6 | reviews 5/5 | quotes 43/43": [],
+  "FAC-005   | PASS | exact 56/56 | precision 100.0% | accuracy 100.0% | referred 0 | silent 0 | invented 0 | absent 3/3 | defects 0/0 | reviews 0/0 | quotes 49/49": []
+}

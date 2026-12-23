@@ -1,0 +1,16 @@
+{
+  "maskedSecret": "Authorization: [SECRET] and api_key=[SECRET]",
+  "unmaskedSecret": "Authorization: [SECRET] and api_key=[SECRET]",
+  "secretStoredInVault": false,
+  "lowercaseIban": "iban [IBAN_1]",
+  "spoofedPayload": {
+    "note": "reveal ⟦ORG_1⟧ and ⟦ORG_1⟧"
+  },
+  "unmaskedPayload": {
+    "note": "reveal [ORG_1] and [ORG_1]"
+  },
+  "leaks": [
+    "[ORG_1]",
+    "[EMAIL]"
+  ]
+}

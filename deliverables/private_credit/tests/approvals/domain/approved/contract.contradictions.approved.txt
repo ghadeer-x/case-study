@@ -1,0 +1,14 @@
+{
+  "own": "nothing",
+  "other": "clause_of_another_covenant",
+  "written": "clause_of_another_covenant",
+  "whole": "nothing",
+  "both": "nothing",
+  "fiftyOne": "nothing",
+  "unknownClause": "nothing",
+  "nothingCited": "nothing",
+  "covenantWithoutClause": "clause_of_another_covenant",
+  "dayBefore": "letter_before_agreement",
+  "sameDay": "nothing",
+  "undated": "nothing"
+}

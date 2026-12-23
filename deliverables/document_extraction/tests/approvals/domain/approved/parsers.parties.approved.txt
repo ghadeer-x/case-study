@@ -1,0 +1,42 @@
+{
+  "najd": [
+    {
+      "name": "Najd Logistics Holdings LLC",
+      "terms": [
+        "Borrower"
+      ],
+      "nameStart": 47,
+      "nameEnd": 74,
+      "quoted": "Najd Logistics Holdings LLC (the \"Borrower\")"
+    },
+    {
+      "name": "Al-Waha Commercial Bank",
+      "terms": [
+        "Lender"
+      ],
+      "nameStart": 96,
+      "nameEnd": 119,
+      "quoted": "Al-Waha Commercial Bank (the \"Lender\")"
+    }
+  ],
+  "asTerm": [
+    {
+      "name": "Flint Orchard Ltd",
+      "terms": [
+        "Lender"
+      ],
+      "nameStart": 0,
+      "nameEnd": 17
+    },
+    {
+      "name": "Juniper Foods",
+      "terms": [
+        "Customer",
+        "Borrower"
+      ],
+      "nameStart": 36,
+      "nameEnd": 49
+    }
+  ],
+  "none": []
+}

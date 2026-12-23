@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "lib": ["ES2023"],
+        // The tests run under Node.js. The approval wrapper and the runner use the file system and child processes.
+        "types": ["node"],
+        "noEmit": true,
+        "strict": true,
+        "verbatimModuleSyntax": true,
+        "skipLibCheck": true
+    },
+    "include": ["src/**/*.ts"]
+}

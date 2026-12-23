@@ -1,0 +1,10 @@
+{
+  "protected": "Note;Change\r\n'=1+1;-5\r\n-5;2\r\n'+cmd|x;\r\n'@sum;0.5",
+  "raw": "Note;Change\r\n=1+1;-5\r\n-5;2\r\n+cmd|x;\r\n@sum;0.5",
+  "names": [
+    "Inventory.csv",
+    "a-b-c.csv",
+    "data.csv",
+    "جرد.csv"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "path": "core/modules/example.yaml",
+  "on": "yes",
+  "amount": "310.00"
+}

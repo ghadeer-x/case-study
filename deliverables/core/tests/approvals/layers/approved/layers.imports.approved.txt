@@ -1,0 +1,10 @@
+{
+  "sources": [],
+  "examples": [
+    "operations/operation_runner.ts imports dexie",
+    "primitives/clock.ts imports $a27/paraglide/messages.js",
+    "command_registry/command.ts imports @a27/ontology-sdk",
+    "ports/logger.ts imports @a27/pii",
+    "command/command.ts holds code"
+  ]
+}

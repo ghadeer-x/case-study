@@ -1,0 +1,73 @@
+{
+  "answered": [
+    [
+      "p0",
+      "id:add_organization",
+      {
+        "display_name": "Rimal LLC"
+      }
+    ],
+    [
+      "r0",
+      "id:action:facilities.agreement.add_agreement",
+      {
+        "title": "Agreement",
+        "governing_law": "Saudi Arabia",
+        "borrower": {
+          "ref": "p0"
+        }
+      }
+    ],
+    [
+      "t0",
+      "id:action:facilities.review_item.add_review_item",
+      {
+        "field": "covenant",
+        "issue": "missing",
+        "agreement": {
+          "ref": "r0"
+        }
+      }
+    ]
+  ],
+  "chosen": [
+    [
+      "r0",
+      "id:action:facilities.agreement.add_agreement",
+      {
+        "title": "Agreement",
+        "governing_law": "Saudi Arabia",
+        "borrower": {
+          "record": "borrower-record"
+        }
+      }
+    ],
+    [
+      "t0",
+      "id:action:facilities.review_item.add_review_item",
+      {
+        "field": "covenant",
+        "issue": "missing",
+        "agreement": {
+          "ref": "r0"
+        }
+      }
+    ]
+  ],
+  "emptyLaw": [
+    "undecided_review",
+    "object:facilities.agreement agreement property:facilities.agreement.governing_law"
+  ],
+  "emptyBorrower": [
+    "undecided_review",
+    "object:facilities.agreement agreement relationship:facilities.agreement.borrower"
+  ],
+  "typedCovenant": [
+    "unknown_decision",
+    "object:facilities.agreement agreement object:facilities.covenant"
+  ],
+  "noName": [
+    "unknown_decision",
+    "object:facilities.agreement agreement relationship:facilities.agreement.borrower"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "refused": {
+    "ok": false,
+    "issues": [
+      {
+        "code": "invalid_value",
+        "rowId": "id4",
+        "columnId": "id1"
+      }
+    ]
+  },
+  "sameColumn": true,
+  "columns": [
+    [
+      "Width",
+      "number"
+    ],
+    [
+      "Width 2",
+      "number"
+    ],
+    [
+      "Ready",
+      "boolean"
+    ]
+  ],
+  "rows": [
+    [
+      "id3",
+      10,
+      10,
+      null
+    ],
+    [
+      "id4",
+      null,
+      null,
+      null
+    ]
+  ],
+  "last": [
+    "last_column"
+  ],
+  "blank": {
+    "ok": false,
+    "issues": [
+      {
+        "code": "blank_label",
+        "columnId": "id1"
+      }
+    ]
+  }
+}

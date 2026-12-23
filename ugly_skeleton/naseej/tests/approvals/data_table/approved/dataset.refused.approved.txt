@@ -1,0 +1,67 @@
+{
+  "refused": {
+    "ok": false,
+    "issues": [
+      {
+        "code": "required",
+        "rowId": "id4",
+        "columnId": "id1"
+      },
+      {
+        "code": "invalid_value",
+        "rowId": "id5",
+        "columnId": "id2"
+      },
+      {
+        "code": "invalid_value",
+        "rowId": "id5",
+        "columnId": "id3"
+      },
+      {
+        "code": "missing_row",
+        "rowId": "gone",
+        "columnId": "id1"
+      },
+      {
+        "code": "missing_column",
+        "rowId": "id5",
+        "columnId": "gone"
+      }
+    ]
+  },
+  "imported": {
+    "ok": false,
+    "issues": [
+      {
+        "code": "required",
+        "record": 1,
+        "columnId": "id1"
+      },
+      {
+        "code": "invalid_value",
+        "record": 2,
+        "columnId": "id2"
+      }
+    ]
+  },
+  "rows": [
+    [
+      "id4",
+      "0007",
+      4,
+      "2026-12-20"
+    ],
+    [
+      "id5",
+      "0018",
+      2,
+      null
+    ],
+    [
+      "id6",
+      "0031",
+      8,
+      null
+    ]
+  ]
+}

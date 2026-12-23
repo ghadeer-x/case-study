@@ -1,0 +1,29 @@
+{
+  "name": "a27",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A27 Facility Terms Extraction & Review — TypeScript pnpm monorepo",
+  "scripts": {
+    "typecheck": "pnpm -r --if-present run check",
+    "test": "pnpm -r --if-present run test",
+    "lint": "oxlint",
+    "check:module-docs": "tsx .agents/skills/module-docs/scripts/check_module_docs.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm check:module-docs",
+    "cli": "pnpm --filter @a27/cli --silent start",
+    "check:deliverables": "pnpm --filter \"./deliverables/**\" -r --if-present run check",
+    "test:deliverables": "pnpm --filter \"./deliverables/**\" -r --if-present run test",
+    "test:eval": "pnpm --filter @a27/eval test",
+    "test:ocr": "pnpm --filter @a27/eval test:ocr",
+    "eval:run": "pnpm cli eval:run",
+    "eval:external": "pnpm cli eval:external",
+    "eval:build-golden": "pnpm cli eval:build-golden",
+    "eval:generate": "pnpm cli eval:generate",
+    "eval:inspect": "pnpm cli eval:inspect"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:tooling",
+    "oxlint": "^1.98.0",
+    "tsx": "catalog:tooling",
+    "typescript": "catalog:tooling"
+  }
+}

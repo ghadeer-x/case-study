@@ -1,0 +1,148 @@
+{
+  "total_cases": 5,
+  "cases": [
+    {
+      "case_id": "FAC-001",
+      "title": "Najd Logistics Holdings LLC (Appendix A Canonical Baseline)",
+      "difficulty": "baseline",
+      "tags": [
+        "appendix_a",
+        "canonical",
+        "temporary_amendment",
+        "relative_maturity",
+        "missing_schedules",
+        "sar"
+      ],
+      "generator_seed": null,
+      "documents": [
+        {
+          "filename": "01_facility_agreement.pdf",
+          "role": "facility_agreement",
+          "document_date": "2025-03-14",
+          "page_count": 1
+        },
+        {
+          "filename": "02_amendment_letter.pdf",
+          "role": "amendment_letter",
+          "document_date": "2025-09-02",
+          "page_count": 1
+        }
+      ],
+      "path": "golden/FAC-001_najd_logistics_holdings_llc"
+    },
+    {
+      "case_id": "FAC-002",
+      "title": "Red Sea Renewable Infrastructure CJSC (Stacked Superseding Amendments)",
+      "difficulty": "hard",
+      "tags": [
+        "multi_amendment",
+        "superseding_amendment",
+        "multi_currency",
+        "tables",
+        "usd",
+        "sar"
+      ],
+      "generator_seed": null,
+      "documents": [
+        {
+          "filename": "01_facility_agreement.pdf",
+          "role": "facility_agreement",
+          "document_date": "2025-01-10",
+          "page_count": 1
+        },
+        {
+          "filename": "02_first_amendment.pdf",
+          "role": "amendment_letter",
+          "document_date": "2025-06-15",
+          "page_count": 1
+        },
+        {
+          "filename": "03_second_amendment.pdf",
+          "role": "amendment_letter",
+          "document_date": "2025-11-20",
+          "page_count": 1
+        }
+      ],
+      "path": "golden/FAC-002_red_sea_renewable_infrastruc"
+    },
+    {
+      "case_id": "FAC-003",
+      "title": "Qassim Agri-Industrial Co. (Islamic Murabaha & Permanent Amendment)",
+      "difficulty": "intermediate",
+      "tags": [
+        "murabaha",
+        "islamic_finance",
+        "permanent_amendment",
+        "sar",
+        "ksa"
+      ],
+      "generator_seed": null,
+      "documents": [
+        {
+          "filename": "01_facility_agreement.pdf",
+          "role": "facility_agreement",
+          "document_date": "2025-04-05",
+          "page_count": 1
+        },
+        {
+          "filename": "02_amendment_letter.pdf",
+          "role": "amendment_letter",
+          "document_date": "2025-10-12",
+          "page_count": 1
+        }
+      ],
+      "path": "golden/FAC-003_qassim_agri_industrial_co"
+    },
+    {
+      "case_id": "FAC-004",
+      "title": "Diriyah Hospitality & Real Estate LLC (Adversarial Validation & Review Traps)",
+      "difficulty": "adversarial",
+      "tags": [
+        "adversarial",
+        "human_review_required",
+        "validation_traps",
+        "conflict",
+        "missing_currency"
+      ],
+      "generator_seed": null,
+      "documents": [
+        {
+          "filename": "01_facility_agreement.pdf",
+          "role": "facility_agreement",
+          "document_date": "2025-05-18",
+          "page_count": 1
+        },
+        {
+          "filename": "02_ambiguous_amendment.pdf",
+          "role": "amendment_letter",
+          "document_date": "2025-05-10",
+          "page_count": 1
+        }
+      ],
+      "path": "golden/FAC-004_diriyah_hospitality_real_est"
+    },
+    {
+      "case_id": "FAC-005",
+      "title": "Eastern Province Petrochemical Services Ltd. (3 Tranches & Pricing Grid)",
+      "difficulty": "intermediate",
+      "tags": [
+        "multi_tranche",
+        "pricing_grid",
+        "monetary_covenant",
+        "no_amendment",
+        "tables",
+        "sar"
+      ],
+      "generator_seed": null,
+      "documents": [
+        {
+          "filename": "01_facility_agreement.pdf",
+          "role": "facility_agreement",
+          "document_date": "2025-02-22",
+          "page_count": 1
+        }
+      ],
+      "path": "golden/FAC-005_eastern_province_petrochemic"
+    }
+  ]
+}

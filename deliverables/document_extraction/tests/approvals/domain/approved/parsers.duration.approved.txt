@@ -1,0 +1,44 @@
+{
+  "Facility A matures sixty (60) months after the Utilisation Date": {
+    "value": {
+      "count": 60,
+      "unit": "month",
+      "iso": "P60M"
+    },
+    "from": "sixty (60) months"
+  },
+  "on a rolling twelve-month basis": {
+    "value": {
+      "count": 12,
+      "unit": "month",
+      "iso": "P12M"
+    },
+    "from": "twelve-month"
+  },
+  "within 90 days": {
+    "value": {
+      "count": 90,
+      "unit": "day",
+      "iso": "P90D"
+    },
+    "from": "90 days"
+  },
+  "twenty-four months": {
+    "value": {
+      "count": 24,
+      "unit": "month",
+      "iso": "P24M"
+    },
+    "from": "twenty-four months"
+  },
+  "five years": {
+    "value": {
+      "count": 5,
+      "unit": "year",
+      "iso": "P5Y"
+    },
+    "from": "five years"
+  },
+  "sixty (50) months": "document_extraction__errors__conflicting_duration",
+  "Schedule 2": "document_extraction__errors__no_match"
+}

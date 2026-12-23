@@ -1,0 +1,39 @@
+{
+  "cut": {
+    "page": 1,
+    "start": 4,
+    "end": 12,
+    "quote": "Leverage"
+  },
+  "same": true,
+  "editedQuote": {
+    "ok": false,
+    "error": {
+      "code": "document_extraction__errors__invalid_span"
+    }
+  },
+  "missingPage": {
+    "ok": false,
+    "error": {
+      "code": "document_extraction__errors__invalid_span"
+    }
+  },
+  "emptyRange": {
+    "ok": false,
+    "error": {
+      "code": "document_extraction__errors__invalid_span"
+    }
+  },
+  "pastTheEnd": {
+    "ok": false,
+    "error": {
+      "code": "document_extraction__errors__invalid_span"
+    }
+  },
+  "negativeStart": {
+    "ok": false,
+    "error": {
+      "code": "document_extraction__errors__invalid_span"
+    }
+  }
+}

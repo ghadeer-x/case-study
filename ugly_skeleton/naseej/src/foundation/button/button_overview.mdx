@@ -1,0 +1,72 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Naseej/Foundation/Button/Overview" />
+
+# Buttons
+
+Select the button for the action or the destination. Then select the content form.
+
+- Use `PrimaryButton` for the main action. Use a maximum of one in each view.
+- Use `SecondaryButton` for the alternative to the main action, for example Cancel.
+- Use `TertiaryButton` for a lower-emphasis action, for example Preview.
+- Use `QuaternaryButton` for the lowest-emphasis action, for example Copy link.
+- Use `Link` to go to a destination. Set the destination with `href`. An action button must not go to a destination.
+
+Import the buttons from `@a27/naseej/foundation/button/index.js`. Do not use the registry button.
+
+If several views use the same action, put that control in the app or area. For example, a `SearchButton` can use `QuaternaryButton` with a search glyph and a translated label.
+
+Show the result of an action in the application. Use the feedback rules in the notification guideline of the handbook to select a component.
+
+## Intent
+
+- Omit `intent`, or set `intent="default"`, for ordinary actions. This includes commitments such as a purchase.
+- Set `intent="destructive"` for permanent deletion or other irreversible loss. If the action needs confirmation, follow the feedback tier 4 rules in the notification guideline.
+
+The intent does not change the emphasis. A `TertiaryButton` with `intent="destructive"` keeps the tertiary style in red.
+
+## Content forms
+
+Use `ContentButton` for a row that also carries metadata, a count or a second line. Its content supplies the accessible name. Keep each row to one action.
+
+- **Text only** uses `label`.
+- **Icon and text** uses `label`, `icon`, and `showLabel`.
+- **Icon only** uses `label` and `icon`. The label supplies the accessible name and the tooltip.
+
+Supply a translated label that names the action or the destination. Keep the label visible if the glyph is not clear in the view.
+
+Supply the glyph from the app or area. Name the glyph for the symbol that it shows, for example `SearchIcon`. Hide the glyph from assistive technology.
+
+## Sizes
+
+- `xs`: 1.5rem
+- `sm`: 2rem
+- `default`: 2.25rem. This is the size when you omit `size`.
+- `lg`: 2.5rem
+
+At each size, the three content forms have the same height. The icon-only form is square.
+
+Use `class` to add classes to a button. Use `style` to set inline CSS on its button or anchor element. Use theme tokens for colors that several views share.
+
+## States
+
+- The default state of an action button is `active`.
+- Set `state="disabled"` when the action is not available.
+- Set `state="loading"` to block the action during an operation that the application controls. The button can keep focus.
+- Return a promise from `onclick` to keep the button in the loading state until the promise settles.
+- Set `loadingAnnouncement` in the language of the user. A screen reader announces it if the button is busy for more than one second.
+
+The `onclick` callback gets the mouse event and the UI SDK action details.
+
+## Examples
+
+```svelte
+<QuaternaryButton label="Search notes" onclick={openSearch} />
+<QuaternaryButton label="Search notes" icon={SearchIcon} showLabel onclick={openSearch} />
+<QuaternaryButton label="Search notes" icon={SearchIcon} onclick={openSearch} />
+<PrimaryButton label="Delete note permanently" intent="destructive" onclick={deleteNote} />
+<Link label="Go to top" icon={ArrowUpIcon} href="#top" size="sm" />
+<SecondaryButton label="Cancel" class="w-full" style="max-inline-size: 16rem" onclick={cancel} />
+```
+
+Open a button page to compare the three forms. Use the controls to try each size, or to apply `class` and `style`. Use the **Language** menu to change the example labels. Keep the example text in the Naseej Storybook catalog in `src/storybook/messages`.

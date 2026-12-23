@@ -1,0 +1,43 @@
+{
+  "name": "@a27/suites",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/public_api.ts",
+    "./manifest": "./src/application/inspect_manifest.ts",
+    "./bundled": "./scripts/bundled.ts",
+    "./sources": "./scripts/sources.ts",
+    "./parse": "./src/application/parse_suite.ts",
+    "./validate": "./src/application/validate_suite.ts",
+    "./compile": "./src/application/compile_suite.ts",
+    "./definitions/*.yaml": "./definitions/*.yaml",
+    "./definitions/*.yml": "./definitions/*.yml",
+    "./definitions/*.json": "./definitions/*.json"
+  },
+  "imports": {
+    "#read_bundle": "./scripts/read_bundle.ts",
+    "#sources": "./scripts/sources.ts",
+    "#domain/*": "./src/domain/*.ts",
+    "#application/*": "./src/application/*.ts",
+    "#adapters/*": "./src/adapters/*.ts",
+    "#schemas/*": "./schemas/*",
+    "#tests/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "release:sync": "node scripts/sync_release.ts",
+    "test": "pnpm run test:approvals",
+    "test:approvals": "node --test tests/approvals/*/*/*.test.ts",
+    "validate": "node scripts/validate.ts"
+  },
+  "dependencies": {
+    "@a27/ontology-sdk": "workspace:*",
+    "ajv": "^8.17.1",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@approval-tests/approvals": "^7.8.0",
+    "@types/node": "24.19.2"
+  }
+}

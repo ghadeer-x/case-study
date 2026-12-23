@@ -1,0 +1,180 @@
+[
+  {
+    "policy": "terms.release_agreement v8",
+    "action": "facilities.agreement.mark_ready",
+    "requires": [
+      "parties_named",
+      "evidence_verified",
+      "no_outstanding_reviews",
+      "required_terms_complete",
+      "one_reference_rate",
+      "murabaha_pricing"
+    ],
+    "derives": [
+      "shariah_resolution"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.allocate_commitment v3",
+    "action": "lender_commitments.lender_commitment.add_commitment",
+    "requires": [
+      "allocation_ready",
+      "facility_active",
+      "named_lender"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.transfer_commitment v2",
+    "action": "lender_commitments.commitment_transfer.transfer_commitment",
+    "requires": [
+      "transfer_ready",
+      "facility_active"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.request_contract v2",
+    "action": "financing_servicing.financing_contract.request_contract",
+    "requires": [],
+    "derives": [
+      "requested_by",
+      "sale_price"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.ingest_contract v1",
+    "action": "financing_servicing.financing_contract.ingest_contract",
+    "requires": [],
+    "derives": [
+      "sale_price"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.add_obligation v1",
+    "action": "financing_servicing.obligation.add_obligation",
+    "requires": [],
+    "derives": [
+      "total_due"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.record_asset_transaction v2",
+    "action": "financing_servicing.asset_transaction.record_asset_transaction",
+    "requires": [
+      "murabaha_resolution"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.approve_contract v5",
+    "action": "financing_servicing.financing_contract.approve_contract",
+    "requires": [
+      "terms_ready",
+      "facility_active",
+      "has_capacity",
+      "within_funding_window",
+      "murabaha_resolution",
+      "independent_approval",
+      "cma_corporate_beneficiary"
+    ],
+    "derives": [
+      "approval_revision"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.record_funding v5",
+    "action": "financing_servicing.financing_contract.record_funding",
+    "requires": [
+      "terms_ready",
+      "facility_active",
+      "within_funding_window",
+      "murabaha_resolution",
+      "murabaha_trade",
+      "murabaha_reapproval"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.cancel_facility v2",
+    "action": "facilities.facility.cancel_facility",
+    "requires": [
+      "terms_ready",
+      "no_open_drawdowns"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.mature_facility v2",
+    "action": "facilities.facility.mature_facility",
+    "requires": [
+      "terms_ready",
+      "has_maturity_date",
+      "maturity_reached"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "servicing.mark_facility_repaid v2",
+    "action": "facilities.facility.mark_facility_repaid",
+    "requires": [
+      "terms_ready",
+      "no_open_drawdowns"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "monitoring.finalize_test v1",
+    "action": "covenant_monitoring.covenant_test.finalize_test",
+    "requires": [],
+    "derives": [
+      "outcome",
+      "provisional"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "monitoring.refinalize_test v1",
+    "action": "covenant_monitoring.covenant_test.refinalize_test",
+    "requires": [],
+    "derives": [
+      "outcome",
+      "breached_before"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "monitoring.clear_test v1",
+    "action": "covenant_monitoring.covenant_test.clear_test",
+    "requires": [
+      "final_terms",
+      "within_limit",
+      "never_breached"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "monitoring.review_test v1",
+    "action": "covenant_monitoring.covenant_test.record_review",
+    "requires": [
+      "final_terms"
+    ],
+    "translated": true
+  },
+  {
+    "policy": "risk.measure_exposure v5",
+    "action": "credit_risk.exposure_check.measure_exposure",
+    "requires": [],
+    "derives": [
+      "outstanding_amount",
+      "headroom",
+      "outcome"
+    ],
+    "translated": true
+  }
+]

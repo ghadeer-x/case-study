@@ -1,0 +1,5 @@
+format: 1
+application: my_calendar
+root: calendar
+sources:
+  calendar: shared

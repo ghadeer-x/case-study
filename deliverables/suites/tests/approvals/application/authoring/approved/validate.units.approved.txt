@@ -1,0 +1,69 @@
+{
+  "declared": "valid",
+  "text": [
+    {
+      "code": "invalid_group",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "purchase_cost must be a single decimal field"
+    }
+  ],
+  "missing": [
+    {
+      "code": "invalid_group",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "Missing the currency part"
+    },
+    {
+      "code": "invalid_group",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "money has no price part"
+    }
+  ],
+  "extra": [
+    {
+      "code": "invalid_group",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "money has no rate part"
+    }
+  ],
+  "unknownType": [
+    {
+      "code": "unknown_value_type",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "No value type price"
+    }
+  ],
+  "half": [
+    {
+      "code": "invalid_group",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "A value is whole: its fields are all required or all optional"
+    }
+  ],
+  "unitOnPart": [
+    {
+      "code": "invalid_unit",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "The money value says what currency means"
+    }
+  ],
+  "unknownUnit": [
+    {
+      "code": "invalid_unit",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "The money value says what currency means"
+    },
+    {
+      "code": "invalid_unit",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "Unknown unit riyals"
+    }
+  ],
+  "words": [
+    {
+      "code": "invalid_literal",
+      "at": "private_credit/blueprints/financing_servicing.yaml",
+      "message": "Invalid decimal value for purchase_cost"
+    }
+  ]
+}

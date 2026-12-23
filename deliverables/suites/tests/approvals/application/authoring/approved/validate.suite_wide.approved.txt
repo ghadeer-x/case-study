@@ -1,0 +1,32 @@
+{
+  "inherited": [
+    "object:directory.organization"
+  ],
+  "ownBinding": [
+    "object:directory.organization"
+  ],
+  "secondClaim": [
+    {
+      "code": "invalid_binding",
+      "path": "private_credit/modules/credit_operations.yaml",
+      "message": "credit_management already binds facilities.agreement_party.party for the whole Suite."
+    }
+  ],
+  "unclaimed": [
+    {
+      "code": "missing_binding",
+      "path": "private_credit/modules/credit_monitoring.yaml",
+      "message": "credit_monitoring must bind facilities.agreement_party.party to an implementation of party."
+    },
+    {
+      "code": "missing_binding",
+      "path": "private_credit/modules/credit_operations.yaml",
+      "message": "credit_operations must bind facilities.agreement_party.party to an implementation of party."
+    },
+    {
+      "code": "missing_binding",
+      "path": "private_credit/modules/portfolio_risk.yaml",
+      "message": "portfolio_risk must bind facilities.agreement_party.party to an implementation of party."
+    }
+  ]
+}

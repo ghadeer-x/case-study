@@ -1,0 +1,11 @@
+{
+  "sameDayDifferentValues": "conflicting_changes",
+  "sameDaySameValue": "350",
+  "laterLetterEarlierStart": "conflicting_changes",
+  "sameStartLaterLetter": "340",
+  "noLetterDate": "incomplete_terms",
+  "endsBeforeItStarts": "incomplete_terms",
+  "notStated": "not_stated",
+  "statedOnlyByTheLetter": "350",
+  "impossibleDay": "incomplete_terms"
+}

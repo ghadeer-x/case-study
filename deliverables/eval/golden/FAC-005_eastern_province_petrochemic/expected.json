@@ -1,0 +1,195 @@
+{
+  "case_id": "FAC-005",
+  "title": "Eastern Province Petrochemical Services Ltd. (3 Tranches & Pricing Grid)",
+  "description": "Three-tranche facility with a multi-tier tabular Margin ratchet grid, a monetary Minimum Tangible Net Worth covenant in SAR, and zero amendments.",
+  "difficulty": "intermediate",
+  "tags": [
+    "multi_tranche",
+    "pricing_grid",
+    "monetary_covenant",
+    "no_amendment",
+    "tables",
+    "sar"
+  ],
+  "documents": [
+    {
+      "filename": "01_facility_agreement.pdf",
+      "role": "facility_agreement",
+      "pdf_mode": "native",
+      "document_date": "2025-02-22",
+      "page_count": 1
+    }
+  ],
+  "expected": {
+    "borrower": "Eastern Province Petrochemical Services Ltd.",
+    "lender": "Gulf Crescent Corporate Bank",
+    "agreement_date": "2025-02-22",
+    "facilities": [
+      {
+        "name": "Facility A",
+        "facility_type": "term_loan",
+        "amount": 110000000,
+        "currency": "SAR"
+      },
+      {
+        "name": "Facility B",
+        "facility_type": "capex_facility",
+        "amount": 45000000,
+        "currency": "SAR"
+      },
+      {
+        "name": "Facility C",
+        "facility_type": "revolving_credit_facility",
+        "amount": 25000000,
+        "currency": "SAR"
+      }
+    ],
+    "interest": {
+      "benchmark": "3-month SAIBOR",
+      "margin_pct": 3.4,
+      "step_downs": [
+        {
+          "condition": "Leverage less than 3.00:1 and >= 2.00:1",
+          "margin_pct": 3.05,
+          "metric": "Leverage",
+          "operator": "<",
+          "threshold": 3
+        },
+        {
+          "condition": "Leverage less than 2.00:1",
+          "margin_pct": 2.75,
+          "metric": "Leverage",
+          "operator": "<",
+          "threshold": 2
+        }
+      ],
+      "rate_type": "interest",
+      "facility_benchmarks": {}
+    },
+    "utilisation_and_maturity": {
+      "utilisation_date": "2025-03-15",
+      "utilisation_definition": "Single drawing on 15 March 2025",
+      "maturity_date": "2031-03-15",
+      "maturity_definition": "72 months after the Utilisation Date, on 15 March 2031",
+      "tenor_months": 72,
+      "maturity_basis": "fixed_date",
+      "applies_to_facilities": [
+        "Facility A"
+      ],
+      "unstated_facilities": [
+        "Facility B",
+        "Facility C"
+      ]
+    },
+    "repayment_profile": {
+      "frequency": "quarterly",
+      "summary": "20 equal quarterly instalments following a 12-month grace period.",
+      "schedule_reference": null,
+      "schedule_provided": false,
+      "applies_to_facilities": [
+        "Facility A"
+      ]
+    },
+    "financial_covenants": [
+      {
+        "metric": "Leverage",
+        "operator": "<=",
+        "threshold": 3.5,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(a)",
+        "definition_provided": false
+      },
+      {
+        "metric": "Interest Cover Ratio",
+        "operator": ">=",
+        "threshold": 3,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(b)",
+        "definition_provided": false
+      },
+      {
+        "metric": "Minimum Tangible Net Worth",
+        "operator": ">=",
+        "threshold": 150000000,
+        "unit": "SAR",
+        "test_frequency": "quarterly",
+        "test_basis": "point in time",
+        "clause": "5(c)",
+        "definition_provided": false
+      }
+    ],
+    "effective_covenants_snapshots": [
+      {
+        "as_of_date": "2026-03-31",
+        "covenants": [
+          {
+            "metric": "Leverage",
+            "operator": "<=",
+            "threshold": 3.5,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          },
+          {
+            "metric": "Interest Cover Ratio",
+            "operator": ">=",
+            "threshold": 3,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          },
+          {
+            "metric": "Minimum Tangible Net Worth",
+            "operator": ">=",
+            "threshold": 150000000,
+            "unit": "SAR",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          }
+        ]
+      }
+    ],
+    "collateral_and_security": [
+      {
+        "security_type": "mortgage",
+        "description": "Jubail Industrial Complex (Parcel 19, Jubail 2)",
+        "ranking": "first-ranking"
+      },
+      {
+        "security_type": "account_pledge",
+        "description": "Collection Accounts",
+        "ranking": "first-ranking"
+      },
+      {
+        "security_type": "receivables_assignment",
+        "description": "Assignment of all EPC and Offtake Material Contracts",
+        "ranking": null
+      }
+    ],
+    "governing_law": "The laws of the Kingdom of Saudi Arabia",
+    "amendments": [],
+    "effective_overrides": {}
+  },
+  "expected_evidence": {
+    "facilities": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "SAR 110,000,000",
+      "clause": "1"
+    },
+    "financial_covenants.Minimum Tangible Net Worth.threshold": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "Minimum Tangible Net Worth shall not be less than SAR 150,000,000",
+      "clause": "5(c)"
+    }
+  },
+  "expected_validation_issues": [],
+  "expected_review_flags": [],
+  "generator_seed": null
+}

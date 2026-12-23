@@ -1,0 +1,24 @@
+{
+  "sameName": [
+    "duplicate_concept tasks.organization repeats directory.organization, which already means “organization”"
+  ],
+  "commonWord": [
+    "duplicate_concept tasks.company repeats directory.organization, which already means “company”"
+  ],
+  "sameArabicLabel": [
+    "duplicate_concept tasks.client repeats directory.organization, which already means “شركة”"
+  ],
+  "sameMeaning": [
+    "duplicate_concept tasks.client repeats directory.person, which already means “A human being. A person can be a contact or a lender, but never the borrower on a credit agreement.”"
+  ],
+  "claimedWord": [
+    "duplicate_concept tasks.client repeats directory.organization, which already means “firm”"
+  ],
+  "typedAsText": [
+    "concept_as_text company holds the name of directory.organization. Declare a relationship to it"
+  ],
+  "twinField": [
+    "duplicate_field heading reads the same as title on task"
+  ],
+  "newConcept": "valid"
+}

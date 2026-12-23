@@ -1,0 +1,88 @@
+# Directory Blueprint: people, organizations, social accounts, and affiliations.
+format: 1
+blueprint: directory
+objects:
+  person:
+    implements: [party]
+    properties:
+      display_name: {type: text, pii: person}
+    actions:
+      add_person:
+        from: new
+        writes: [display_name]
+  organization:
+    implements: [party]
+    properties:
+      display_name: {type: text, pii: org}
+    relationships:
+      # The organization that owns or controls this one. A group is measured together through it.
+      parent: {target: organization, cardinality: many_to_one, optional: true, inverse: subsidiaries}
+    actions:
+      add_organization:
+        from: new
+        writes: [display_name, parent]
+      edit_organization:
+        writes: [display_name, parent]
+
+  # An organization can hold several identifiers, each under its own scheme, such as a commercial registration and an LEI.
+  organization_identifier:
+    properties:
+      scheme:
+        type: choice
+        choices:
+          commercial_registration: {}
+          lei: {}
+          tax_number: {}
+          other: {}
+      value: {type: text, pii: id}
+    relationships:
+      organization: {target: organization, cardinality: many_to_one, contains: true, inverse: identifiers}
+    actions:
+      add_organization_identifier:
+        from: new
+        writes: [organization, scheme, value]
+      correct_organization_identifier:
+        writes: [scheme, value]
+
+  social_account:
+    properties:
+      platform: {type: text}
+      external_id: {type: text, optional: true, pii: id}
+      handle: {type: text, optional: true, pii: id}
+      social_profile_url: {type: url, optional: true}
+    relationships:
+      owner:
+        target_interface: party
+        cardinality: many_to_one
+        optional: true
+        inverse: social_accounts
+    actions:
+      add_social_account:
+        from: new
+        writes: [platform, external_id, handle, social_profile_url]
+      set_owner:
+        writes: [owner]
+      edit_social_account:
+        writes: [handle, social_profile_url]
+
+  affiliation:
+    properties:
+      job_title: {type: text, optional: true, pii: sensitive_field}
+      starts_on: {type: date, optional: true}
+      ends_on: {type: date, optional: true}
+    relationships:
+      individual: {target: person, cardinality: many_to_one}
+      institution: {target: organization, cardinality: many_to_one}
+    actions:
+      add_affiliation:
+        from: new
+        writes: [individual, institution, job_title, starts_on, ends_on]
+
+roles:
+  reader:
+    permissions: [read]
+  contributor:
+    permissions: [read, add_person, add_organization, add_organization_identifier, add_social_account]
+  curator:
+    permissions: [read, add_person, add_organization, edit_organization, add_organization_identifier,
+      correct_organization_identifier, add_social_account, set_owner, edit_social_account, add_affiliation]

@@ -1,0 +1,12 @@
+{
+  "followsLetter": {
+    "june": "250",
+    "august": "310",
+    "december": "250"
+  },
+  "ownStart": {
+    "june": "310",
+    "august": "310",
+    "december": "310"
+  }
+}

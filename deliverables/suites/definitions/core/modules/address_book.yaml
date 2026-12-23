@@ -1,0 +1,22 @@
+# Address Book Module: connects Contacts to Directory, and combines their Roles into Profiles.
+format: 1
+module: address_book
+blueprints: [contacts, directory]
+bindings:
+  - relationship: contacts.contact.party
+    targets: [directory.person, directory.organization]
+relationships:
+  social_account:
+    object: contacts.contact_point
+    target: directory.social_account
+    cardinality: many_to_one
+    optional: true
+    write_permissions: [directory.read]
+    actions: [contacts.add_contact_point, contacts.edit_contact_point]
+profiles:
+  book_reader:
+    roles: [contacts.reader, directory.reader]
+  book_editor:
+    roles: [contacts.editor, directory.reader]
+  book_manager:
+    roles: [contacts.editor, directory.contributor]

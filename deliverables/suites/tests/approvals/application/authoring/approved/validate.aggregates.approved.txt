@@ -1,0 +1,37 @@
+{
+  "declared": "valid",
+  "twice": [
+    {
+      "code": "invalid_aggregate",
+      "message": "financing_servicing.receipt already belongs to an aggregate."
+    }
+  ],
+  "optional": [
+    {
+      "code": "invalid_aggregate",
+      "message": "financing_servicing.receipt must join its aggregate through a required link to one record."
+    }
+  ],
+  "loop": [
+    {
+      "code": "invalid_aggregate",
+      "message": "financing_servicing.asset_transaction would be a member of its own aggregate."
+    },
+    {
+      "code": "invalid_aggregate",
+      "message": "financing_servicing.obligation would be a member of its own aggregate."
+    },
+    {
+      "code": "invalid_aggregate",
+      "message": "financing_servicing.receipt would be a member of its own aggregate."
+    },
+    {
+      "code": "invalid_aggregate",
+      "message": "financing_servicing.allocation would be a member of its own aggregate."
+    },
+    {
+      "code": "invalid_aggregate",
+      "message": "financing_servicing.financing_contract would be a member of its own aggregate."
+    }
+  ]
+}

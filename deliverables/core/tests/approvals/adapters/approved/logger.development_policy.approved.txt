@@ -1,0 +1,15 @@
+{
+  "level": "error",
+  "categories": [
+    "a27",
+    "cli"
+  ],
+  "message": "Sync failed for [EMAIL]: {code}",
+  "properties": {
+    "code": "sync__errors__timeout",
+    "apiKey": "[SECRET]",
+    "cause": "Synthetic local failure for [EMAIL]",
+    "causeIsError": true
+  },
+  "originalCauseUntouched": "Synthetic local failure for cfo@najd.example"
+}

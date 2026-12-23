@@ -1,0 +1,109 @@
+[
+  [
+    "s0",
+    "id:import_file",
+    {
+      "title": "Najd agreement",
+      "file": "doc-r1"
+    }
+  ],
+  [
+    "r1",
+    "id:action:facilities.agreement.add_agreement",
+    {
+      "title": "Najd agreement",
+      "agreement_source": {
+        "ref": "s0"
+      }
+    }
+  ],
+  [
+    "r0",
+    "id:action:facilities.facility.add_facility",
+    {
+      "facility_name": "Facility A",
+      "agreement": {
+        "ref": "r1"
+      }
+    }
+  ],
+  [
+    "e0",
+    "id:add_material",
+    {
+      "title": "Najd agreement (p.1-1)",
+      "relation_to_parent": "excerpt",
+      "locator_kind": "page",
+      "locator_start": 1,
+      "locator_end": 1,
+      "part_of": {
+        "ref": "s0"
+      }
+    }
+  ],
+  [
+    "t0",
+    "id:action:facilities.term_evidence.add_term_evidence",
+    {
+      "field": "title",
+      "page": 1,
+      "agreement": {
+        "ref": "r1"
+      },
+      "subject": {
+        "ref": "r1"
+      },
+      "evidence_source": {
+        "ref": "e0"
+      }
+    }
+  ],
+  [
+    "e1",
+    "id:add_material",
+    {
+      "title": "Facility A (p.2-3)",
+      "relation_to_parent": "excerpt",
+      "locator_kind": "page",
+      "locator_start": 2,
+      "locator_end": 3,
+      "part_of": {
+        "ref": "s0"
+      }
+    }
+  ],
+  [
+    "t1",
+    "id:action:facilities.term_evidence.add_term_evidence",
+    {
+      "field": "facility_name",
+      "page": 2,
+      "agreement": {
+        "ref": "r1"
+      },
+      "subject": {
+        "ref": "r0"
+      },
+      "evidence_source": {
+        "ref": "e1"
+      }
+    }
+  ],
+  [
+    "t2",
+    "id:action:facilities.term_evidence.add_term_evidence",
+    {
+      "field": "currency",
+      "page": 3,
+      "agreement": {
+        "ref": "r1"
+      },
+      "subject": {
+        "ref": "r0"
+      },
+      "evidence_source": {
+        "ref": "e1"
+      }
+    }
+  ]
+]

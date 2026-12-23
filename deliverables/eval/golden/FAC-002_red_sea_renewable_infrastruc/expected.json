@@ -1,0 +1,252 @@
+{
+  "case_id": "FAC-002",
+  "title": "Red Sea Renewable Infrastructure CJSC (Stacked Superseding Amendments)",
+  "description": "Multi-currency facility (USD/SOFR + SAR/SAIBOR) with two sequential amendments where Amendment 2 supersedes Amendment 1 on Margin while preserving Amendment 1's maturity extension.",
+  "difficulty": "hard",
+  "tags": [
+    "multi_amendment",
+    "superseding_amendment",
+    "multi_currency",
+    "tables",
+    "usd",
+    "sar"
+  ],
+  "documents": [
+    {
+      "filename": "01_facility_agreement.pdf",
+      "role": "facility_agreement",
+      "pdf_mode": "native",
+      "document_date": "2025-01-10",
+      "page_count": 1
+    },
+    {
+      "filename": "02_first_amendment.pdf",
+      "role": "amendment_letter",
+      "pdf_mode": "native",
+      "document_date": "2025-06-15",
+      "page_count": 1
+    },
+    {
+      "filename": "03_second_amendment.pdf",
+      "role": "amendment_letter",
+      "pdf_mode": "native",
+      "document_date": "2025-11-20",
+      "page_count": 1
+    }
+  ],
+  "expected": {
+    "borrower": "Red Sea Renewable Infrastructure CJSC",
+    "lender": "Arabian Meridian Bank PJSC",
+    "agreement_date": "2025-01-10",
+    "facilities": [
+      {
+        "name": "Facility A",
+        "facility_type": "term_loan",
+        "amount": 40000000,
+        "currency": "USD"
+      },
+      {
+        "name": "Facility B",
+        "facility_type": "revolving_credit_facility",
+        "amount": 30000000,
+        "currency": "SAR"
+      }
+    ],
+    "interest": {
+      "benchmark": "3-month Term SOFR",
+      "margin_pct": 3.75,
+      "step_downs": [
+        {
+          "condition": "Delivery of audited financial statements confirming Leverage below 3.00:1",
+          "margin_pct": 3.4,
+          "metric": "Leverage",
+          "operator": "<",
+          "threshold": 3
+        }
+      ],
+      "rate_type": "interest",
+      "facility_benchmarks": {
+        "Facility A": "3-month Term SOFR",
+        "Facility B": "3-month SAIBOR"
+      }
+    },
+    "utilisation_and_maturity": {
+      "utilisation_date": "2025-02-01",
+      "utilisation_definition": "Fixed Utilisation Date of 1 February 2025",
+      "maturity_date": "2029-02-01",
+      "maturity_definition": "48 months after the Utilisation Date, on 1 February 2029 (extended to 1 February 2030 by First Amendment)",
+      "tenor_months": 48,
+      "maturity_basis": "fixed_date",
+      "applies_to_facilities": [
+        "Facility A"
+      ],
+      "unstated_facilities": [
+        "Facility B"
+      ]
+    },
+    "repayment_profile": {
+      "frequency": "semi_annual",
+      "summary": "Repayable in equal semi-annual instalments.",
+      "schedule_reference": null,
+      "schedule_provided": false,
+      "applies_to_facilities": [
+        "Facility A"
+      ]
+    },
+    "financial_covenants": [
+      {
+        "metric": "Leverage",
+        "operator": "<=",
+        "threshold": 4,
+        "unit": "ratio",
+        "test_frequency": "semi_annual",
+        "test_basis": "rolling 12 months",
+        "clause": "5(a)",
+        "definition_provided": false
+      },
+      {
+        "metric": "Debt Service Cover Ratio",
+        "operator": ">=",
+        "threshold": 1.2,
+        "unit": "ratio",
+        "test_frequency": "semi_annual",
+        "test_basis": "rolling 12 months",
+        "clause": "5(b)",
+        "definition_provided": false
+      }
+    ],
+    "effective_covenants_snapshots": [
+      {
+        "as_of_date": "2026-03-31",
+        "covenants": [
+          {
+            "metric": "Leverage",
+            "operator": "<=",
+            "threshold": 3.5,
+            "unit": "ratio",
+            "source_document": "03_second_amendment.pdf",
+            "amendment_applied": true,
+            "is_temporary": false,
+            "effective_from": "2025-12-31",
+            "effective_until": null
+          },
+          {
+            "metric": "Debt Service Cover Ratio",
+            "operator": ">=",
+            "threshold": 1.2,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          }
+        ]
+      }
+    ],
+    "collateral_and_security": [
+      {
+        "security_type": "mortgage",
+        "description": "Solar Generation Park at Plot 41, Yanbu Industrial City",
+        "ranking": "first-ranking"
+      },
+      {
+        "security_type": "account_pledge",
+        "description": "Borrower's Debt Service Reserve Account held with the Lender",
+        "ranking": "second-ranking"
+      }
+    ],
+    "governing_law": "English law",
+    "amendments": [
+      {
+        "document_filename": "02_first_amendment.pdf",
+        "amendment_date": "2025-06-15",
+        "clauses_affected": [
+          "3",
+          "4"
+        ],
+        "effective_from": "2025-07-01",
+        "effective_until": null,
+        "effective_test_dates": [],
+        "is_temporary": false,
+        "summary": "Margin reduced to 3.50% (later superseded) and Facility A maturity extended to 2030-02-01.",
+        "changes": [
+          {
+            "target_field": "interest.margin_pct",
+            "clause_referenced": "3",
+            "previous_value": 3.75,
+            "new_value": 3.5,
+            "status": "superseded"
+          },
+          {
+            "target_field": "utilisation_and_maturity.maturity_date",
+            "clause_referenced": "4",
+            "previous_value": "2029-02-01",
+            "new_value": "2030-02-01",
+            "status": "effective"
+          }
+        ]
+      },
+      {
+        "document_filename": "03_second_amendment.pdf",
+        "amendment_date": "2025-11-20",
+        "clauses_affected": [
+          "1(a)",
+          "3",
+          "5(a)"
+        ],
+        "effective_from": "2025-12-01",
+        "effective_until": null,
+        "effective_test_dates": [],
+        "is_temporary": false,
+        "summary": "Facility A increased to USD 55M, Margin reduced to 3.15% (superseding Amendment 1), Leverage tightened to 3.50:1.",
+        "changes": [
+          {
+            "target_field": "facilities.Facility A.amount",
+            "clause_referenced": "1(a)",
+            "previous_value": 40000000,
+            "new_value": 55000000,
+            "status": "effective"
+          },
+          {
+            "target_field": "interest.margin_pct",
+            "clause_referenced": "3",
+            "previous_value": 3.5,
+            "new_value": 3.15,
+            "status": "effective"
+          },
+          {
+            "target_field": "financial_covenants.Leverage.threshold",
+            "clause_referenced": "5(a)",
+            "previous_value": 4,
+            "new_value": 3.5,
+            "status": "effective"
+          }
+        ]
+      }
+    ],
+    "effective_overrides": {
+      "facilities.Facility A.amount": 55000000,
+      "interest.margin_pct": 3.15,
+      "utilisation_and_maturity.maturity_date": "2030-02-01"
+    }
+  },
+  "expected_evidence": {
+    "borrower": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "Red Sea Renewable Infrastructure CJSC",
+      "clause": "Preamble"
+    },
+    "amendments[0]": {
+      "document_filename": "02_first_amendment.pdf",
+      "supporting_text": "extended by twelve (12) months to 1 February 2030",
+      "clause": "1(b)"
+    },
+    "amendments[1]": {
+      "document_filename": "03_second_amendment.pdf",
+      "supporting_text": "Superseding the First Amendment Letter, the base Margin is further reduced to 3.15% per annum",
+      "clause": "1(b)"
+    }
+  },
+  "expected_validation_issues": [],
+  "expected_review_flags": [],
+  "generator_seed": null
+}

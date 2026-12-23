@@ -1,0 +1,17 @@
+{
+  "source": true,
+  "draft": false,
+  "wrongQuote": false,
+  "missing": false,
+  "validRange": true,
+  "emptyRange": false,
+  "changed": {
+    "before": "350",
+    "after": "310",
+    "evidence": "excerpt"
+  },
+  "unchanged": null,
+  "acceptedMismatch": "invalid_margin",
+  "switched": "invalid_margin",
+  "amount": "invalid_margin"
+}

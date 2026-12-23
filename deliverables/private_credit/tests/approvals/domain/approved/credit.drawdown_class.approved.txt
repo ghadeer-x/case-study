@@ -1,0 +1,12 @@
+{
+  "sameAmount": true,
+  "otherAmount": false,
+  "principal": "20.00 SAR",
+  "untitled": "not read",
+  "finerThanCurrency": "not read",
+  "unknownCurrency": "not read",
+  "final": [
+    true,
+    false
+  ]
+}

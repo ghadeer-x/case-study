@@ -1,0 +1,28 @@
+{
+  "steps": 3,
+  "restored": true,
+  "exhausted": null,
+  "redone": true,
+  "branch": null,
+  "last": [
+    [
+      "id5",
+      "0018",
+      1,
+      null
+    ],
+    [
+      "id6",
+      "0031",
+      1,
+      null
+    ],
+    [
+      "id7",
+      "0040",
+      null,
+      null
+    ]
+  ],
+  "untouched": true
+}

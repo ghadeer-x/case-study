@@ -1,0 +1,62 @@
+{
+  "created": [
+    [
+      "p0",
+      "id:add_organization",
+      {
+        "display_name": "Najd Logistics Holdings LLC"
+      }
+    ],
+    [
+      "r0",
+      "id:action:facilities.agreement.add_agreement",
+      {
+        "borrower": {
+          "ref": "p0"
+        },
+        "lender": {
+          "record": "lender-record"
+        },
+        "agent": {
+          "record": "agent-record"
+        }
+      }
+    ]
+  ],
+  "sameName": [
+    [
+      "p0",
+      "id:add_organization",
+      {
+        "display_name": "Najd Logistics Holdings LLC"
+      }
+    ],
+    [
+      "r0",
+      "id:action:facilities.agreement.add_agreement",
+      {
+        "borrower": {
+          "ref": "p0"
+        },
+        "lender": {
+          "ref": "p0"
+        },
+        "agent": {
+          "record": "agent-record"
+        }
+      }
+    ]
+  ],
+  "notOpen": [
+    "unknown_decision",
+    "object:facilities.agreement agreement relationship:facilities.agreement.agent"
+  ],
+  "noRegister": [
+    "unknown_decision",
+    "object:facilities.agreement agreement relationship:facilities.agreement.borrower"
+  ],
+  "noName": [
+    "unknown_decision",
+    "object:facilities.agreement agreement relationship:facilities.agreement.borrower"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "wrapped": {
+    "records": {
+      "pricing_term agreement": {
+        "benchmark": "3-month SAIBOR",
+        "margin_bps": "300",
+        "rate_type": "interest"
+      },
+      "margin_step agreement.1": {
+        "margin_bps": "280",
+        "condition": "Interest Cover Ratio: Greater than or equal to 2.00:1 and less than 3.00:1 (worked out)"
+      },
+      "margin_step agreement.2": {
+        "margin_bps": "250",
+        "condition": "Interest Cover Ratio: Greater than or equal to 3.00:1 (worked out)"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  },
+  "noUnit": {
+    "records": {
+      "pricing_term agreement": {
+        "benchmark": "3-month SAIBOR",
+        "margin_bps": "300",
+        "rate_type": "interest"
+      }
+    },
+    "asked": [
+      "agreement | margin_step | uncertain | facilities.grid_not_read"
+    ],
+    "rejected": []
+  },
+  "partlyRead": {
+    "records": {
+      "pricing_term agreement": {
+        "benchmark": "3-month SAIBOR",
+        "margin_bps": "300",
+        "rate_type": "interest"
+      },
+      "margin_step agreement.1": {
+        "margin_bps": "250",
+        "condition": "Leverage: Below 2.00:1 (worked out)"
+      }
+    },
+    "asked": [
+      "agreement | margin_step | uncertain | facilities.grid_not_read"
+    ],
+    "rejected": []
+  }
+}

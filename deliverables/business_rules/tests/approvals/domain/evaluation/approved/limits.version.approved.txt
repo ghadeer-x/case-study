@@ -1,0 +1,12 @@
+{
+  "detached": true,
+  "immutable": true,
+  "reordered": true,
+  "changedVersion": false,
+  "changedSource": false,
+  "changedAction": false,
+  "incomplete": "indeterminate",
+  "changedSemantics": "indeterminate",
+  "missing": "indeterminate",
+  "unrestricted": "passed"
+}

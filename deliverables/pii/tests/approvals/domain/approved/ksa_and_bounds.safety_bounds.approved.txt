@@ -1,0 +1,7 @@
+{
+  "vaultHitMaxDepth": true,
+  "vaultLeakedLeafEmail": false,
+  "scrubberHitMaxDepth": true,
+  "scrubberLeakedLeafEmail": false,
+  "cappedText": "Met [PERSON], [PERSON], and Third Person Beyond Cap"
+}

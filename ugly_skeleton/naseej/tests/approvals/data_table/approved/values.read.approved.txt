@@ -1,0 +1,54 @@
+{
+  "read": {
+    "text": {
+      "0007": "0007",
+      " padded ": " padded ",
+      "": null,
+      "   ": "   ",
+      "صناديق": "صناديق"
+    },
+    "number": {
+      "4": 4,
+      "٤": 4,
+      "1,234.5": 1234.5,
+      "١٬٢٣٤٫٥": 1234.5,
+      "-5": -5,
+      "−5": -5,
+      "0007": 7,
+      ".5": 0.5,
+      "1,5": "not_a_number",
+      "1.234,5": "not_a_number",
+      "12,34": "not_a_number",
+      "12abc": "not_a_number",
+      "1e5": "not_a_number",
+      "10%": "not_a_number",
+      "9007199254740993": "too_precise",
+      "0.1": 0.1,
+      "12345678901234567890": "too_precise",
+      "-0": 0
+    },
+    "boolean": {
+      "1": true,
+      "true": true,
+      "No": false,
+      "نعم": true,
+      "لا": false,
+      "maybe": "not_a_boolean"
+    },
+    "date": {
+      "2026-12-20": "2026-12-20",
+      "2026/1/5": "2026-01-05",
+      "٢٠٢٦-١٢-٢٠": "2026-12-20",
+      "2026-02-30": "not_a_date",
+      "12/20/2026": "not_a_date",
+      "20 Dec 2026": "not_a_date"
+    },
+    "choice": {
+      "East": "e",
+      "east": "e",
+      "غَرب": "w",
+      "North": "not_a_choice"
+    }
+  },
+  "disagreements": []
+}

@@ -1,0 +1,18 @@
+{
+  "boolean": [
+    "invalid_implementation /objects/person/implements/0"
+  ],
+  "multiple": [
+    "invalid_implementation /objects/person/implements/0"
+  ],
+  "optional": [
+    "invalid_implementation /objects/person/implements/0"
+  ],
+  "title": [
+    "invalid_implementation /objects/task/implements/0"
+  ],
+  "start": [
+    "invalid_implementation /objects/calendar_event/implements/1"
+  ],
+  "valid": "compiled"
+}

@@ -1,0 +1,23 @@
+format: 1
+module: portfolio_risk
+blueprints: [credit_risk, facilities, financing_servicing, directory, lender_commitments]
+bindings:
+  - relationship: credit_risk.borrower_limit.borrower
+    targets: [directory.organization]
+  - relationship: credit_risk.obligor_group_member.organization
+    targets: [directory.organization]
+relationships:
+  assessed_facilities:
+    object: credit_risk.exposure_check
+    target: facilities.facility
+    cardinality: many_to_many
+    actions: [credit_risk.measure_exposure]
+    write_permissions: [credit_risk.measure_exposure, facilities.read, financing_servicing.read]
+profiles:
+  limit_owner:
+    roles: [directory.reader, credit_risk.limit_manager]
+  risk_analyst:
+    roles: [directory.reader, facilities.reader, financing_servicing.reader, credit_risk.analyst]
+  # A measurement needs the complete commitment allocations. Existing analysts keep their grants.
+  position_reader:
+    roles: [directory.reader, facilities.reader, financing_servicing.reader, lender_commitments.reader]

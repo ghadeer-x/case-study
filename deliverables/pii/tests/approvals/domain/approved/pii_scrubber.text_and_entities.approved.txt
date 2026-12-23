@@ -1,0 +1,5 @@
+{
+  "stateless": "Failed sync for Najd Logistics ([EMAIL], [PHONE], [IBAN], [ID]) on 2025-12-31 for SAR 75,000,000 with Authorization: [SECRET] and api_key=[SECRET] and password=[SECRET]",
+  "withEntitiesEn": "Failed sync for [ORG] ([EMAIL], [PHONE], [IBAN], [ID]) on 2025-12-31 for SAR 75,000,000 with Authorization: [SECRET] and api_key=[SECRET] and password=[SECRET]",
+  "withEntitiesAr": "تعذر تحديث ملف ل[ORG] بالبريد [EMAIL]"
+}

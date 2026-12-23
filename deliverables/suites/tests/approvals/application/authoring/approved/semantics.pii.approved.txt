@@ -1,0 +1,12 @@
+{
+  "flag": [
+    "invalid_pii /objects/contact/properties/favorite/pii"
+  ],
+  "choice": [
+    "invalid_pii /objects/contact_point/properties/kind/pii"
+  ],
+  "unknown": [
+    "invalid_schema /objects/contact/properties/personal_relationship/pii"
+  ],
+  "note": []
+}

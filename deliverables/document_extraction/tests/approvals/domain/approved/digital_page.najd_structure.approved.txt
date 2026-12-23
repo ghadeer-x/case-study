@@ -1,0 +1,125 @@
+{
+  "revision": "najd-agreement-1",
+  "sections": [
+    {
+      "page": 1,
+      "origin": "native",
+      "blocks": [
+        {
+          "id": "p1:p1.1",
+          "kind": "paragraph",
+          "number": null,
+          "text": "FACILITY AGREEMENT dated 14 March 2025 between Najd Logistics Holdings LLC (the \"Borrower\") and Al-Waha Commercial Bank (the \"Lender\")."
+        },
+        {
+          "id": "p1:1/heading",
+          "kind": "heading",
+          "number": "1",
+          "text": "1. Facilities."
+        },
+        {
+          "id": "p1:1(a)",
+          "kind": "subclause",
+          "number": "1(a)",
+          "text": "(a) Facility A: a term loan of SAR 75,000,000."
+        },
+        {
+          "id": "p1:1(b)",
+          "kind": "subclause",
+          "number": "1(b)",
+          "text": "(b) Facility B: a revolving credit facility of SAR 25,000,000."
+        },
+        {
+          "id": "p1:2/heading",
+          "kind": "heading",
+          "number": "2",
+          "text": "2. Utilisation."
+        },
+        {
+          "id": "p1:2",
+          "kind": "clause",
+          "number": "2",
+          "text": "Facility A shall be drawn in a single amount on the Utilisation Date, being the date the Lender confirms satisfaction of all conditions precedent."
+        },
+        {
+          "id": "p1:3/heading",
+          "kind": "heading",
+          "number": "3",
+          "text": "3. Interest."
+        },
+        {
+          "id": "p1:3",
+          "kind": "clause",
+          "number": "3",
+          "text": "Interest accrues at 3-month SAIBOR plus the Margin. The Margin is 3.25% per annum, reducing to 3.00% per annum for any Interest Period commencing after delivery of a Compliance Certificate showing Leverage below 2.5:1."
+        },
+        {
+          "id": "p1:4/heading",
+          "kind": "heading",
+          "number": "4",
+          "text": "4. Repayment."
+        },
+        {
+          "id": "p1:4",
+          "kind": "clause",
+          "number": "4",
+          "text": "Facility A matures sixty (60) months after the Utilisation Date and is repayable in quarterly instalments as set out in Schedule 2."
+        },
+        {
+          "id": "p1:5/heading",
+          "kind": "heading",
+          "number": "5",
+          "text": "5. Financial Covenants."
+        },
+        {
+          "id": "p1:5/lead",
+          "kind": "clause",
+          "number": "5",
+          "text": "The Borrower shall ensure that, tested quarterly on a rolling twelve-month basis:"
+        },
+        {
+          "id": "p1:5(a)",
+          "kind": "subclause",
+          "number": "5(a)",
+          "text": "(a) Leverage shall not exceed 3.50:1; and"
+        },
+        {
+          "id": "p1:5(b)",
+          "kind": "subclause",
+          "number": "5(b)",
+          "text": "(b) Debt Service Cover Ratio shall not be less than 1.25:1."
+        },
+        {
+          "id": "p1:5/tail",
+          "kind": "paragraph",
+          "number": null,
+          "text": "\"Leverage\" and \"Debt Service Cover Ratio\" have the meanings given in Schedule 4."
+        },
+        {
+          "id": "p1:6/heading",
+          "kind": "heading",
+          "number": "6",
+          "text": "6. Security."
+        },
+        {
+          "id": "p1:6",
+          "kind": "clause",
+          "number": "6",
+          "text": "First-ranking mortgage over the Property at Plot 14, Second Industrial City, Riyadh, and an assignment of the Borrower's receivables under the Material Contracts."
+        },
+        {
+          "id": "p1:7/heading",
+          "kind": "heading",
+          "number": "7",
+          "text": "7. Governing law."
+        },
+        {
+          "id": "p1:7",
+          "kind": "clause",
+          "number": "7",
+          "text": "The laws of the Kingdom of Saudi Arabia."
+        }
+      ]
+    }
+  ]
+}

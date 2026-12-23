@@ -1,0 +1,29 @@
+{
+  "declared": "valid",
+  "twice": [
+    {
+      "code": "invalid_containment",
+      "message": "facilities.margin_step already belongs to the record its pricing_term points at."
+    }
+  ],
+  "optional": [
+    {
+      "code": "invalid_containment",
+      "message": "facilities.margin_step.pricing_term must be a required link to one object to hold its record."
+    },
+    {
+      "code": "invalid_aggregate",
+      "message": "facilities.margin_step must join its aggregate through a required link to one record."
+    }
+  ],
+  "cycle": [
+    {
+      "code": "invalid_containment",
+      "message": "facilities.pricing_term would belong to itself."
+    },
+    {
+      "code": "invalid_containment",
+      "message": "facilities.margin_step would belong to itself."
+    }
+  ]
+}

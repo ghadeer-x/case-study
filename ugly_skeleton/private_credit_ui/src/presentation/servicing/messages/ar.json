@@ -1,0 +1,22 @@
+{
+  "private_credit__servicing__record": "اختيار سجل",
+  "private_credit__servicing__previous": "السجلات السابقة",
+  "private_credit__servicing__next": "السجلات التالية",
+  "private_credit__servicing__addLender": "إضافة مُقرض",
+  "private_credit__servicing__removeLender": "إزالة المُقرض",
+  "private_credit__servicing__lender": "المُقرض {number}",
+  "private_credit__servicing__blocked": "غير متاح حالياً",
+  "private_credit__servicing__cancel": "إلغاء",
+  "private_credit__servicing__choose": "اختيار…",
+  "private_credit__servicing__denied": "لم يعد هذا الإجراء متاحًا لك.",
+  "private_credit__servicing__loading": "جارٍ التحميل…",
+  "private_credit__servicing__readOnly": "لا توجد إجراءات متاحة لهذا العنصر.",
+  "private_credit__servicing__refresh": "تحديث",
+  "private_credit__servicing__save": "حفظ",
+  "private_credit__servicing__saved": "حُفظت التغييرات.",
+  "private_credit__servicing__saving": "جارٍ الحفظ…",
+  "private_credit__servicing__unavailable": "تعذّر إتمام الطلب. يمكنك المحاولة مجددًا.",
+  "private_credit__servicing__invalid": "يمكن مراجعة القيم والمحاولة من جديد.",
+  "private_credit__servicing__stale": "تغيّر هذا العنصر. يمكن فتحه من جديد للاطّلاع على آخر التغييرات.",
+  "private_credit__servicing__unsupported": "هذا الإجراء غير متاح."
+}

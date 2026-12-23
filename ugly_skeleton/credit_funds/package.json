@@ -1,0 +1,29 @@
+{
+  "name": "@a27/credit-funds",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/public_api.ts"
+  },
+  "imports": {
+    "#domain/*": "./src/domain/*.ts",
+    "#application/*": "./src/application/*.ts",
+    "#adapters/*": "./src/adapters/*.ts",
+    "#tests/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --import tsx tests/run_approvals.ts"
+  },
+  "dependencies": {
+    "@a27/core": "workspace:*",
+    "@a27/ontology-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:tooling",
+    "@a27/suites": "workspace:*",
+    "@a27/testing": "workspace:*",
+    "tsx": "catalog:tooling"
+  }
+}

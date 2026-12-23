@@ -1,0 +1,6 @@
+format: 1
+application: my_contacts
+root: address_book
+sources:
+  contacts: shared
+  directory: shared

@@ -1,0 +1,69 @@
+{
+  "valid": "accepted",
+  "keyWithCapitals": {
+    "code": "document_extraction__errors__invalid_context",
+    "path": "key"
+  },
+  "noDocuments": {
+    "code": "document_extraction__errors__empty_context",
+    "path": "documents"
+  },
+  "noExtractors": {
+    "code": "document_extraction__errors__empty_context",
+    "path": "extractors"
+  },
+  "repeatedDocument": {
+    "code": "document_extraction__errors__duplicate_document",
+    "path": "documents.1"
+  },
+  "repeatedExtractor": {
+    "code": "document_extraction__errors__duplicate_extractor",
+    "path": "extractors.1"
+  },
+  "nextVersionOfExtractor": "accepted",
+  "extractorVersionZero": {
+    "code": "document_extraction__errors__invalid_version",
+    "path": "extractors.0.version"
+  },
+  "extractorWithoutTargets": {
+    "code": "document_extraction__errors__invalid_target",
+    "path": "extractors.0.targets"
+  },
+  "targetWithoutKind": {
+    "code": "document_extraction__errors__invalid_target",
+    "path": "extractors.0.targets.0"
+  },
+  "objectTargetWithMember": {
+    "code": "document_extraction__errors__invalid_target",
+    "path": "extractors.0.targets.0"
+  },
+  "propertyTargetWithoutMember": {
+    "code": "document_extraction__errors__invalid_target",
+    "path": "extractors.0.targets.0"
+  },
+  "targetInAnotherBlueprint": {
+    "code": "document_extraction__errors__foreign_target",
+    "path": "extractors.0.targets.0"
+  },
+  "unknownDocumentKind": {
+    "code": "document_extraction__errors__unknown_document",
+    "path": "extractors.0.documents.0"
+  },
+  "resolverTargetInAnotherBlueprint": {
+    "code": "document_extraction__errors__foreign_target",
+    "path": "resolvers.0.targets.0"
+  },
+  "refersToWithReason": "accepted",
+  "refersToProperty": {
+    "code": "document_extraction__errors__invalid_target",
+    "path": "refersTo.relationship"
+  },
+  "refersToRecordInAnotherBlueprint": {
+    "code": "document_extraction__errors__foreign_target",
+    "path": "refersTo.object:financing_servicing.financing_contract"
+  },
+  "reasonWithCapitals": {
+    "code": "document_extraction__errors__invalid_context",
+    "path": "reasons.Too early"
+  }
+}

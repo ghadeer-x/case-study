@@ -1,0 +1,10 @@
+{
+  "private_credit__samples__missingFacts": "يمكن اختيار اتفاقية تجريبية للتحقّق من الشروط.",
+  "private_credit__samples__murabahaInterest": "مرابحة بفائدة",
+  "private_credit__samples__murabahaProfit": "مرابحة بمعدّل ربح",
+  "private_credit__samples__sample": "اتفاقية تجريبية",
+  "private_credit__samples__sampleComplete": "اتفاقية مكتملة",
+  "private_credit__samples__sampleMissing": "الدليل مفقود",
+  "private_credit__samples__sampleNone": "لم تُحدّد اتفاقية",
+  "private_credit__samples__sampleOpen": "مراجعة واحدة مفتوحة"
+}

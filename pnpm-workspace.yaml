@@ -1,0 +1,59 @@
+packages:
+  # Deliverables — Platform Core & Privacy
+  - deliverables/core
+  - deliverables/pii
+
+  # Deliverables — Ontology, Suites & Business Rules
+  - deliverables/ontology_sdk
+  - deliverables/suites
+  - deliverables/business_rules
+
+  # Deliverables — Extraction Engine & Private Credit Domain
+  - deliverables/document_extraction
+  - deliverables/private_credit
+
+  # Deliverables — Evaluation, CLI & Test Harness
+  - deliverables/eval
+  - deliverables/cli
+  - deliverables/testing
+
+  # Prototype UI Host & Support Packages (ugly_skeleton)
+  - ugly_skeleton/app
+  - ugly_skeleton/workbench_sdk
+  - ugly_skeleton/naseej
+  - ugly_skeleton/private_credit_ui
+  - ugly_skeleton/credit_funds
+
+
+catalogs:
+  # The Svelte charts used by Naseej, with shadcn Maia presentation.
+  naseej:
+    layerchart: 2.17.0
+  # Offline multilingual search on the device.
+  search:
+    '@huggingface/tokenizers': 0.2.0
+    onnxruntime-web: 1.31.1
+  # Graph layout for the Naseej diagram. Each library has one vendor adapter in packages/naseej/src/vendor/.
+  diagram:
+    '@dagrejs/dagre': 3.1.5
+    '@types/d3-force': 3.0.10
+    d3-force: 3.0.1
+  # The PDF reader of the app and of the extraction evals, so both read the same text.
+  documents:
+    pdfjs-dist: ^6.5.438
+  testing:
+    '@approval-tests/approvals': ^7.8.0
+  tooling:
+    '@types/node': 24.19.2
+    tsx: ^4.23.16
+    typescript: npm:typescript@7.1.2
+
+allowBuilds:
+  # protobufjs only warns about dependency version ranges in postinstall.
+  protobufjs: false
+  esbuild: false
+  # Its only script is a donation message.
+  tesseract.js: false
+minimumReleaseAgeExclude:
+  - bits-ui@2.24.3
+  - svelte@5.62.0

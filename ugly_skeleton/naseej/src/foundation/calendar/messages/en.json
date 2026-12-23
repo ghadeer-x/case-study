@@ -1,0 +1,9 @@
+{
+  "naseej__calendar__open": "Open calendar",
+  "naseej__calendar__previous": "Previous month",
+  "naseej__calendar__next": "Next month",
+  "naseej__calendar__hour": "Hour",
+  "naseej__calendar__minute": "Minute",
+  "naseej__calendar__invalid": "Use a valid date such as 2026-01-31.",
+  "naseej__calendar__invalidTime": "Use a valid date and time such as 2026-01-31 14:30."
+}

@@ -1,0 +1,17 @@
+{
+  "baseLocale": "en",
+  "locales": [
+    "en",
+    "ar"
+  ],
+  "modules": [
+    "./node_modules/@inlang/plugin-message-format/dist/index.js"
+  ],
+  "plugin.inlang.messageFormat": {
+    "pathPattern": [
+      "./src/presentation/credit_report/messages/{locale}.json",
+      "./src/presentation/servicing/messages/{locale}.json",
+      "./src/adapters/workflow/messages/{locale}.json"
+    ]
+  }
+}

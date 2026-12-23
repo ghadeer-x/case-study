@@ -1,0 +1,54 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Naseej/Foundation/Toast/Overview" />
+
+# Toasts
+
+A toast tells the user about a result for a short time. It does not stop the work of the user. Select the toast type for the result. Use the feedback rules in the notification guideline of the handbook to find if a toast is the correct component.
+
+- Use `toast.success` when a task that the user started is complete, for example "Link copied".
+- Use `toast.info` for a change that is not the result of a task, for example a change of mode.
+- Use `toast.error` when an operation failed. Tell what happened and what the user can do.
+
+Import `toast` and `Toaster` from `@a27/naseej/foundation/toast/index.js`. Do not import `svelte-sonner`.
+
+## The toast region
+
+Mount one `Toaster` at the root of the app. Give it the text direction and the translated labels.
+
+- `direction`: the text direction of the current locale.
+- `label`: the name of the toast region for screen readers.
+- `closeLabel`: the name of the close button of each toast.
+- `clearAllLabel`: the name of the button that closes all toasts.
+
+## Options
+
+Each function takes a translated title and these options:
+
+- `body`: the text below the title. Give `{ url }` for a URL. A URL stays on one line and keeps the left-to-right order in all locales.
+- `icon`: the icon of the toast. An error has a default icon in the danger color. A success and an info toast have no icon if you do not give one.
+
+## Behavior
+
+- The toasts show at the bottom center. Two or more toasts overlap.
+- A hover on the stack opens it. Then the stack shows the **Clear all** button above the toasts.
+- Each toast has a close button.
+
+## Examples
+
+```svelte
+<Toaster
+    direction={getTextDirection()}
+    label={m.toast_notifications()}
+    closeLabel={m.toast_close()}
+    clearAllLabel={m.toast_clear_all()}
+/>
+```
+
+```ts
+toast.success(m.keyboard_link_copied(), { body: { url }, icon: CopyLinkIcon });
+toast.info(m.topbar_zen_mode_exited(), { icon: ZenIcon });
+toast.error(m.keyboard_link_copy_failed());
+```
+
+Open the Toaster page to show each type. Use the **Language** menu and the **Color mode** menu to see each toast in each locale and mode.

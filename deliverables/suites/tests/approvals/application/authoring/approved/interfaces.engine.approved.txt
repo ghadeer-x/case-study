@@ -1,0 +1,24 @@
+{
+  "id": [
+    "invalid_interface_field /interfaces/sample/properties/id"
+  ],
+  "state": [
+    "invalid_interface_field /interfaces/sample/properties/state"
+  ],
+  "group": [
+    "invalid_interface_field /interfaces/sample/properties/state_group"
+  ],
+  "owner": [
+    "invalid_interface_field /interfaces/sample/properties/user"
+  ],
+  "objectType": [
+    "invalid_interface_field /interfaces/sample/properties/object_type"
+  ],
+  "ordinary": [
+    "invalid_interface_field /interfaces/sample/properties/display_name"
+  ],
+  "valid": "compiled",
+  "stored": [
+    "invalid_schema /objects/person/properties/display_name/type"
+  ]
+}

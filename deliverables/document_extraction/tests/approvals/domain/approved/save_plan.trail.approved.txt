@@ -1,0 +1,30 @@
+{
+  "honest": [
+    [
+      "r0",
+      "id:action:facilities.agreement.add_agreement",
+      {
+        "title": "Agreement"
+      }
+    ],
+    [
+      "t0",
+      "id:action:facilities.term_evidence.add_term_evidence",
+      {
+        "field": "title",
+        "confidence": 100,
+        "agreement": {
+          "ref": "r0"
+        }
+      }
+    ]
+  ],
+  "foreign": [
+    "foreign_target",
+    "trail object:directory.organization x"
+  ],
+  "invented": [
+    "unknown_record",
+    "trail object:facilities.term_evidence x agreement"
+  ]
+}

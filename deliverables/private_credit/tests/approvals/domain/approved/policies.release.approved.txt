@@ -1,0 +1,56 @@
+{
+  "ready": [],
+  "noData": [
+    "parties_named",
+    "evidence_verified",
+    "no_outstanding_reviews",
+    "required_terms_complete",
+    "one_reference_rate",
+    "murabaha_pricing"
+  ],
+  "missingParties": [
+    "parties_named"
+  ],
+  "onlyBorrower": [
+    "parties_named"
+  ],
+  "selfLending": [
+    "parties_named"
+  ],
+  "foreign": [
+    "evidence_verified"
+  ],
+  "reviewOfOtherPrice": [
+    "evidence_verified"
+  ],
+  "evidenceOfOtherPrice": [
+    "evidence_verified"
+  ],
+  "old": [
+    "evidence_verified"
+  ],
+  "open": [
+    "no_outstanding_reviews"
+  ],
+  "missingReason": [
+    "evidence_verified",
+    "no_outstanding_reviews"
+  ],
+  "missingPricing": [
+    "evidence_verified",
+    "required_terms_complete"
+  ],
+  "mismatch": [
+    "evidence_verified"
+  ],
+  "noRate": [
+    "required_terms_complete"
+  ],
+  "ratePerFacility": [],
+  "oneWithoutRate": [
+    "required_terms_complete"
+  ],
+  "rateTwice": [
+    "one_reference_rate"
+  ]
+}

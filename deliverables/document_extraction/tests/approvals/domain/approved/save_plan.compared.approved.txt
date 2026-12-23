@@ -1,0 +1,22 @@
+{
+  "same": [
+    [
+      "r0",
+      "id:action:facilities.amendment.add_amendment",
+      {
+        "clauses": "5(a)",
+        "agreement": {
+          "record": "agreement-1"
+        }
+      }
+    ]
+  ],
+  "another": [
+    "not_compared",
+    "object:facilities.amendment letter relationship:facilities.amendment.agreement"
+  ],
+  "never": [
+    "not_compared",
+    "object:facilities.amendment letter relationship:facilities.amendment.agreement"
+  ]
+}

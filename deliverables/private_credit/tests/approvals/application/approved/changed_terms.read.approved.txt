@@ -1,0 +1,108 @@
+{
+  "Clause 3 (Interest): The Margin is reduced from 3.75% per annum to 3.50% per annum.": {
+    "terms": [
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "350",
+        "pricing_term": "Margin"
+      }
+    ]
+  },
+  "Clause 3: the Margin shall be decreased from 3.75% to 3.50%.": {
+    "terms": [
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "350",
+        "pricing_term": "Margin"
+      }
+    ]
+  },
+  "Clause 3: the Applicable Margin for Facility B is increased to 325 bps.": {
+    "terms": [
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "325",
+        "pricing_term": "Margin of Facility B"
+      }
+    ]
+  },
+  "Clause 3: The Margin is reduced to 3.00% per annum with effect from 1 October 2026 until 31 March 2027.": {
+    "terms": [
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "300",
+        "pricing_term": "Margin",
+        "end_date": "2027-03-31",
+        "effective_date": "2026-10-01"
+      }
+    ]
+  },
+  "Clause 1(a) (Facilities): The commitment under Facility A is increased by USD 15,000,000 to USD 55,000,000.": {
+    "terms": [
+      {
+        "changed_term": "commitment",
+        "clause": "1(a)",
+        "commitment_amount": "55000000",
+        "currency": "USD",
+        "facility": "Facility A"
+      }
+    ]
+  },
+  "Clause 1(b): The Commitment under Facility B shall be reduced from SAR 30,000,000 to SAR 20.5 million.": {
+    "terms": [
+      {
+        "changed_term": "commitment",
+        "clause": "1(b)",
+        "commitment_amount": "20500000",
+        "currency": "SAR",
+        "facility": "Facility B"
+      }
+    ]
+  },
+  "Clause 4: The Final Maturity Date of Facility A is extended by twelve (12) months to 1 February 2030 (60 months after the Utilisation Date).": {
+    "terms": [
+      {
+        "changed_term": "maturity",
+        "clause": "4",
+        "maturity_date": "2030-02-01",
+        "facility": "Facility A"
+      }
+    ]
+  },
+  "Clause 4: The Maturity Date of Facility A is brought forward from 1 February 2029 to 1 February 2028.": {
+    "terms": [
+      {
+        "changed_term": "maturity",
+        "clause": "4",
+        "maturity_date": "2028-02-01",
+        "facility": "Facility A"
+      }
+    ]
+  },
+  "Clause 3: The Margin for Facility A is reduced to 3.25%. The Margin for Facility B is reduced to 3.75%.\n(b) Clause 4: The Maturity Date of Facility A is extended to 1 March 2030.": {
+    "terms": [
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "325",
+        "pricing_term": "Margin of Facility A"
+      },
+      {
+        "changed_term": "margin",
+        "clause": "3",
+        "margin_bps": "375",
+        "pricing_term": "Margin of Facility B"
+      },
+      {
+        "changed_term": "maturity",
+        "clause": "4",
+        "maturity_date": "2030-03-01",
+        "facility": "Facility A"
+      }
+    ]
+  }
+}

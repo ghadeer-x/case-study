@@ -1,0 +1,74 @@
+{
+  "bounds": {
+    "left": 0,
+    "top": 0,
+    "right": 1544,
+    "bottom": 128
+  },
+  "positions": {
+    "changes": [
+      272,
+      26
+    ],
+    "pages": [
+      544,
+      46
+    ],
+    "pageEvents": [
+      0,
+      72
+    ],
+    "outbox": [
+      0,
+      0
+    ],
+    "roles": [
+      1080,
+      10
+    ],
+    "permissions": [
+      808,
+      0
+    ],
+    "settings": [
+      1344,
+      0
+    ]
+  },
+  "routed": [
+    "changes>pages",
+    "outbox>changes",
+    "pageEvents>changes",
+    "permissions>roles"
+  ],
+  "mirrored": {
+    "changes": [
+      1072,
+      26
+    ],
+    "pages": [
+      800,
+      46
+    ],
+    "pageEvents": [
+      1344,
+      72
+    ],
+    "outbox": [
+      1344,
+      0
+    ],
+    "roles": [
+      264,
+      10
+    ],
+    "permissions": [
+      536,
+      0
+    ],
+    "settings": [
+      0,
+      0
+    ]
+  }
+}

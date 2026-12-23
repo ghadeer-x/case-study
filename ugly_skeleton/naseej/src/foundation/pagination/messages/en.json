@@ -1,0 +1,6 @@
+{
+  "pagination__next": "Next",
+  "pagination__previous": "Previous",
+  "pagination__size": "Rows per page",
+  "pagination__range": "{start}–{end} of {total}"
+}

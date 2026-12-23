@@ -1,0 +1,32 @@
+{
+  "records": {
+    "amendment letter": {
+      "letter_date": "\"2025-09-02\" ← “2 September 2025” · facilities.amendment@4",
+      "clauses": "[\"5(a)\"] ← “clause 5(a)” · facilities.amendment@4",
+      "effective_date": "\"2025-12-31\" ← “31 December 2025” · facilities.amendment@4",
+      "test_dates": "[\"2025-12-31\",\"2026-03-31\"] ← “31 December 2025 and 31 March 2026” · facilities.amendment@4",
+      "end_date": "\"2026-03-31\" ← “31 March 2026” · facilities.amendment@4"
+    },
+    "covenant_limit leverage": {
+      "threshold": "\"4.00\" ← “4.00:1” · facilities.amendment@4",
+      "clause": "\"5(a)\" ← “clause 5(a)” · facilities.amendment@4",
+      "covenant": "\"clause 5(a)\" ← “clause 5(a)” · facilities.amendment@4",
+      "overrides": "\"clause 5(a)\" ← “clause 5(a)” · facilities.amendment@4",
+      "effective_date": "\"2025-12-31\" ← “31 December 2025” · facilities.amendment@4",
+      "test_dates": "[\"2025-12-31\",\"2026-03-31\"] ← “31 December 2025 and 31 March 2026” · facilities.amendment@4",
+      "end_date": "\"2026-03-31\" ← “31 March 2026” · facilities.amendment@4",
+      "amendment": "→ amendment letter"
+    }
+  },
+  "reviews": [
+    {
+      "record": "amendment letter",
+      "field": "agreement",
+      "gap": "missing",
+      "found": []
+    }
+  ],
+  "rejected": [],
+  "withdrawn": [],
+  "skipped": []
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "code": "duplicate_key",
+    "path": "core/shared.yaml",
+    "line": 2,
+    "column": 1
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "brokenAcrossLines": [],
+  "withoutItsArticle": [],
+  "qualified": [
+    "wrong: governing_law, expected \"The laws of the Dubai International Financial Centre (DIFC)\", returned \"The laws of the Dubai International Financial Centre (DIFC) and France\""
+  ]
+}

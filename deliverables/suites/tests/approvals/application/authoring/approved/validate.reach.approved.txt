@@ -1,0 +1,31 @@
+{
+  "declared": "valid",
+  "unknown": [
+    {
+      "code": "invalid_reach",
+      "at": "private_credit/modules/credit_management.yaml",
+      "message": "facilities.agreement_party.signatory is not a link of an object in credit_management."
+    }
+  ],
+  "belongsNowhere": [
+    {
+      "code": "invalid_reach",
+      "at": "private_credit/modules/credit_management.yaml",
+      "message": "directory.affiliation belongs to no other record, so borrower_portal would reach nothing."
+    }
+  ],
+  "unknownRole": [
+    {
+      "code": "invalid_reach",
+      "at": "private_credit/modules/credit_management.yaml",
+      "message": "facilities.agreement_party.role has no choice observer."
+    }
+  ],
+  "showsUnreached": [
+    {
+      "code": "invalid_reach",
+      "at": "private_credit/modules/credit_management.yaml",
+      "message": "directory.affiliation.institution starts at a record that neither holds nor belongs to another, so borrower_portal never reaches it."
+    }
+  ]
+}

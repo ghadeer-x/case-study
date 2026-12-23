@@ -1,0 +1,172 @@
+# Funding creates purchase cost / principal. Murabaha contracts also carry agreed profit and sale price.
+# Structured asset transactions, obligations, receipts and allocations track contractual terms and collections separately.
+# All amounts are exact decimal strings in major currency units.
+format: 1
+blueprint: financing_servicing
+objects:
+  financing_contract:
+    implements: [work_item]
+    groups:
+      purchase_cost_money: {type: money, amount: purchase_cost, currency: currency}
+    properties:
+      title: {type: text}
+      financing_form:
+        type: choice
+        optional: true
+        choices:
+          murabaha: {}
+      origin_mode:
+        type: choice
+        optional: true
+        choices:
+          direct: {}
+          ingested: {}
+      currency: {type: text}
+      purchase_cost: {type: decimal}
+      agreed_profit: {type: decimal, optional: true}
+      sale_price: {type: decimal, optional: true}
+      administrative_fees: {type: decimal, optional: true}
+      value_date: {type: date}
+      maturity_date: {type: date, optional: true}
+      requested_by: {type: text, optional: true}
+      approval_revision: {type: text, optional: true}
+      pricing_override_reason: {type: text, optional: true}
+      external_ref: {type: text, optional: true}
+      source_system: {type: text, optional: true}
+    states:
+      requested: {state_group: open}
+      approved: {state_group: open}
+      rejected: {state_group: closed}
+      cancelled: {state_group: closed}
+      funded: {state_group: open}
+      repaid: {state_group: closed}
+    actions:
+      request_contract:
+        from: new
+        to: requested
+        writes: [title, financing_form, origin_mode, currency, purchase_cost, agreed_profit, administrative_fees,
+          value_date, maturity_date, pricing_override_reason, external_ref, source_system]
+        derives: [requested_by, sale_price]
+      ingest_contract:
+        from: new
+        to: funded
+        writes: [title, financing_form, origin_mode, currency, purchase_cost, agreed_profit,
+          administrative_fees, value_date, maturity_date, pricing_override_reason, external_ref, source_system]
+        derives: [sale_price]
+      approve_contract: {from: requested, to: approved, derives: [approval_revision]}
+      reject_contract: {from: requested, to: rejected}
+      cancel_contract: {from: approved, to: cancelled}
+      record_funding: {from: approved, to: funded}
+      # A zero contractual balance closes the financing contract in the same revision as the final settled receipt.
+      close_contract: {from: funded, to: repaid, requires_action: receipt.settle_receipt}
+
+  asset_transaction:
+    properties:
+      asset_description: {type: text}
+      purchase_ref: {type: text}
+      possession_ref: {type: text}
+      sale_ref: {type: text}
+      purchased_at: {type: date_time}
+      possessed_at: {type: date_time}
+      sold_at: {type: date_time}
+      external_ref: {type: text, optional: true}
+    relationships:
+      financing_contract: {target: financing_contract, cardinality: many_to_one, aggregate: true}
+    actions:
+      # Direct execution path: requires parent financing_contract in approved state.
+      record_asset_transaction:
+        from: new
+        writes: [financing_contract, asset_description, purchase_ref, possession_ref, sale_ref,
+          purchased_at, possessed_at, sold_at, external_ref]
+      # Aggregator ingestion path: accepts historical trade evidence for an ingested contract.
+      ingest_asset_transaction:
+        from: new
+        writes: [financing_contract, asset_description, purchase_ref, possession_ref, sale_ref,
+          purchased_at, possessed_at, sold_at, external_ref]
+
+  obligation:
+    groups:
+      cost_due: {type: money, amount: purchase_cost_due, currency: currency}
+    properties:
+      sequence: {type: integer}
+      due_date: {type: date}
+      currency: {type: text}
+      purchase_cost_due: {type: decimal}
+      profit_due: {type: decimal}
+      fee_due: {type: decimal, optional: true}
+      total_due: {type: decimal}
+      external_ref: {type: text, optional: true}
+    relationships:
+      financing_contract: {target: financing_contract, cardinality: many_to_one, aggregate: true}
+    states:
+      scheduled: {state_group: open}
+      settled: {state_group: closed}
+      waived: {state_group: closed}
+      superseded: {state_group: closed}
+    actions:
+      add_obligation:
+        from: new
+        to: scheduled
+        writes: [financing_contract, sequence, due_date, currency, purchase_cost_due, profit_due, fee_due, external_ref]
+        derives: [total_due]
+      settle_obligation: {from: scheduled, to: settled}
+      waive_obligation: {from: scheduled, to: waived}
+      supersede_obligation: {from: scheduled, to: superseded}
+
+  receipt:
+    groups:
+      receipt_amount: {type: money, amount: amount, currency: currency}
+    properties:
+      amount: {type: decimal}
+      currency: {type: text}
+      value_date: {type: date}
+      external_ref: {type: text, optional: true}
+      source_system: {type: text, optional: true}
+      reversal_reason: {type: text, optional: true}
+    relationships:
+      financing_contract: {target: financing_contract, cardinality: many_to_one, aggregate: true}
+      reverses: {target: receipt, cardinality: many_to_one, optional: true}
+    states:
+      pending: {state_group: open}
+      settled: {state_group: closed}
+      reversed: {state_group: closed}
+    actions:
+      record_receipt:
+        from: new
+        to: pending
+        writes: [financing_contract, amount, currency, value_date, external_ref, source_system]
+      settle_receipt: {from: pending, to: settled}
+      ingest_settled_receipt:
+        from: new
+        to: settled
+        writes: [financing_contract, amount, currency, value_date, external_ref, source_system]
+      reverse_receipt:
+        from: settled
+        to: reversed
+        writes: [reversal_reason]
+
+  allocation:
+    properties:
+      currency: {type: text}
+      purchase_cost_amount: {type: decimal}
+      profit_amount: {type: decimal}
+      fee_amount: {type: decimal, optional: true}
+      allocation_policy_version: {type: text}
+    relationships:
+      receipt: {target: receipt, cardinality: many_to_one, aggregate: true}
+      obligation: {target: obligation, cardinality: many_to_one}
+    actions:
+      add_allocation:
+        from: new
+        writes: [receipt, obligation, currency, purchase_cost_amount, profit_amount, fee_amount, allocation_policy_version]
+
+roles:
+  reader:
+    permissions: [read]
+  operator:
+    permissions: [read, request_contract, ingest_contract, record_funding, close_contract,
+      record_asset_transaction, ingest_asset_transaction,
+      add_obligation, settle_obligation, waive_obligation, supersede_obligation,
+      record_receipt, settle_receipt, ingest_settled_receipt, reverse_receipt, add_allocation]
+  approver:
+    permissions: [read, approve_contract, reject_contract, cancel_contract]

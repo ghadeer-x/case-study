@@ -1,0 +1,14 @@
+{
+  "private_credit__report__mandate": "حدّ المقترض",
+  "private_credit__report__save": "حفظ لقطة للتعرّض",
+  "private_credit__report__saving": "جارٍ حفظ لقطة التعرّض",
+  "private_credit__report__saved": "حُفظت اللقطة في الأرصدة القائمة.",
+  "private_credit__report__failed": "تعذّر حفظ اللقطة. يلزم التحقّق من التاريخ وبيانات التسهيلات والصلاحيات.",
+  "private_credit__report__dateRequired": "تاريخ التقرير مطلوب.",
+  "private_credit__find__borrower": "المقترضون",
+  "private_credit__find__agreements": "الاتفاقيات",
+  "private_credit__find__commitment": "مبلغ الالتزام الأصلي",
+  "private_credit__find__maturity": "تاريخ الاستحقاق الأصلي",
+  "private_credit__find__basisPoints": "{value} نقطة أساس",
+  "private_credit__report__asOf": "كما في"
+}

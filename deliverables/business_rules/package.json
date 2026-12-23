@@ -1,0 +1,24 @@
+{
+  "name": "@a27/business-rules",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/public_api.ts"
+  },
+  "imports": {
+    "#domain/*": "./src/*.ts",
+    "#tests/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test tests/approvals/domain/*/*.test.ts"
+  },
+  "dependencies": {
+    "@a27/ontology-sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:tooling",
+    "@a27/testing": "workspace:*"
+  }
+}

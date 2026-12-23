@@ -1,0 +1,24 @@
+{
+  "name": "@a27/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "bin": {
+    "a27": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@a27/core": "workspace:*",
+    "@a27/eval": "workspace:*",
+    "tsx": "catalog:tooling"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:tooling"
+  }
+}

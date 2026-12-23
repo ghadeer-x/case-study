@@ -1,0 +1,802 @@
+[
+  {
+    "name": "badge",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/badge/badge.svelte",
+      "src/vendor/shadcn/components/ui/badge/index.ts"
+    ],
+    "usedBy": [
+      "src/foundation/ai_elements/chain_of_thought.svelte",
+      "src/foundation/ai_elements/confirmation.svelte",
+      "src/foundation/ai_elements/sources.svelte",
+      "src/foundation/ai_elements/tool.svelte",
+      "src/foundation/data_table/grid/cell_value.svelte"
+    ]
+  },
+  {
+    "name": "breadcrumb",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/breadcrumb/breadcrumb-ellipsis.svelte",
+      "src/vendor/shadcn/components/ui/breadcrumb/breadcrumb-item.svelte",
+      "src/vendor/shadcn/components/ui/breadcrumb/breadcrumb-link.svelte",
+      "src/vendor/shadcn/components/ui/breadcrumb/breadcrumb-list.svelte",
+      "src/vendor/shadcn/components/ui/breadcrumb/breadcrumb-page.svelte",
+      "src/vendor/shadcn/components/ui/breadcrumb/breadcrumb-separator.svelte",
+      "src/vendor/shadcn/components/ui/breadcrumb/breadcrumb.svelte",
+      "src/vendor/shadcn/components/ui/breadcrumb/index.ts"
+    ],
+    "usedBy": [
+      "src/foundation/breadcrumb/breadcrumb.svelte",
+      "src/foundation/breadcrumb/index.ts"
+    ]
+  },
+  {
+    "name": "button",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/button/button.svelte",
+      "src/vendor/shadcn/components/ui/button/index.ts"
+    ],
+    "usedBy": [
+      "src/foundation/ai_elements/confirmation.svelte",
+      "src/foundation/ai_elements/model_selector.svelte",
+      "src/foundation/ai_elements/suggestions.svelte",
+      "src/foundation/button/base/button.styles.ts",
+      "src/foundation/data_table/csv_import/csv_import.svelte",
+      "src/foundation/data_table/data_table.svelte",
+      "src/foundation/data_table/toolbar/toolbar.svelte",
+      "src/foundation/file_field/file_field.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-content.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-footer.svelte",
+      "src/vendor/shadcn/components/ui/input-group/input-group-button.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-content.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-trigger.svelte"
+    ]
+  },
+  {
+    "name": "calendar",
+    "use": "styles-copied",
+    "reason": "UI SDK provides the date grid and its keyboard. The registry component brings Bits UI and its own date library.",
+    "registryDependencies": [
+      "button"
+    ],
+    "copiedOn": "2026-12-20",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/calendar.json",
+    "sources": [
+      {
+        "file": "calendar-caption.svelte",
+        "sha256": "44dfd5af94cd58532f35717d630fa1a39c43906816393f4fed025a9c0c074b1c"
+      },
+      {
+        "file": "calendar-cell.svelte",
+        "sha256": "95fe2c7e48d69a0072f5ace09e30ba9e6032afc48ee617f47892d40ee80c5fc9"
+      },
+      {
+        "file": "calendar-day.svelte",
+        "sha256": "76b2b6f483b8c8cb6caf48eed7737f63fec9253a04e29013ac40750da16d72e0"
+      },
+      {
+        "file": "calendar-grid-body.svelte",
+        "sha256": "80506decf67462502aece6730540a93a397a4def61d1c580f04a24ad469e1c98"
+      },
+      {
+        "file": "calendar-grid-head.svelte",
+        "sha256": "42f4ae4916858749d79146bf7288c217673660b454603ebc9c27f73295fedb69"
+      },
+      {
+        "file": "calendar-grid-row.svelte",
+        "sha256": "261032da52571454fef92c6afdaa1d664bd23c7591d5765fa95a84c6b6ed48e6"
+      },
+      {
+        "file": "calendar-grid.svelte",
+        "sha256": "6150cdc2d0a322691a6ba25804659dc6e2224a26a256b974afc92a9f208143ac"
+      },
+      {
+        "file": "calendar-head-cell.svelte",
+        "sha256": "d03c051e359e7c1ed945ff46fd69864e0d1040463960ee4812dc0f54be7ccbb5"
+      },
+      {
+        "file": "calendar-header.svelte",
+        "sha256": "27e700cc4153842a8f1678a0253936d62ca8935173246eea79e50f278238cab6"
+      },
+      {
+        "file": "calendar-heading.svelte",
+        "sha256": "63759650d25d482e207954301d534afd2e3d6eddfc75d21aa1225221078b948e"
+      },
+      {
+        "file": "calendar-month-select.svelte",
+        "sha256": "d505335af918ad6273dcbfa6db78273ff97b62aca78902da8e18379472848bf1"
+      },
+      {
+        "file": "calendar-month.svelte",
+        "sha256": "8003e86c15190eb18247ccacb27e694f5d35e2769cb805792a3cdc5833adafed"
+      },
+      {
+        "file": "calendar-months.svelte",
+        "sha256": "12b322d3f5b9c6219646c0699bff7da2c7bc831f6988440a02bf55f6d845ce60"
+      },
+      {
+        "file": "calendar-nav.svelte",
+        "sha256": "e43bed0769dc29b9dae49f67211953b6ce4e96dec19a37f95f2ca48818a13fc4"
+      },
+      {
+        "file": "calendar-next-button.svelte",
+        "sha256": "e97c0305ecae4ab635dd714f49373029dcf047ddd1db2495c848ca02481de196"
+      },
+      {
+        "file": "calendar-prev-button.svelte",
+        "sha256": "209bc0219060efe674d0a2b84a4e7a5a2a65d7d244f7a49e65c10621b2adf3a9"
+      },
+      {
+        "file": "calendar-year-select.svelte",
+        "sha256": "5044081001a208d0c8c54aeddd74e98a5eabcba0d0dbc6725300b80c93958592"
+      },
+      {
+        "file": "calendar.svelte",
+        "sha256": "ec73f1ff151aa177fdfa01f3fcf260a5bc696ba110d9bb6169048ec90dd0cee2"
+      },
+      {
+        "file": "index.ts",
+        "sha256": "f81c71d408c50b879ae00a24335734e3ff7922293dce1656ea31c28a8173cdc2"
+      }
+    ],
+    "files": [
+      "src/foundation/calendar/base/calendar.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/calendar/calendar_button.svelte"
+    ]
+  },
+  {
+    "name": "chart",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/chart/chart-container.svelte",
+      "src/vendor/shadcn/components/ui/chart/chart-style.svelte",
+      "src/vendor/shadcn/components/ui/chart/chart-tooltip.svelte",
+      "src/vendor/shadcn/components/ui/chart/chart-utils.ts",
+      "src/vendor/shadcn/components/ui/chart/index.ts"
+    ],
+    "usedBy": [
+      "src/foundation/chart/chart.svelte"
+    ]
+  },
+  {
+    "name": "checkbox",
+    "use": "styles-copied",
+    "reason": "UI SDK provides the checkbox and its mixed state. Naseej uses only the registry classes to avoid a second behavior owner in Bits UI.",
+    "registryDependencies": [],
+    "copiedOn": "2026-12-20",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/checkbox.json",
+    "sources": [
+      {
+        "file": "checkbox.svelte",
+        "sha256": "a6b924bffa99b844f2341e97b8da525cf932637a806a0f9b74ab79c0cdbfa6cc"
+      },
+      {
+        "file": "index.ts",
+        "sha256": "39b322ab4a26c63f60c64588ff4b18552c8b596e8472b9261fb68429b8cff1d6"
+      }
+    ],
+    "files": [
+      "src/foundation/checkbox/base/checkbox.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/checkbox/check_field.svelte"
+    ]
+  },
+  {
+    "name": "command",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [
+      "dialog",
+      "input-group"
+    ],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/command/command-dialog.svelte",
+      "src/vendor/shadcn/components/ui/command/command-empty.svelte",
+      "src/vendor/shadcn/components/ui/command/command-group.svelte",
+      "src/vendor/shadcn/components/ui/command/command-input.svelte",
+      "src/vendor/shadcn/components/ui/command/command-item.svelte",
+      "src/vendor/shadcn/components/ui/command/command-link-item.svelte",
+      "src/vendor/shadcn/components/ui/command/command-list.svelte",
+      "src/vendor/shadcn/components/ui/command/command-loading.svelte",
+      "src/vendor/shadcn/components/ui/command/command-separator.svelte",
+      "src/vendor/shadcn/components/ui/command/command-shortcut.svelte",
+      "src/vendor/shadcn/components/ui/command/command.svelte",
+      "src/vendor/shadcn/components/ui/command/index.ts"
+    ],
+    "usedBy": []
+  },
+  {
+    "name": "dialog",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [
+      "button"
+    ],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/dialog/dialog-close.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-content.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-description.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-footer.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-header.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-overlay.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-portal.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-title.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog-trigger.svelte",
+      "src/vendor/shadcn/components/ui/dialog/dialog.svelte",
+      "src/vendor/shadcn/components/ui/dialog/index.ts"
+    ],
+    "usedBy": [
+      "src/vendor/shadcn/components/ui/command/command-dialog.svelte"
+    ]
+  },
+  {
+    "name": "dropdown-menu",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-content.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-group.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-item.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-label.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-portal.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-radio-group.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-separator.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-sub.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu-trigger.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/dropdown-menu.svelte",
+      "src/vendor/shadcn/components/ui/dropdown-menu/index.ts"
+    ],
+    "usedBy": [
+      "src/foundation/ai_elements/model_selector.svelte",
+      "src/foundation/menu/click_menu/click_menu.svelte"
+    ]
+  },
+  {
+    "name": "empty",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/empty/empty-content.svelte",
+      "src/vendor/shadcn/components/ui/empty/empty-description.svelte",
+      "src/vendor/shadcn/components/ui/empty/empty-header.svelte",
+      "src/vendor/shadcn/components/ui/empty/empty-media.svelte",
+      "src/vendor/shadcn/components/ui/empty/empty-title.svelte",
+      "src/vendor/shadcn/components/ui/empty/empty.svelte",
+      "src/vendor/shadcn/components/ui/empty/index.ts"
+    ],
+    "usedBy": [
+      "src/foundation/data_table/data_table.svelte"
+    ]
+  },
+  {
+    "name": "hover-card",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/hover-card/hover-card-content.svelte",
+      "src/vendor/shadcn/components/ui/hover-card/hover-card-portal.svelte",
+      "src/vendor/shadcn/components/ui/hover-card/hover-card-trigger.svelte",
+      "src/vendor/shadcn/components/ui/hover-card/hover-card.svelte",
+      "src/vendor/shadcn/components/ui/hover-card/index.ts"
+    ],
+    "usedBy": [
+      "src/foundation/ai_elements/sources.svelte",
+      "src/foundation/menu/hover_menu/hover_menu.svelte"
+    ]
+  },
+  {
+    "name": "input",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/input/index.ts",
+      "src/vendor/shadcn/components/ui/input/input.svelte"
+    ],
+    "usedBy": [
+      "src/foundation/text_field/index.ts",
+      "src/vendor/shadcn/components/ui/input-group/input-group-input.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-input.svelte"
+    ]
+  },
+  {
+    "name": "input-group",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [
+      "button",
+      "input",
+      "textarea"
+    ],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/input-group/index.ts",
+      "src/vendor/shadcn/components/ui/input-group/input-group-addon.svelte",
+      "src/vendor/shadcn/components/ui/input-group/input-group-button.svelte",
+      "src/vendor/shadcn/components/ui/input-group/input-group-input.svelte",
+      "src/vendor/shadcn/components/ui/input-group/input-group-text.svelte",
+      "src/vendor/shadcn/components/ui/input-group/input-group-textarea.svelte",
+      "src/vendor/shadcn/components/ui/input-group/input-group.svelte"
+    ],
+    "usedBy": [
+      "src/foundation/ai_elements/prompt_input.svelte",
+      "src/vendor/shadcn/components/ui/command/command-input.svelte"
+    ]
+  },
+  {
+    "name": "kbd",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/kbd/index.ts",
+      "src/vendor/shadcn/components/ui/kbd/kbd-group.svelte",
+      "src/vendor/shadcn/components/ui/kbd/kbd.svelte"
+    ],
+    "usedBy": [
+      "src/foundation/kbd/key_caps.svelte"
+    ]
+  },
+  {
+    "name": "popover",
+    "use": "styles-copied",
+    "reason": "UI SDK provides placement, focus and dismissal. Naseej uses only the registry classes to avoid a second behavior owner in Bits UI.",
+    "registryDependencies": [],
+    "copiedOn": "2026-12-20",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/popover.json",
+    "sources": [
+      {
+        "file": "index.ts",
+        "sha256": "6d1d43ce7deeebfa752727224c91962335fbc9fedd1ff007cffcdc4efc4e264f"
+      },
+      {
+        "file": "popover-close.svelte",
+        "sha256": "bec13457158cb16ba4a0d45789ef2a6b6f3b2c84e14c819ebfa8eca76baced77"
+      },
+      {
+        "file": "popover-content.svelte",
+        "sha256": "fab9ba888f9358d271b3ce6a77302adf71b919de8f9e13b1728f421526459ec1"
+      },
+      {
+        "file": "popover-description.svelte",
+        "sha256": "41f65c33aa2d85dbba8813ea8c9897d28a871001f7c4c173065406df807459a9"
+      },
+      {
+        "file": "popover-header.svelte",
+        "sha256": "fff3830c340086d228aaa95730c7705cc75ef14e54c6c0625e0c4cfe7e860139"
+      },
+      {
+        "file": "popover-portal.svelte",
+        "sha256": "4db64c036aace1359a29d703a842998a6c74b17e84900eb6289cedc5f37ff43a"
+      },
+      {
+        "file": "popover-title.svelte",
+        "sha256": "d00f193daf987e8864bede7a53ddb98ef20d39efd5e068edc2b4efc1c58102f5"
+      },
+      {
+        "file": "popover-trigger.svelte",
+        "sha256": "ab592f581294e3d7bcdbf6e5f828de0a7402b1683d27c58f20021ad9837b631f"
+      },
+      {
+        "file": "popover.svelte",
+        "sha256": "9697cf96a4ab4970b93e0aafd3962aaa21a97d88d2976886f2a7dd22db87b1ca"
+      }
+    ],
+    "files": [
+      "src/foundation/calendar/base/calendar.styles.ts",
+      "src/foundation/data_table/base/data_table.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/calendar/calendar_button.svelte",
+      "src/foundation/data_table/columns/column_menu.svelte",
+      "src/foundation/data_table/editors/choice_field.svelte",
+      "src/foundation/data_table/toolbar/panel.svelte",
+      "src/foundation/data_table/toolbar/toolbar.svelte"
+    ]
+  },
+  {
+    "name": "progress",
+    "use": "styles-copied",
+    "reason": "UI SDK supplies task progress semantics and the measured width. Naseej uses the Maia track and indicator styles.",
+    "registryDependencies": [],
+    "copiedOn": "2026-12-20",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/progress.json",
+    "sources": [
+      {
+        "file": "index.ts",
+        "sha256": "047b1de9082bd67dde821e907845484557cfbac5525dd672434250420d61e6d6"
+      },
+      {
+        "file": "progress.svelte",
+        "sha256": "97b33f879de6fb057514dc6076c5900bd7fe8bd6d4939ce954b3897e1c3945a8"
+      }
+    ],
+    "files": [
+      "src/foundation/progress/base/progress.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/progress/progress.svelte"
+    ]
+  },
+  {
+    "name": "radio-group",
+    "use": "styles-copied",
+    "reason": "UI SDK manages the group, arrow keys and focus. Naseej uses the Maia radio and indicator styles.",
+    "registryDependencies": [],
+    "copiedOn": "2026-12-22",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/radio-group.json",
+    "sources": [
+      {
+        "file": "index.ts",
+        "sha256": "362d6e9a225a65e43e6f223a3a4b9aea4a3c3e6fe7f5d66464ee4df3e8df18f5"
+      },
+      {
+        "file": "radio-group-item.svelte",
+        "sha256": "d32e6682159d0533ab57805ff78b2b4a9b3727e15d3135a6fdcdb29db13dc0e9"
+      },
+      {
+        "file": "radio-group.svelte",
+        "sha256": "8b2c413a83c86c38449ff79484a4dd3f941b78daa76ec86dacdd9f6fe5bce61e"
+      }
+    ],
+    "files": [
+      "src/foundation/data_table/base/data_table.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/data_table/csv_export/csv_export.svelte"
+    ]
+  },
+  {
+    "name": "scroll-area",
+    "use": "styles-copied",
+    "reason": "UI SDK provides scrolling. Naseej uses only the registry classes to avoid a second behavior owner in Bits UI.",
+    "registryDependencies": [],
+    "copiedOn": "2026-12-07",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/scroll-area.json",
+    "sources": [],
+    "files": [
+      "src/foundation/scroll_area/scroll_area.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/scroll_area/scroll_area.svelte"
+    ]
+  },
+  {
+    "name": "select",
+    "use": "styles-copied",
+    "reason": "UI SDK owns selection, focus, validation and popup positioning. Naseej uses the Maia trigger, list and item styles.",
+    "registryDependencies": [
+      "separator"
+    ],
+    "copiedOn": "2026-12-22",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/select.json",
+    "sources": [
+      {
+        "file": "index.ts",
+        "sha256": "bc04c69cc47b7caed758af0ace370ccc0eb8adc969797108fce8eb80e89c73ac"
+      },
+      {
+        "file": "select-content.svelte",
+        "sha256": "3992b33f011cf3a5c490399c5997b698629f514daaba722f11f97197cbc4f9ce"
+      },
+      {
+        "file": "select-group-heading.svelte",
+        "sha256": "21d40e605a5fe5f4bcfb218f021e3c7934e2111c67df4c4760f7a45ecc19aae5"
+      },
+      {
+        "file": "select-group.svelte",
+        "sha256": "167b422290acc795931f21d07c4178efccba9e8c019ecbe25ab4c0692357f6f9"
+      },
+      {
+        "file": "select-item.svelte",
+        "sha256": "8d22c50201933cc6803dd01768e1c22b93617cb66ae1053c1918d29b4872adfb"
+      },
+      {
+        "file": "select-label.svelte",
+        "sha256": "2067ca6c8decc6f3fdecd2982868ad41f4375df6cd063694bc3db1e01242b6df"
+      },
+      {
+        "file": "select-portal.svelte",
+        "sha256": "3ad1139eaca3b9c989495982493c99f42893d1aafbbf2f4aaab6fd117fbab742"
+      },
+      {
+        "file": "select-scroll-down-button.svelte",
+        "sha256": "8f48ad06230cd7b7db1c3c84360a714760e81d88eddbcea5f746aee1ef486d28"
+      },
+      {
+        "file": "select-scroll-up-button.svelte",
+        "sha256": "adfc33038b8bc841b61e92736875c420913c8822dd15a9f137008535fde18e1a"
+      },
+      {
+        "file": "select-separator.svelte",
+        "sha256": "786838aeeb0792c4dc861c3ed0dc7f69d27b358c06904e31fc46a94546379184"
+      },
+      {
+        "file": "select-trigger.svelte",
+        "sha256": "31a300600bd32720369505d8bc837ec32dbf93f6b3c5871e0bb569d7fc0b1c51"
+      },
+      {
+        "file": "select-value.svelte",
+        "sha256": "d74206c96be85eb35c08d88bfefc082db217a164f1e13ff83536363edf28a455"
+      },
+      {
+        "file": "select.svelte",
+        "sha256": "4a7062d01d4cd23edfb5667f3da7a829626c169dff46846d713af524ebf30704"
+      }
+    ],
+    "files": [
+      "src/foundation/select/base/select.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/select/select.svelte"
+    ]
+  },
+  {
+    "name": "separator",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/separator/index.ts",
+      "src/vendor/shadcn/components/ui/separator/separator.svelte"
+    ],
+    "usedBy": [
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-separator.svelte"
+    ]
+  },
+  {
+    "name": "sheet",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [
+      "button"
+    ],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/sheet/index.ts",
+      "src/vendor/shadcn/components/ui/sheet/sheet-close.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-content.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-description.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-footer.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-header.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-overlay.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-portal.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-title.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet-trigger.svelte",
+      "src/vendor/shadcn/components/ui/sheet/sheet.svelte"
+    ],
+    "usedBy": [
+      "src/vendor/shadcn/components/ui/sidebar/sidebar.svelte"
+    ]
+  },
+  {
+    "name": "sidebar",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [
+      "button",
+      "input",
+      "separator",
+      "sheet",
+      "skeleton",
+      "tooltip"
+    ],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/sidebar/constants.ts",
+      "src/vendor/shadcn/components/ui/sidebar/context.svelte.ts",
+      "src/vendor/shadcn/components/ui/sidebar/index.ts",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-content.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-footer.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-group-action.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-group-content.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-group-label.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-group.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-header.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-input.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-inset.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-action.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-badge.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-button.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-item.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-skeleton.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-sub-button.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-sub-item.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-sub.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-provider.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-rail.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-separator.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-trigger.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar.svelte",
+      "src/vendor/shadcn/hooks/is-mobile.svelte.ts"
+    ],
+    "usedBy": [
+      "src/foundation/sidebar/index.ts",
+      "src/foundation/sidebar/sidebar_button.svelte",
+      "src/foundation/sidebar/sidebar_footer.svelte",
+      "src/foundation/sidebar/sidebar_header.svelte",
+      "src/foundation/sidebar/sidebar_link.svelte",
+      "src/foundation/sidebar/sidebar_list.svelte"
+    ]
+  },
+  {
+    "name": "skeleton",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/skeleton/index.ts",
+      "src/vendor/shadcn/components/ui/skeleton/skeleton.svelte"
+    ],
+    "usedBy": [
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-skeleton.svelte"
+    ]
+  },
+  {
+    "name": "sonner",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/sonner/index.ts",
+      "src/vendor/shadcn/components/ui/sonner/sonner.svelte"
+    ],
+    "usedBy": []
+  },
+  {
+    "name": "switch",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/switch/index.ts",
+      "src/vendor/shadcn/components/ui/switch/switch.svelte"
+    ],
+    "usedBy": []
+  },
+  {
+    "name": "switch",
+    "use": "styles-copied",
+    "reason": "UI SDK provides the switch. Naseej uses only the registry classes to avoid a second behavior owner in Bits UI.",
+    "registryDependencies": [],
+    "copiedOn": "2026-12-20",
+    "registryUrl": "https://shadcn-svelte.com/registry/styles/maia/switch.json",
+    "sources": [
+      {
+        "file": "index.ts",
+        "sha256": "29fe3052a55b69e37d9995a3a74ad196bda339c438596bda0dac0bde426a420b"
+      },
+      {
+        "file": "switch.svelte",
+        "sha256": "0ca3763f19e1a4b8b1edb078b7ebcb06ccea20c1600187c43e5267e2d7836df4"
+      }
+    ],
+    "files": [
+      "src/foundation/data_table/base/data_table.styles.ts"
+    ],
+    "usedBy": [
+      "src/foundation/data_table/columns/column_dialog.svelte",
+      "src/foundation/data_table/csv_export/csv_export.svelte",
+      "src/foundation/data_table/csv_import/csv_import.svelte",
+      "src/foundation/data_table/settings/settings.svelte"
+    ]
+  },
+  {
+    "name": "table",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/table/index.ts",
+      "src/vendor/shadcn/components/ui/table/table-body.svelte",
+      "src/vendor/shadcn/components/ui/table/table-caption.svelte",
+      "src/vendor/shadcn/components/ui/table/table-cell.svelte",
+      "src/vendor/shadcn/components/ui/table/table-footer.svelte",
+      "src/vendor/shadcn/components/ui/table/table-head.svelte",
+      "src/vendor/shadcn/components/ui/table/table-header.svelte",
+      "src/vendor/shadcn/components/ui/table/table-row.svelte",
+      "src/vendor/shadcn/components/ui/table/table.svelte"
+    ],
+    "usedBy": [
+      "src/foundation/data_table/grid/grid.svelte"
+    ]
+  },
+  {
+    "name": "textarea",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/textarea/index.ts",
+      "src/vendor/shadcn/components/ui/textarea/textarea.svelte"
+    ],
+    "usedBy": [
+      "src/foundation/text_field/index.ts",
+      "src/vendor/shadcn/components/ui/input-group/input-group-textarea.svelte"
+    ]
+  },
+  {
+    "name": "tooltip",
+    "use": "installed",
+    "reason": null,
+    "registryDependencies": [],
+    "copiedOn": null,
+    "sources": [],
+    "files": [
+      "src/vendor/shadcn/components/ui/tooltip/index.ts",
+      "src/vendor/shadcn/components/ui/tooltip/tooltip-content.svelte",
+      "src/vendor/shadcn/components/ui/tooltip/tooltip-portal.svelte",
+      "src/vendor/shadcn/components/ui/tooltip/tooltip-provider.svelte",
+      "src/vendor/shadcn/components/ui/tooltip/tooltip-trigger.svelte",
+      "src/vendor/shadcn/components/ui/tooltip/tooltip.svelte"
+    ],
+    "usedBy": [
+      "src/foundation/tooltip/index.ts",
+      "src/foundation/tooltip/tooltip_provider.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-menu-button.svelte",
+      "src/vendor/shadcn/components/ui/sidebar/sidebar-provider.svelte"
+    ]
+  }
+]

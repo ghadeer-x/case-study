@@ -1,0 +1,12 @@
+{
+  "impersonated": [
+    "invalid_implementation /objects/entry/implements/0"
+  ],
+  "lifecycle": "compiled",
+  "retiredFormat": [
+    "unsupported_format /format"
+  ],
+  "shorthand": [
+    "invalid_schema /interfaces/sample/properties"
+  ]
+}

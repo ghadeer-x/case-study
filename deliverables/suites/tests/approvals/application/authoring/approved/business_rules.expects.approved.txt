@@ -1,0 +1,12 @@
+{
+  "declared": "accepted",
+  "unknown": [
+    "unknown_object /objects/agreement/expects/1"
+  ],
+  "unlinked": [
+    "unlinked_expectation /objects/agreement/expects/0"
+  ],
+  "foreign": [
+    "unknown_object /objects/agreement/expects/0"
+  ]
+}

@@ -1,0 +1,8 @@
+format: 1
+application: servicing_desk
+root: credit_operations
+sources:
+  directory: shared
+  facilities: shared
+  lender_commitments: shared
+  financing_servicing: shared

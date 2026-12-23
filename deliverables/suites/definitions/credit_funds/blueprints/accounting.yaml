@@ -1,0 +1,94 @@
+# Double-entry accounting books, chart of accounts, journal entries and balanced debit/credit lines.
+# Posted entries are immutable; corrections happen only through reversal entries.
+format: 1
+blueprint: accounting
+objects:
+  accounting_book:
+    properties:
+      book_name: {type: text}
+      currency: {type: text}
+      accounting_standard:
+        type: choice
+        choices:
+          ifrs_saudi: {}
+      policy_version: {type: text}
+      external_ref: {type: text, optional: true}
+    actions:
+      add_book:
+        from: new
+        writes: [book_name, currency, accounting_standard, policy_version, external_ref]
+
+  account:
+    properties:
+      account_code: {type: text}
+      account_name: {type: text}
+      account_class:
+        type: choice
+        choices:
+          asset: {}
+          contra_asset: {}
+          liability: {}
+          equity: {}
+          income: {}
+          expense: {}
+      normal_balance:
+        type: choice
+        choices:
+          debit: {}
+          credit: {}
+    relationships:
+      book: {target: accounting_book, cardinality: many_to_one, aggregate: true}
+    actions:
+      add_account:
+        from: new
+        writes: [book, account_code, account_name, account_class, normal_balance]
+
+  journal_entry:
+    properties:
+      accounting_date: {type: date}
+      effective_date: {type: date}
+      currency: {type: text}
+      description: {type: text}
+      policy_version: {type: text}
+      source_event_ref: {type: text, optional: true}
+      approval_ref: {type: text, optional: true}
+      external_ref: {type: text, optional: true}
+    relationships:
+      book: {target: accounting_book, cardinality: many_to_one, aggregate: true}
+      reverses: {target: journal_entry, cardinality: many_to_one, optional: true}
+    states:
+      posted: {state_group: open}
+      reversed: {state_group: closed}
+    actions:
+      post_journal:
+        from: new
+        to: posted
+        writes: [book, accounting_date, effective_date, currency, description, policy_version,
+          source_event_ref, approval_ref, external_ref, reverses]
+      mark_reversed: {from: posted, to: reversed}
+
+  journal_line:
+    groups:
+      line_amount: {type: money, amount: amount, currency: currency}
+    properties:
+      side:
+        type: choice
+        choices:
+          debit: {}
+          credit: {}
+      amount: {type: decimal}
+      currency: {type: text}
+      memo: {type: text, optional: true}
+    relationships:
+      entry: {target: journal_entry, cardinality: many_to_one, aggregate: true}
+      account: {target: account, cardinality: many_to_one}
+    actions:
+      add_line:
+        from: new
+        writes: [entry, account, side, amount, currency, memo]
+
+roles:
+  reader:
+    permissions: [read]
+  accountant:
+    permissions: [read, add_book, add_account, post_journal, mark_reversed, add_line]

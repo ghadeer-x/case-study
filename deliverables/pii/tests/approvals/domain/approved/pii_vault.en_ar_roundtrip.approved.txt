@@ -1,0 +1,42 @@
+{
+  "enMasked": "Check [ORG_1] (short: [ORG_1]) with [ORG_2], IBAN [IBAN_1], email [EMAIL_1], phone [PHONE_1], [ID_1] on 2025-12-31 for SAR 75,000,000.",
+  "enUnmasked": "Check Najd Logistics Holdings LLC (short: Najd Logistics Holdings LLC) with Al-Waha Commercial Bank, IBAN SA0380000000608010167519, email cfo@najd.example, phone +966 55 123 4567, CR: 1010456789 on 2025-12-31 for SAR 75,000,000.",
+  "arMasked": "ما هو حد التعهّد ل[ORG_1] لدى [ORG_2] بتاريخ 2025-12-31؟",
+  "arUnmasked": "ما هو حد التعهّد لNajd Logistics Holdings LLC لدى Al-Waha Commercial Bank بتاريخ 2025-12-31؟",
+  "summary": {
+    "totalTokens": 6,
+    "byCategory": {
+      "org": 2,
+      "iban": 1,
+      "email": 1,
+      "id": 1,
+      "phone": 1
+    },
+    "tokens": [
+      {
+        "category": "org",
+        "token": "[ORG_1]"
+      },
+      {
+        "category": "org",
+        "token": "[ORG_2]"
+      },
+      {
+        "category": "iban",
+        "token": "[IBAN_1]"
+      },
+      {
+        "category": "email",
+        "token": "[EMAIL_1]"
+      },
+      {
+        "category": "id",
+        "token": "[ID_1]"
+      },
+      {
+        "category": "phone",
+        "token": "[PHONE_1]"
+      }
+    ]
+  }
+}

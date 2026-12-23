@@ -1,0 +1,62 @@
+{
+  "asked": [
+    [
+      "covenants.Leverage.operator",
+      "referred"
+    ],
+    [
+      "covenants.Leverage.threshold",
+      "referred"
+    ],
+    [
+      "covenants.Leverage.test_frequency",
+      "referred"
+    ],
+    [
+      "covenants.Leverage.test_basis",
+      "referred"
+    ],
+    [
+      "covenants.Leverage.clause",
+      "referred"
+    ],
+    [
+      "covenants.Leverage.definition",
+      "referred"
+    ],
+    [
+      "covenants.Debt Service Cover Ratio.operator",
+      "missing"
+    ]
+  ],
+  "notAsked": [
+    [
+      "covenants.Leverage.operator",
+      "missing"
+    ],
+    [
+      "covenants.Leverage.threshold",
+      "missing"
+    ],
+    [
+      "covenants.Leverage.test_frequency",
+      "missing"
+    ],
+    [
+      "covenants.Leverage.test_basis",
+      "missing"
+    ],
+    [
+      "covenants.Leverage.clause",
+      "missing"
+    ],
+    [
+      "covenants.Leverage.definition",
+      "missing"
+    ],
+    [
+      "covenants.Debt Service Cover Ratio.operator",
+      "missing"
+    ]
+  ]
+}

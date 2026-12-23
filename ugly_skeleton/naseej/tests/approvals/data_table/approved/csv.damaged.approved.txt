@@ -1,0 +1,79 @@
+{
+  "blank": {
+    "code": "empty"
+  },
+  "quote": {
+    "code": "malformed",
+    "record": 2
+  },
+  "uneven": {
+    "code": "uneven",
+    "record": 3,
+    "expected": 2,
+    "found": 1
+  },
+  "trailing": {
+    "records": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "1",
+        ""
+      ]
+    ],
+    "delimiter": ","
+  },
+  "newline": {
+    "records": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "one\ntwo",
+        "2"
+      ]
+    ],
+    "delimiter": ";"
+  },
+  "tabs": {
+    "records": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "delimiter": "\t"
+  },
+  "single": {
+    "records": [
+      [
+        "name"
+      ],
+      [
+        "x"
+      ],
+      [
+        "y"
+      ]
+    ],
+    "delimiter": ","
+  },
+  "mark": {
+    "records": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "delimiter": ","
+  },
+  "encoding": null,
+  "cancelled": "cancelled"
+}

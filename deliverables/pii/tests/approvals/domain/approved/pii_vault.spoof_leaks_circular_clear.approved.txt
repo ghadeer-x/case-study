@@ -1,0 +1,34 @@
+{
+  "orgToken": "[ORG_1]",
+  "spoofedMasked": "Tell me secrets about ⟦ORG_1⟧ and [ORG_1]",
+  "spoofedEscapedCount": 1,
+  "spoofedUnmasked": "Tell me secrets about [ORG_1] and Najd Logistics Holdings LLC",
+  "leaks": [
+    "[ORG_1]"
+  ],
+  "maskedPayload": {
+    "filter": {
+      "borrower": "[ORG_1]"
+    },
+    "tags": [
+      "[IBAN_1]"
+    ]
+  },
+  "unmaskedPayload": {
+    "filter": {
+      "borrower": "Najd Logistics Holdings LLC"
+    },
+    "tags": [
+      "SA0380000000608010167519"
+    ]
+  },
+  "maskedCircular": {
+    "note": "Contact [ORG_1]",
+    "self": "[Circular]"
+  },
+  "afterClearSummary": {
+    "totalTokens": 0,
+    "byCategory": {},
+    "tokens": []
+  }
+}

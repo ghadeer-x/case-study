@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node", "svelte", "vite/client"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    // Only the shadcn CLI reads this alias. Change what it adds to relative imports.
+    "paths": { "$naseej/*": ["./src/*"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.svelte", "tests/**/*.ts"],
+  "exclude": ["node_modules"]
+}

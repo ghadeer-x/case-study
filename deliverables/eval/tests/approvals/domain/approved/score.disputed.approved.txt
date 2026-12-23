@@ -1,0 +1,14 @@
+{
+  "oneOfEach": [],
+  "none": [
+    "wrong: facilities.Facility A.amount, expected 120000000 with a review, returned 120000000",
+    "wrong: repayment.Facility A.schedule, expected [\"Schedule 2\"] with a review, returned \"Schedule 2\"",
+    "wrong: covenants.Leverage.threshold, expected 3.75 with a review, returned 3.75",
+    "wrong: amendments.02_ambiguous_amendment.pdf.amendment_date, expected \"2025-05-10\" with a review, returned \"2025-05-10\"",
+    "wrong: amendments.02_ambiguous_amendment.pdf.changes.financial_covenants.Leverage.threshold.new_value, expected 4.25 with a review, returned 4.25",
+    "not sent to review: facilities[0].amount (conflict)",
+    "not sent to review: amendments[0].amendment_date (validation_error)",
+    "not sent to review: financial_covenants.Leverage.threshold (conflict)",
+    "not sent to review: repayment_profile.schedule_reference (missing_schedule)"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sources": [],
+  "examples": [
+    "presentation/servicing/servicing_actions.svelte imports $a27/paraglide/messages.js",
+    "adapters/knowledge/discovery.ts imports $a27/foundation/ports/records",
+    "composition/manifest.ts imports dexie",
+    "presentation/credit_report/credit_report.svelte imports @a27/naseej/foundation/select/base/select.svelte",
+    "application/queries/narratives.ts imports ../../../../suites/definitions/core",
+    "presentation/servicing/servicing_actions.svelte imports @a27/naseej/storybook/select"
+  ]
+}

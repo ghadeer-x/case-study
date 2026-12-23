@@ -1,0 +1,9 @@
+{
+  "low": "failed",
+  "equal": "passed",
+  "high": "passed",
+  "excessivePlaces": "indeterminate",
+  "mismatch": "indeterminate",
+  "missing": "indeterminate",
+  "precise": "failed"
+}

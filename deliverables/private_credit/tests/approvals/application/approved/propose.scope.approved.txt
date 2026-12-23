@@ -1,0 +1,33 @@
+{
+  "arabic": {
+    "records": {},
+    "reviews": [],
+    "rejected": [],
+    "withdrawn": [],
+    "skipped": [
+      [
+        "facilities",
+        "unsupported_language"
+      ]
+    ]
+  },
+  "termSheet": {
+    "records": {},
+    "reviews": [],
+    "rejected": [],
+    "withdrawn": [],
+    "skipped": []
+  },
+  "notPermitted": {
+    "records": {},
+    "reviews": [],
+    "rejected": [],
+    "withdrawn": [],
+    "skipped": [
+      [
+        "facilities",
+        "forbidden"
+      ]
+    ]
+  }
+}

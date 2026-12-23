@@ -1,0 +1,3 @@
+/* The Naseej tokens and the classes its components use. The host app imports this file after Tailwind. */
+@config "../tokens/tailwind.ts";
+@source "../";

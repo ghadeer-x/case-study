@@ -1,0 +1,70 @@
+{
+  "columns": [
+    [
+      "sku",
+      false,
+      "column"
+    ],
+    [
+      "Quantity (2)",
+      true,
+      "skip"
+    ],
+    [
+      "Quantity (3)",
+      true,
+      "skip"
+    ],
+    [
+      "Column 4",
+      false,
+      "skip"
+    ]
+  ],
+  "problems": [
+    "same_destination",
+    "required_unmapped"
+  ],
+  "none": [
+    {
+      "code": "nothing_mapped"
+    }
+  ],
+  "checked": {
+    "valid": [
+      [
+        "0040",
+        3
+      ]
+    ],
+    "issues": [
+      {
+        "record": 3,
+        "position": 0,
+        "label": "sku",
+        "text": "",
+        "code": "required"
+      },
+      {
+        "record": 3,
+        "position": 1,
+        "label": "Quantity (2)",
+        "text": "five",
+        "code": "not_a_number"
+      }
+    ],
+    "rejected": [
+      1
+    ]
+  },
+  "corrected": [
+    [
+      "0040",
+      3
+    ],
+    [
+      "0041",
+      5
+    ]
+  ]
+}

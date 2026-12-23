@@ -1,0 +1,36 @@
+{
+  "listed": {
+    "reports": [],
+    "silent": [
+      "wrong: repayment.Facility A.schedule, expected [\"Schedule 2\"] with a review, returned \"Schedule 2\"",
+      "wrong: covenants.Leverage.definition, expected [\"Schedule 4\"] with a review, returned \"Schedule 4\"",
+      "wrong: covenants.Debt Service Cover Ratio.definition, expected [\"Schedule 4\"] with a review, returned \"Schedule 4\"",
+      "defect not reported: MISSING_SCHEDULE_REFERENCE at repayment_profile.schedule_reference",
+      "defect not reported: MISSING_SCHEDULE_REFERENCE at financial_covenants.definition_reference",
+      "not sent to review: repayment_profile.schedule_reference (missing_schedule)",
+      "not sent to review: financial_covenants.definition_reference (missing_schedule)"
+    ]
+  },
+  "unlisted": {
+    "reports": [],
+    "silent": [
+      "wrong: repayment.Facility A.schedule, expected [\"Schedule 2\"] with a review, returned \"Schedule 2\"",
+      "wrong: covenants.Leverage.definition, expected [\"Schedule 4\"] with a review, returned \"Schedule 4\"",
+      "wrong: covenants.Debt Service Cover Ratio.definition, expected [\"Schedule 4\"] with a review, returned \"Schedule 4\"",
+      "defect not reported: MISSING_SCHEDULE_REFERENCE at repayment_profile.schedule_reference",
+      "defect not reported: MISSING_SCHEDULE_REFERENCE at financial_covenants.definition_reference",
+      "not sent to review: repayment_profile.schedule_reference (missing_schedule)",
+      "not sent to review: financial_covenants.definition_reference (missing_schedule)"
+    ]
+  },
+  "provided": {
+    "reports": [
+      "referred: repayment.Facility A.schedule, expected [\"Schedule 2\"], returned [\"Schedule 2\"]",
+      "referred: covenants.Leverage.definition, expected [\"Schedule 4\"], returned [\"Schedule 4\"]",
+      "referred: covenants.Debt Service Cover Ratio.definition, expected [\"Schedule 4\"], returned [\"Schedule 4\"]",
+      "defect that is not there: MISSING_SCHEDULE_REFERENCE at repayment_profile.schedule_reference",
+      "defect that is not there: MISSING_SCHEDULE_REFERENCE at financial_covenants.definition_reference"
+    ],
+    "silent": []
+  }
+}

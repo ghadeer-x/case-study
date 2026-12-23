@@ -1,0 +1,13 @@
+{
+  "second": {
+    "ok": false,
+    "error": {
+      "code": "document_extraction__errors__duplicate_context",
+      "path": "facilities"
+    }
+  },
+  "beforeRelease": [
+    "facilities"
+  ],
+  "afterRelease": []
+}

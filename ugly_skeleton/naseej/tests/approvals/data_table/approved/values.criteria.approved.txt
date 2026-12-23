@@ -1,0 +1,55 @@
+{
+  "less": [
+    "Zero",
+    "Four",
+    "Unplaced"
+  ],
+  "between": [
+    "Four",
+    "Twelve"
+  ],
+  "differs": [
+    "Zero",
+    "Twelve",
+    "Missing",
+    "Unplaced"
+  ],
+  "notEast": [
+    "Twelve",
+    "Unplaced"
+  ],
+  "nested": [
+    "Zero",
+    "Four",
+    "Missing"
+  ],
+  "narrowed": [
+    "Missing"
+  ],
+  "unfiltered": 5,
+  "incomplete": [
+    false,
+    false,
+    false,
+    true
+  ],
+  "pruned": [
+    1,
+    true
+  ],
+  "highlight": [
+    [
+      8,
+      13
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      2
+    ],
+    null
+  ]
+}

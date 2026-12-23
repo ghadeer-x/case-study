@@ -1,0 +1,8 @@
+format: 1
+application: accounting_desk
+root: financial_accounting
+sources:
+  accounting: shared
+  investments: shared
+  financing_servicing: shared
+  directory: shared

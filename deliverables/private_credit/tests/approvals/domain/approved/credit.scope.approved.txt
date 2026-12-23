@@ -1,0 +1,12 @@
+{
+  "active": "100.00",
+  "before": "inactive_mandate",
+  "after": "inactive_mandate",
+  "invalid_date": "invalid_date",
+  "invalid_limit": "invalid_amount",
+  "missing_limit_id": "invalid_borrower_limit",
+  "empty": "invalid_facility",
+  "duplicate": "invalid_facility",
+  "wrong_borrower": "invalid_facility",
+  "currency": "currency_mismatch"
+}

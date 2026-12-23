@@ -1,0 +1,7 @@
+{
+  "empty": "0.00",
+  "missing": "invalid_servicing",
+  "term": "overcommitted_facility",
+  "revolving": "75.00",
+  "early": "overcommitted_facility"
+}

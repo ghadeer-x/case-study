@@ -1,0 +1,13 @@
+[
+  [],
+  [
+    "invalid_literal /objects/material/properties/occurred_on/default"
+  ],
+  [],
+  [
+    "invalid_literal /objects/material/properties/page_count/default"
+  ],
+  [
+    "invalid_schema /objects/material/properties/page_count/min"
+  ]
+]

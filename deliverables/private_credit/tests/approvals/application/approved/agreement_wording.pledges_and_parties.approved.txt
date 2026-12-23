@@ -1,0 +1,69 @@
+{
+  "pledges": {
+    "records": {
+      "security a": {
+        "security_type": "share_pledge",
+        "description": "First-ranking pledge over the shares of X LLC",
+        "ranking": "first-ranking"
+      },
+      "security b": {
+        "security_type": "account_pledge",
+        "description": "pledge over its bank accounts"
+      },
+      "security c": {
+        "security_type": "pledge",
+        "description": "pledge over its accounts and shares"
+      },
+      "security d": {
+        "security_type": "pledge",
+        "description": "pledge over inventory"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  },
+  "parties": {
+    "records": {
+      "agreement_party beneficiary": {
+        "role": "beneficiary",
+        "party": "Rimal LLC"
+      },
+      "agreement agreement": {
+        "agreement_date": "2025-06-01",
+        "title": "FACILITY AGREEMENT dated 1 June 2025"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  },
+  "syndicated": {
+    "records": {
+      "agreement_party beneficiary": {
+        "role": "beneficiary",
+        "party": "Rimal LLC"
+      },
+      "agreement_party guarantor": {
+        "role": "guarantor",
+        "party": "Rimal Holding"
+      },
+      "agreement_party financier": {
+        "role": "financier",
+        "party": "Dana Bank"
+      },
+      "agreement_party agent": {
+        "role": "agent",
+        "party": "Dana Bank"
+      },
+      "agreement_party security_trustee": {
+        "role": "security_trustee",
+        "party": "Dana Bank"
+      },
+      "agreement_party financier.2": {
+        "role": "financier",
+        "party": "Gulf Bank"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  }
+}

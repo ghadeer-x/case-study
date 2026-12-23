@@ -1,0 +1,41 @@
+{
+  "approve": [],
+  "fund": [],
+  "inReview": [
+    "terms_ready"
+  ],
+  "cancelled": [
+    "facility_active"
+  ],
+  "maturedBeforeFunding": [
+    "facility_active"
+  ],
+  "over": [
+    "has_capacity"
+  ],
+  "afterMaturity": [
+    "within_funding_window"
+  ],
+  "openEnds": [],
+  "unreadablePeriod": [
+    "within_funding_window"
+  ],
+  "expiredBeforeFunding": [
+    "within_funding_window"
+  ],
+  "reopenedBeforeFunding": [
+    "terms_ready"
+  ],
+  "individualBeneficiary": [
+    "cma_corporate_beneficiary"
+  ],
+  "noData": [
+    "terms_ready",
+    "facility_active",
+    "has_capacity",
+    "within_funding_window",
+    "murabaha_resolution",
+    "independent_approval",
+    "cma_corporate_beneficiary"
+  ]
+}

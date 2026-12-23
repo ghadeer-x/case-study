@@ -1,0 +1,86 @@
+{
+  "before": {
+    "records": {
+      "pricing_term agreement": {
+        "margin_bps": "200",
+        "rate_type": "interest"
+      },
+      "facility A": {
+        "benchmark": "3-month SOFR"
+      },
+      "facility B": {
+        "benchmark": "6-month SAIBOR"
+      }
+    },
+    "asked": [],
+    "rejected": []
+  },
+  "unclear": {
+    "records": {
+      "pricing_term agreement": {
+        "margin_bps": "200",
+        "rate_type": "interest"
+      }
+    },
+    "asked": [
+      "agreement | pricing_term.benchmark | conflict | 3-month SOFR | 6-month SAIBOR"
+    ],
+    "rejected": []
+  },
+  "oneWithout": {
+    "records": {
+      "facility A": {
+        "facility_name": "Facility A",
+        "draw_structure": "term",
+        "commitment_amount": "5000000",
+        "currency": "SAR",
+        "benchmark": "3-month SOFR"
+      },
+      "facility B": {
+        "facility_name": "Facility B",
+        "draw_structure": "term",
+        "commitment_amount": "6000000",
+        "currency": "SAR",
+        "benchmark": "6-month SAIBOR"
+      },
+      "facility C": {
+        "facility_name": "Facility C",
+        "draw_structure": "term",
+        "commitment_amount": "7000000",
+        "currency": "SAR"
+      },
+      "pricing_term agreement": {
+        "margin_bps": "200",
+        "rate_type": "interest"
+      }
+    },
+    "asked": [
+      "C | facility.benchmark | missing"
+    ],
+    "rejected": []
+  },
+  "none": {
+    "records": {
+      "pricing_term agreement": {
+        "margin_bps": "200",
+        "rate_type": "profit_rate"
+      }
+    },
+    "asked": [
+      "agreement | pricing_term.benchmark | missing"
+    ],
+    "rejected": []
+  },
+  "bothKinds": {
+    "records": {
+      "pricing_term agreement": {
+        "benchmark": "3-month SAIBOR",
+        "margin_bps": "200"
+      }
+    },
+    "asked": [
+      "agreement | pricing_term.rate_type | conflict | interest | profit_rate"
+    ],
+    "rejected": []
+  }
+}

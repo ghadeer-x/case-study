@@ -1,0 +1,34 @@
+# An assignment identifies an actor in this tenant. It never grants access.
+format: 1
+blueprint: tasks
+objects:
+  task:
+    implements: [work_item]
+    work: {assignee: assignee, due: due_at}
+    properties:
+      title: {type: text}
+      assignee: {type: text, optional: true}
+      due_at: {type: date_time, optional: true}
+    states:
+      open:
+        state_group: open
+      closed:
+        state_group: closed
+        locks: [title, assignee, due_at]
+    actions:
+      add_task:
+        from: new
+        to: open
+        writes: [title, assignee, due_at]
+      edit_task:
+        from: open
+        to: open
+        writes: [title, assignee, due_at]
+      complete:
+        from: open
+        to: closed
+roles:
+  reader:
+    permissions: [read]
+  editor:
+    permissions: [read, add_task, edit_task, complete]

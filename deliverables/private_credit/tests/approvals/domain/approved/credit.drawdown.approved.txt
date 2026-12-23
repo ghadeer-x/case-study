@@ -1,0 +1,13 @@
+{
+  "same": true,
+  "smaller": false,
+  "larger": false,
+  "currency": false,
+  "date": false,
+  "facility": false,
+  "skipApproval": false,
+  "cancellation": true,
+  "cancelFunded": false,
+  "reopenRepaid": false,
+  "original": "approved"
+}

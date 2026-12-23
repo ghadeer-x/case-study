@@ -1,0 +1,52 @@
+# Credit Management Module: Facilities with their Directory parties and the source documents their terms came from.
+format: 1
+module: credit_management
+blueprints: [facilities, directory, source_material]
+# Parties to a credit agreement are organizations, never people, in every module of the Suite.
+bindings:
+  - relationship: facilities.agreement_party.party
+    targets: [directory.organization]
+    suite_wide: true
+relationships:
+  # The imported document an agreement was read from.
+  agreement_source:
+    object: facilities.agreement
+    target: source_material.material
+    cardinality: many_to_one
+    optional: true
+    actions: [facilities.add_agreement]
+    write_permissions: [facilities.add_agreement, source_material.read]
+  # The imported letter an amendment was read from.
+  amendment_source:
+    object: facilities.amendment
+    target: source_material.material
+    cardinality: many_to_one
+    optional: true
+    actions: [facilities.add_amendment]
+    write_permissions: [facilities.add_amendment, source_material.read]
+  # The imported document that holds an evidence passage.
+  evidence_source:
+    object: facilities.term_evidence
+    target: source_material.material
+    cardinality: many_to_one
+    optional: true
+    actions: [facilities.add_term_evidence]
+    write_permissions: [facilities.add_term_evidence, source_material.read]
+profiles:
+  review_router:
+    roles: [facilities.review_router]
+  credit_reader:
+    roles: [facilities.reader, directory.reader, source_material.reader]
+  credit_reviewer:
+    roles: [facilities.reviewer, directory.reader, source_material.reader]
+  credit_processor:
+    # Records new borrowers and lenders it reads from imported agreements.
+    roles: [facilities.processor, directory.contributor, source_material.contributor]
+  # A person who acts for a borrower or a lender reads only the agreements that organization is party to,
+  # and the name of each organization party to them.
+  borrower_portal:
+    roles: [facilities.reader, directory.reader]
+    through: {link: facilities.agreement_party.party, when: {role: [beneficiary]}, shows: [facilities.agreement_party.party]}
+  lender_portal:
+    roles: [facilities.reader, directory.reader]
+    through: {link: facilities.agreement_party.party, when: {role: [financier, agent]}, shows: [facilities.agreement_party.party]}

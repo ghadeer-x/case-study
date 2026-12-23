@@ -1,0 +1,139 @@
+# Funds, portfolios, indirect portfolio acquisitions, investment positions, fractional rights and dated valuations.
+# Separates what a fund owns from what a beneficiary legally owes under a financing contract.
+format: 1
+blueprint: investments
+objects:
+  fund:
+    groups:
+      regulatory_size: {type: money, amount: regulatory_fund_size, currency: currency}
+    properties:
+      fund_name: {type: text}
+      currency: {type: text}
+      regulatory_fund_size: {type: decimal}
+      fund_start_date: {type: date}
+      fund_end_date: {type: date}
+      shariah_governance_ref: {type: text, optional: true}
+      external_ref: {type: text, optional: true}
+    states:
+      active: {state_group: open}
+      closed: {state_group: closed}
+    actions:
+      add_fund:
+        from: new
+        to: active
+        writes: [fund_name, currency, regulatory_fund_size, fund_start_date, fund_end_date, shariah_governance_ref, external_ref]
+      close_fund: {from: active, to: closed}
+
+  portfolio:
+    properties:
+      portfolio_name: {type: text}
+      strategy:
+        type: choice
+        choices:
+          direct: {}
+          indirect: {}
+          mixed: {}
+      currency: {type: text}
+      external_ref: {type: text, optional: true}
+    relationships:
+      fund: {target: fund, cardinality: many_to_one, aggregate: true}
+    actions:
+      add_portfolio:
+        from: new
+        writes: [fund, portfolio_name, strategy, currency, external_ref]
+
+  portfolio_acquisition:
+    groups:
+      consideration: {type: money, amount: purchase_consideration, currency: currency}
+    properties:
+      acquisition_date: {type: date}
+      effective_date: {type: date}
+      purchase_consideration: {type: decimal}
+      currency: {type: text}
+      recourse_type:
+        type: choice
+        choices:
+          non_recourse: {}
+          limited_recourse: {}
+          full_recourse: {}
+      regulatory_evidence_ref: {type: text}
+      shariah_review_ref: {type: text, optional: true}
+      external_ref: {type: text, optional: true}
+    relationships:
+      portfolio: {target: portfolio, cardinality: many_to_one, aggregate: true}
+    actions:
+      record_acquisition:
+        from: new
+        writes: [portfolio, acquisition_date, effective_date, purchase_consideration, currency, recourse_type,
+          regulatory_evidence_ref, shariah_review_ref, external_ref]
+
+  investment_position:
+    properties:
+      position_label: {type: text}
+      acquisition_mode:
+        type: choice
+        choices:
+          direct: {}
+          indirect: {}
+      effective_date: {type: date}
+      currency: {type: text}
+      external_ref: {type: text, optional: true}
+    relationships:
+      portfolio: {target: portfolio, cardinality: many_to_one, aggregate: true}
+      acquisition: {target: portfolio_acquisition, cardinality: many_to_one, optional: true}
+    states:
+      active: {state_group: open}
+      exited: {state_group: closed}
+    actions:
+      add_position:
+        from: new
+        to: active
+        writes: [portfolio, acquisition, position_label, acquisition_mode, effective_date, currency, external_ref]
+      exit_position: {from: active, to: exited}
+
+  position_right:
+    properties:
+      ownership_share_pct: {type: decimal}
+      effective_date: {type: date}
+      end_date: {type: date, optional: true}
+      transferred_rights_note: {type: text, optional: true}
+    relationships:
+      position: {target: investment_position, cardinality: many_to_one, aggregate: true}
+    actions:
+      add_position_right:
+        from: new
+        writes: [position, ownership_share_pct, effective_date, end_date, transferred_rights_note]
+
+  position_valuation:
+    groups:
+      carrying_money: {type: money, amount: carrying_amount, currency: currency}
+    properties:
+      as_of: {type: date}
+      currency: {type: text}
+      carrying_amount: {type: decimal}
+      ecl_allowance: {type: decimal}
+      ifrs9_stage:
+        type: choice
+        choices:
+          stage_1: {}
+          stage_2: {}
+          stage_3: {}
+      valuation_method:
+        type: choice
+        choices:
+          amortized_cost: {}
+          fair_value: {}
+      notes: {type: text, optional: true}
+    relationships:
+      position: {target: investment_position, cardinality: many_to_one, aggregate: true}
+    actions:
+      record_valuation:
+        from: new
+        writes: [position, as_of, currency, carrying_amount, ecl_allowance, ifrs9_stage, valuation_method, notes]
+
+roles:
+  reader:
+    permissions: [read]
+  manager:
+    permissions: [read, add_fund, close_fund, add_portfolio, record_acquisition, add_position, exit_position,
+      add_position_right, record_valuation]

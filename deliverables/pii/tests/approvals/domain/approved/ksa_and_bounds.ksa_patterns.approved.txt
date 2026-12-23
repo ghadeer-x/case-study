@@ -1,0 +1,7 @@
+{
+  "arabicObfuscated": "ل[ORG_1] في [ORG_2]",
+  "ksaLabels": "[ID]، [ID]، [ID]",
+  "ksaBare": "NID [ID], Iqama [ID], Arabic digits [ID], amount SAR 75,000,000 on 2025-12-31",
+  "mixedIban": "Transfer to [IBAN] today",
+  "cards": "Visa [ID], Amex [ID], Amex2 [ID], non-card ref 4111111111111112"
+}

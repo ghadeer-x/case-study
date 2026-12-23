@@ -1,0 +1,16 @@
+{
+  "definitions": 33,
+  "currentFormat": true,
+  "catalogs": 8,
+  "targets": [
+    "object:directory.organization",
+    "object:directory.person"
+  ],
+  "reviewer": "action:facilities.review_item.resolve_review",
+  "allEndpointsResolved": true,
+  "stable": true,
+  "frozen": true,
+  "tenantAssignments": false,
+  "workflowInSuite": false,
+  "inventedVersion": false
+}

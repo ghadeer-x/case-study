@@ -1,0 +1,9 @@
+{
+  "empty": "passed",
+  "boundary": "passed",
+  "above": "failed",
+  "missing": "indeterminate",
+  "fraction": "indeterminate",
+  "string": "indeterminate",
+  "unsafe": "indeterminate"
+}

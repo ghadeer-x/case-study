@@ -1,0 +1,42 @@
+{
+  "cells": [
+    [
+      "0007",
+      "Labels, small",
+      4,
+      "East"
+    ],
+    [
+      "0018",
+      "Tape \"wide\"",
+      2,
+      "East"
+    ],
+    [
+      "0031",
+      "صناديق",
+      8,
+      "East"
+    ]
+  ],
+  "text": "﻿SKU,Item,Quantity,Warehouse\r\n0007,\"Labels, small\",4,East\r\n0018,\"Tape \"\"wide\"\"\",2,East\r\n0031,صناديق,8,East",
+  "same": true,
+  "suggestions": [
+    [
+      "SKU",
+      null
+    ],
+    [
+      "Item",
+      null
+    ],
+    [
+      "Quantity",
+      "number"
+    ],
+    [
+      "Warehouse",
+      null
+    ]
+  ]
+}

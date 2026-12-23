@@ -1,0 +1,12 @@
+{
+  "label": null,
+  "rate": ")٢(",
+  "confidence": 47,
+  "retry": {
+    "text": "(٪٢)",
+    "confidence": 82
+  },
+  "x": 6,
+  "width": 26,
+  "rtl": true
+}

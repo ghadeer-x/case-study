@@ -1,0 +1,56 @@
+{
+  "positions": [
+    {
+      "as_of": "2026-01-31",
+      "total": "150.00",
+      "lenders": [
+        {
+          "lender": "coast",
+          "amount": "45.00",
+          "percentage": "30.000000"
+        },
+        {
+          "lender": "dune",
+          "amount": "105.00",
+          "percentage": "70.000000"
+        }
+      ]
+    },
+    {
+      "as_of": "2026-02-01",
+      "total": "150.00",
+      "lenders": [
+        {
+          "lender": "coast",
+          "amount": "75.00",
+          "percentage": "50.000000"
+        },
+        {
+          "lender": "dune",
+          "amount": "75.00",
+          "percentage": "50.000000"
+        }
+      ]
+    },
+    {
+      "as_of": "2026-03-01",
+      "total": "150.00",
+      "lenders": [
+        {
+          "lender": "coast",
+          "amount": "70.00",
+          "percentage": "46.666667"
+        },
+        {
+          "lender": "dune",
+          "amount": "80.00",
+          "percentage": "53.333333"
+        }
+      ]
+    }
+  ],
+  "order": [
+    "t2",
+    "t1"
+  ]
+}

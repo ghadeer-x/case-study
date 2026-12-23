@@ -1,0 +1,48 @@
+{
+  "linked": [
+    [
+      "s0",
+      "id:import_file",
+      {
+        "title": "Najd agreement",
+        "file": "sha256:abc"
+      }
+    ],
+    [
+      "r1",
+      "id:action:facilities.agreement.add_agreement",
+      {
+        "title": "Agreement",
+        "agreement_source": {
+          "ref": "s0"
+        }
+      }
+    ],
+    [
+      "r0",
+      "id:action:facilities.facility.add_facility",
+      {
+        "agreement": {
+          "ref": "r1"
+        }
+      }
+    ],
+    [
+      "t0",
+      "id:action:facilities.term_evidence.add_term_evidence",
+      {
+        "field": "title",
+        "agreement": {
+          "ref": "r1"
+        },
+        "evidence_source": {
+          "ref": "s0"
+        }
+      }
+    ]
+  ],
+  "preset": [
+    "undeclared_target",
+    "object:facilities.agreement agreement agreement_source"
+  ]
+}

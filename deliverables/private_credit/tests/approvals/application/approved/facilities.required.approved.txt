@@ -1,0 +1,43 @@
+{
+  "titleOnly": {
+    "records": [
+      "agreement agreement"
+    ],
+    "asked": [
+      "agreement: property:agreement.governing_law missing, required",
+      "agreement: object:agreement_party missing",
+      "agreement: object:facility missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:covenant missing",
+      "agreement: object:security missing"
+    ]
+  },
+  "otherWords": {
+    "records": [
+      "agreement agreement",
+      "facility A",
+      "covenant leverage",
+      "covenant_limit leverage"
+    ],
+    "asked": [
+      "A: property:facility.utilisation_date missing",
+      "A: property:facility.maturity_date missing",
+      "A: property:facility.repayment_profile missing",
+      "agreement: property:agreement.governing_law missing, required",
+      "agreement: object:agreement_party missing",
+      "agreement: object:pricing_term missing",
+      "agreement: object:security missing",
+      "leverage: property:covenant.basis missing, required"
+    ]
+  },
+  "letter": {
+    "records": [
+      "amendment letter"
+    ],
+    "asked": [
+      "letter: relationship:amendment.agreement missing, required",
+      "letter: property:amendment.effective_date missing, required",
+      "letter: property:amendment.clauses missing, required"
+    ]
+  }
+}

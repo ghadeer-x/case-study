@@ -1,0 +1,29 @@
+{
+  "the maximum Leverage in clause 5(a) is increased": {
+    "value": [
+      "5(a)"
+    ],
+    "from": "clause 5(a)"
+  },
+  "Clauses 5(a) and 7.2(b)(ii)": {
+    "value": [
+      "5(a)",
+      "7.2(b)(ii)"
+    ],
+    "from": "Clauses 5(a) and 7.2(b)(ii)"
+  },
+  "clauses 5 to 8": {
+    "value": [
+      "5",
+      "8"
+    ],
+    "from": "clauses 5 to 8"
+  },
+  "clause 12 (c)": {
+    "value": [
+      "12(c)"
+    ],
+    "from": "clause 12 (c)"
+  },
+  "as set out in Schedule 2": "document_extraction__errors__no_match"
+}

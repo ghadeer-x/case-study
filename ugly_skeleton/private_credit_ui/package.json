@@ -1,0 +1,39 @@
+{
+  "name": "@a27/private-credit-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/public_api.ts",
+    "./ui": "./src/composition/manifest.ts"
+  },
+  "imports": {
+    "#tests/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide",
+    "check": "pnpm run i18n && svelte-check --tsconfig tsconfig.json",
+    "test": "pnpm run i18n && node --import tsx tests/run_approvals.ts"
+  },
+  "dependencies": {
+    "@a27/core": "workspace:*",
+    "@a27/naseej": "workspace:*",
+    "@a27/ontology-sdk": "workspace:*",
+    "@a27/private-credit": "workspace:*",
+    "@a27/workbench-sdk": "workspace:*",
+    "svelte": "^5.62.0"
+  },
+  "devDependencies": {
+    "@a27/testing": "workspace:*",
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/plugin-message-format": "^4.6.4",
+    "@storybook/svelte-vite": "^11.0.7",
+    "@types/node": "catalog:tooling",
+    "storybook": "^11.0.7",
+    "svelte-check": "4.7.7",
+    "tsx": "catalog:tooling",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

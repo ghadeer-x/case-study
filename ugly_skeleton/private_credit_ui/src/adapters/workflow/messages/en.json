@@ -1,0 +1,10 @@
+{
+  "private_credit__samples__missingFacts": "Choose a sample agreement to check the conditions.",
+  "private_credit__samples__murabahaInterest": "Murabaha with interest",
+  "private_credit__samples__murabahaProfit": "Murabaha with a profit rate",
+  "private_credit__samples__sample": "Sample agreement",
+  "private_credit__samples__sampleComplete": "Complete agreement",
+  "private_credit__samples__sampleMissing": "Missing evidence",
+  "private_credit__samples__sampleNone": "No sample selected",
+  "private_credit__samples__sampleOpen": "One open review"
+}

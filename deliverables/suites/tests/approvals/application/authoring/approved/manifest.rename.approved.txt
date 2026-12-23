@@ -1,0 +1,11 @@
+{
+  "id": true,
+  "installation": true,
+  "increment": 1,
+  "originalRemoved": true,
+  "silent": "unused_identity",
+  "collision": "invalid_rename",
+  "orphanVersion": "missing_identity",
+  "orphanInstallation": "missing_identity",
+  "inputsUnchanged": true
+}

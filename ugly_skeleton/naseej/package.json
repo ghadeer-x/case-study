@@ -1,0 +1,57 @@
+{
+  "name": "@a27/naseej",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./foundation/*.js": "./src/foundation/*.ts",
+    "./foundation/*": "./src/foundation/*.ts",
+    "./locale": "./src/locale.ts",
+    "./storybook/*": "./src/storybook/*.ts",
+    "./styles.css": "./src/styles/naseej.css"
+  },
+  "imports": {
+    "#foundation/*": "./src/foundation/*.ts",
+    "#tests/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide",
+    "check": "pnpm run i18n && svelte-check --tsconfig tsconfig.json",
+    "test": "pnpm run i18n && node --import tsx tests/run_approvals.ts"
+  },
+  "dependencies": {
+    "@a27/core": "workspace:*",
+    "@dagrejs/dagre": "catalog:diagram",
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/svelte": "^1.1.6",
+    "@tanstack/svelte-table": "9.3.2",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/svelte": "0.1.0-beta.26",
+    "bits-ui": "^2.24.3",
+    "clsx": "^2.1.1",
+    "d3-force": "catalog:diagram",
+    "layerchart": "catalog:naseej",
+    "mode-watcher": "^1.1.0",
+    "papaparse": "5.7.2",
+    "svelte": "^5.62.0",
+    "svelte-sonner": "^1.2.3",
+    "tailwind-merge": "^3.7.3",
+    "tailwind-variants": "^3.3.1"
+  },
+  "devDependencies": {
+    "@a27/testing": "workspace:*",
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/plugin-message-format": "^4.6.4",
+    "@storybook/addon-docs": "11.0.7",
+    "@storybook/svelte-vite": "^11.0.7",
+    "@types/d3-force": "catalog:diagram",
+    "@types/node": "catalog:tooling",
+    "@types/papaparse": "5.5.3",
+    "storybook": "^11.0.7",
+    "svelte-check": "4.7.7",
+    "tsx": "catalog:tooling",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

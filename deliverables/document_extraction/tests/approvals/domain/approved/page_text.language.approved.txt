@@ -1,0 +1,4 @@
+{
+  "english": "en",
+  "arabic": "ar"
+}

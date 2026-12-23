@@ -1,0 +1,7 @@
+{
+  "valid": true,
+  "choice": true,
+  "installed": true,
+  "initialVersion": 1,
+  "identical": true
+}

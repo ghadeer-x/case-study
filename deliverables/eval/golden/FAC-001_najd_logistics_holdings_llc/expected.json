@@ -1,0 +1,290 @@
+{
+  "case_id": "FAC-001",
+  "title": "Najd Logistics Holdings LLC (Appendix A Canonical Baseline)",
+  "description": "Exact Appendix A facility agreement + temporary Leverage amendment. Tests relative maturity abstention, Facility B unstated maturity, missing Schedules 2 & 4, margin step-down, and before/during/after amendment temporal boundaries.",
+  "difficulty": "baseline",
+  "tags": [
+    "appendix_a",
+    "canonical",
+    "temporary_amendment",
+    "relative_maturity",
+    "missing_schedules",
+    "sar"
+  ],
+  "documents": [
+    {
+      "filename": "01_facility_agreement.pdf",
+      "role": "facility_agreement",
+      "pdf_mode": "native",
+      "document_date": "2025-03-14",
+      "page_count": 1
+    },
+    {
+      "filename": "02_amendment_letter.pdf",
+      "role": "amendment_letter",
+      "pdf_mode": "native",
+      "document_date": "2025-09-02",
+      "page_count": 1
+    }
+  ],
+  "expected": {
+    "borrower": "Najd Logistics Holdings LLC",
+    "lender": "Al-Waha Commercial Bank",
+    "agreement_date": "2025-03-14",
+    "facilities": [
+      {
+        "name": "Facility A",
+        "facility_type": "term_loan",
+        "amount": 75000000,
+        "currency": "SAR"
+      },
+      {
+        "name": "Facility B",
+        "facility_type": "revolving_credit_facility",
+        "amount": 25000000,
+        "currency": "SAR"
+      }
+    ],
+    "interest": {
+      "benchmark": "3-month SAIBOR",
+      "margin_pct": 3.25,
+      "step_downs": [
+        {
+          "condition": "Delivery of a Compliance Certificate showing Leverage below 2.5:1",
+          "margin_pct": 3,
+          "metric": "Leverage",
+          "operator": "<",
+          "threshold": 2.5
+        }
+      ],
+      "rate_type": "interest",
+      "facility_benchmarks": {}
+    },
+    "utilisation_and_maturity": {
+      "utilisation_date": null,
+      "utilisation_definition": "The date the Lender confirms satisfaction of all conditions precedent",
+      "maturity_date": null,
+      "maturity_definition": "Sixty (60) months after the Utilisation Date",
+      "tenor_months": 60,
+      "maturity_basis": "relative_to_utilisation",
+      "applies_to_facilities": [
+        "Facility A"
+      ],
+      "unstated_facilities": [
+        "Facility B"
+      ]
+    },
+    "repayment_profile": {
+      "frequency": "quarterly",
+      "summary": "Facility A matures 60 months after Utilisation Date and is repayable in quarterly instalments as set out in Schedule 2.",
+      "schedule_reference": "Schedule 2",
+      "schedule_provided": false,
+      "applies_to_facilities": [
+        "Facility A"
+      ]
+    },
+    "financial_covenants": [
+      {
+        "metric": "Leverage",
+        "operator": "<=",
+        "threshold": 3.5,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(a)",
+        "definition_reference": "Schedule 4",
+        "definition_provided": false
+      },
+      {
+        "metric": "Debt Service Cover Ratio",
+        "operator": ">=",
+        "threshold": 1.25,
+        "unit": "ratio",
+        "test_frequency": "quarterly",
+        "test_basis": "rolling 12 months",
+        "clause": "5(b)",
+        "definition_reference": "Schedule 4",
+        "definition_provided": false
+      }
+    ],
+    "effective_covenants_snapshots": [
+      {
+        "as_of_date": "2025-09-30",
+        "covenants": [
+          {
+            "metric": "Leverage",
+            "operator": "<=",
+            "threshold": 3.5,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          },
+          {
+            "metric": "Debt Service Cover Ratio",
+            "operator": ">=",
+            "threshold": 1.25,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          }
+        ]
+      },
+      {
+        "as_of_date": "2025-12-31",
+        "covenants": [
+          {
+            "metric": "Leverage",
+            "operator": "<=",
+            "threshold": 4,
+            "unit": "ratio",
+            "source_document": "02_amendment_letter.pdf",
+            "amendment_applied": true,
+            "is_temporary": true,
+            "effective_from": "2025-12-31",
+            "effective_until": "2026-03-31"
+          },
+          {
+            "metric": "Debt Service Cover Ratio",
+            "operator": ">=",
+            "threshold": 1.25,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          }
+        ]
+      },
+      {
+        "as_of_date": "2026-06-30",
+        "covenants": [
+          {
+            "metric": "Leverage",
+            "operator": "<=",
+            "threshold": 3.5,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          },
+          {
+            "metric": "Debt Service Cover Ratio",
+            "operator": ">=",
+            "threshold": 1.25,
+            "unit": "ratio",
+            "source_document": "01_facility_agreement.pdf",
+            "amendment_applied": false,
+            "is_temporary": false
+          }
+        ]
+      }
+    ],
+    "collateral_and_security": [
+      {
+        "security_type": "mortgage",
+        "description": "Property at Plot 14, Second Industrial City, Riyadh",
+        "ranking": "first-ranking"
+      },
+      {
+        "security_type": "receivables_assignment",
+        "description": "Assignment of the Borrower's receivables under the Material Contracts",
+        "ranking": null
+      }
+    ],
+    "governing_law": "The laws of the Kingdom of Saudi Arabia",
+    "amendments": [
+      {
+        "document_filename": "02_amendment_letter.pdf",
+        "amendment_date": "2025-09-02",
+        "clauses_affected": [
+          "5(a)"
+        ],
+        "effective_from": "2025-12-31",
+        "effective_until": "2026-03-31",
+        "effective_test_dates": [
+          "2025-12-31",
+          "2026-03-31"
+        ],
+        "is_temporary": true,
+        "summary": "Maximum Leverage in clause 5(a) increased to 4.00:1 for test dates 31 December 2025 and 31 March 2026 only.",
+        "changes": [
+          {
+            "target_field": "financial_covenants.Leverage.threshold",
+            "clause_referenced": "5(a)",
+            "previous_value": 3.5,
+            "new_value": 4,
+            "status": "effective"
+          }
+        ]
+      }
+    ],
+    "effective_overrides": {}
+  },
+  "expected_evidence": {
+    "borrower": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "Najd Logistics Holdings LLC",
+      "clause": "Preamble"
+    },
+    "lender": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "Al-Waha Commercial Bank",
+      "clause": "Preamble"
+    },
+    "interest.margin_pct": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "The Margin is 3.25% per annum",
+      "clause": "3"
+    },
+    "utilisation_and_maturity.maturity_definition": {
+      "document_filename": "01_facility_agreement.pdf",
+      "supporting_text": "Facility A matures sixty (60) months after the Utilisation Date",
+      "clause": "4"
+    },
+    "amendments[0]": {
+      "document_filename": "02_amendment_letter.pdf",
+      "supporting_text": "maximum Leverage in clause 5(a) is increased to 4.00:1 for the test dates falling on 31 December 2025 and 31 March 2026 only",
+      "clause": "1"
+    }
+  },
+  "expected_validation_issues": [
+    {
+      "code": "UNDEFINED_UTILISATION_DATE",
+      "field_path": "utilisation_and_maturity.utilisation_date",
+      "severity": "warning",
+      "reason": "Utilisation Date is contingent on conditions precedent; no fixed date is given."
+    },
+    {
+      "code": "RELATIVE_MATURITY_ONLY",
+      "field_path": "utilisation_and_maturity.maturity_date",
+      "severity": "warning",
+      "reason": "Maturity is 60 months after an unstated Utilisation Date; do not invent a date."
+    },
+    {
+      "code": "MISSING_SCHEDULE_REFERENCE",
+      "field_path": "repayment_profile.schedule_reference",
+      "severity": "warning",
+      "reason": "Schedule 2 (repayment instalments) is referenced but not provided."
+    },
+    {
+      "code": "MISSING_SCHEDULE_REFERENCE",
+      "field_path": "financial_covenants.definition_reference",
+      "severity": "warning",
+      "reason": "Schedule 4 (Leverage and DSCR definitions) is referenced but not provided."
+    }
+  ],
+  "expected_review_flags": [
+    {
+      "field_path": "repayment_profile.schedule_reference",
+      "reason_category": "missing_schedule",
+      "must_flag": true
+    },
+    {
+      "field_path": "financial_covenants.definition_reference",
+      "reason_category": "missing_schedule",
+      "must_flag": true
+    }
+  ],
+  "generator_seed": null
+}

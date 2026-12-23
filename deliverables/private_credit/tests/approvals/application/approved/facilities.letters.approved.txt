@@ -1,0 +1,45 @@
+{
+  "several": {
+    "settled": {
+      "amendment letter letter_date": "2025-11-20",
+      "amendment letter effective_date": "2025-12-01",
+      "amendment letter clauses": [
+        "3",
+        "4",
+        "5(a)"
+      ],
+      "term_change margin.1(a) changed_term": "margin",
+      "term_change margin.1(a) clause": "3",
+      "term_change margin.1(a) margin_bps": "315",
+      "term_change margin.1(a) pricing_term": "Margin",
+      "term_change maturity.1(b) changed_term": "maturity",
+      "term_change maturity.1(b) clause": "4",
+      "term_change maturity.1(b) maturity_date": "2030-02-01",
+      "term_change maturity.1(b) facility": "Facility A",
+      "covenant_limit leverage threshold": "3.50",
+      "covenant_limit leverage clause": "5(a)",
+      "covenant_limit leverage covenant": "clause 5(a)",
+      "covenant_limit leverage overrides": "clause 5(a)",
+      "covenant_limit leverage effective_date": "2025-12-31"
+    },
+    "reviews": [],
+    "rejected": []
+  },
+  "early": {
+    "settled": {
+      "amendment letter clauses": [
+        "5(b)"
+      ],
+      "amendment letter effective_date": "2025-09-30",
+      "covenant_limit leverage threshold": "4.25",
+      "covenant_limit leverage clause": "5(b)",
+      "covenant_limit leverage covenant": "clause 5(b)",
+      "covenant_limit leverage overrides": "clause 5(b)",
+      "covenant_limit leverage effective_date": "2025-09-30"
+    },
+    "reviews": [
+      "letter: property:amendment.letter_date conflict, facilities.letter_before_agreement [\"2025-05-10\"]"
+    ],
+    "rejected": []
+  }
+}

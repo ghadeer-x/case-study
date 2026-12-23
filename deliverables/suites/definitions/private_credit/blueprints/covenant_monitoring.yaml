@@ -1,0 +1,75 @@
+# A certificate can support several tests. Each test uses the limit in force
+# on the contractual test date, independently of the reporting period.
+format: 1
+blueprint: covenant_monitoring
+objects:
+  compliance_certificate:
+    properties:
+      period_end: {type: date}
+      document_revision: {type: revision_ref}
+    actions:
+      add_certificate:
+        from: new
+        writes: [period_end, document_revision]
+
+  covenant_test:
+    implements: [work_item]
+    work: {date: test_date}
+    relationships:
+      certificate: {target: compliance_certificate, cardinality: many_to_one, optional: true}
+    properties:
+      title: {type: text}
+      test_date: {type: date}
+      observed_ratio: {type: decimal, optional: true}
+      locator: {type: text, optional: true}
+      outcome:
+        type: choice
+        default: inconclusive
+        choices:
+          compliant: {}
+          exception: {}
+          inconclusive: {}
+      opening_reason: {type: text}
+      assessment_reason: {type: text, optional: true}
+      provisional: {type: boolean, default: true}
+      breached_before: {type: boolean, default: false}
+      reviewer: {type: text, optional: true}
+      review_note: {type: text, optional: true}
+    states:
+      open: {state_group: open}
+      cleared:
+        state_group: closed
+      reviewed:
+        state_group: closed
+        required: [reviewer, review_note]
+        locks: [reviewer, review_note]
+    actions:
+      add_test:
+        from: new
+        to: open
+        writes: [title, test_date, opening_reason]
+      finalize_test:
+        from: open
+        to: open
+        writes: [certificate, observed_ratio, locator, assessment_reason]
+        derives: [outcome, provisional]
+      refinalize_test:
+        from: open
+        to: open
+        writes: [certificate, observed_ratio, locator, assessment_reason]
+        derives: [outcome, breached_before]
+      clear_test:
+        from: open
+        to: cleared
+      record_review:
+        from: open
+        to: reviewed
+        writes: [reviewer, review_note]
+
+roles:
+  reader:
+    permissions: [read]
+  analyst:
+    permissions: [read, add_certificate, add_test, finalize_test, refinalize_test, clear_test]
+  reviewer:
+    permissions: [read, record_review]

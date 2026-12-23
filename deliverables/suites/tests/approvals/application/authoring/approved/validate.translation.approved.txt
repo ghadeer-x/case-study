@@ -1,0 +1,6 @@
+[
+  {
+    "code": "missing_translation",
+    "pointer": "/core.missing"
+  }
+]

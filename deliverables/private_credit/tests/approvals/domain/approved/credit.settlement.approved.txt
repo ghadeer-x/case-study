@@ -1,0 +1,7 @@
+{
+  "exact": "repaid",
+  "duplicate": "invalid_receipt",
+  "unchanged": true,
+  "partial": "funded",
+  "overpaid": "excess_receipt"
+}

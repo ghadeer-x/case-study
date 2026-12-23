@@ -1,0 +1,26 @@
+[
+  {
+    "as_of": "2026-01-31",
+    "outstanding_amount": "0.00",
+    "headroom": "100.00",
+    "outcome": "within_limit"
+  },
+  {
+    "as_of": "2026-02-27",
+    "outstanding_amount": "110.00",
+    "headroom": "-10.00",
+    "outcome": "over_limit"
+  },
+  {
+    "as_of": "2026-02-28",
+    "outstanding_amount": "100.00",
+    "headroom": "0.00",
+    "outcome": "within_limit"
+  },
+  {
+    "as_of": "2026-03-01",
+    "outstanding_amount": "25.00",
+    "headroom": "75.00",
+    "outcome": "within_limit"
+  }
+]

@@ -1,0 +1,20 @@
+{
+    "$schema": "https://shadcn-svelte.com/schema.json",
+    "tailwind": {
+        "css": "src/styles/naseej.css",
+        "baseColor": "neutral"
+    },
+    "aliases": {
+        "components": "$naseej/vendor/shadcn/components",
+        "utils": "$naseej/vendor/shadcn/utils",
+        "ui": "$naseej/vendor/shadcn/components/ui",
+        "hooks": "$naseej/vendor/shadcn/hooks",
+        "lib": "$naseej/vendor/shadcn"
+    },
+    "typescript": true,
+    "registry": "https://shadcn-svelte.com/registry",
+    "style": "maia",
+    "iconLibrary": "hugeicons",
+    "menuColor": "default",
+    "menuAccent": "subtle"
+}

@@ -1,0 +1,137 @@
+# Library materials, excerpts, captured files and personal tags.
+# A material may be part, copy or excerpt of another material. A file's embedded metadata is written once, at import.
+# cspell:words epub
+format: 1
+blueprint: source_material
+objects:
+  material:
+    # A quotation can accompany a verified answer. Discovery returns matching passages.
+    # Only a reader with indexing permission can derive vectors from this material.
+    read_permissions: [quote, discover, index]
+    properties:
+      title: {type: text}
+      source_kind:
+        type: choice
+        choices:
+          book: {}
+          book_chapter: {}
+          paper: {}
+          report: {}
+          specification: {}
+          documentation: {}
+          legal_source: {}
+          government_document: {}
+          article: {}
+          blog_post: {}
+          website: {}
+          webpage: {}
+          course: {}
+          lecture: {}
+          forum_post: {}
+          social_post: {}
+          video: {}
+          podcast_episode: {}
+          conversation: {}
+          image: {}
+          dataset: {}
+      # How the material reaches its reader. A stored file's format is its media_type.
+      medium:
+        type: choice
+        optional: true
+        choices:
+          print: {}
+          digital: {}
+          audio: {}
+          video: {}
+          live: {}
+          image: {}
+      occurred_on: {type: date, optional: true}
+      published_on: {type: date, optional: true}
+      edition: {type: text, optional: true}
+      source_url: {type: url, optional: true}
+      # DOI, ISBN or canonical URL. One material per identifier.
+      identifier: {type: text, optional: true}
+      # How this material relates to the one it is part_of.
+      relation_to_parent:
+        type: choice
+        optional: true
+        choices:
+          part: {}
+          copy: {}
+          excerpt: {}
+      locator_kind:
+        type: choice
+        optional: true
+        choices:
+          page: {}
+          chapter: {}
+          section: {}
+          timestamp: {}
+      # Timestamps count seconds from the start.
+      locator_start: {type: integer, optional: true}
+      locator_end: {type: integer, optional: true}
+      # The stored file, resolved by its owner.
+      file: {type: revision_ref, optional: true}
+      file_name: {type: text, optional: true}
+      media_type: {type: text, optional: true}
+      byte_size: {type: integer, unit: byte, optional: true}
+      content_fingerprint: {type: text, optional: true}
+      # Read from the file at import. No later Action writes them.
+      embedded_title: {type: text, optional: true}
+      embedded_author: {type: text, optional: true, pii: person}
+      embedded_created_at: {type: date_time, optional: true}
+      embedded_modified_at: {type: date_time, optional: true}
+      page_count: {type: integer, optional: true}
+      sheet_count: {type: integer, optional: true}
+      image_width: {type: integer, unit: pixel, optional: true}
+      image_height: {type: integer, unit: pixel, optional: true}
+      taken_at: {type: date_time, optional: true}
+    relationships:
+      part_of:
+        target: material
+        cardinality: many_to_one
+        optional: true
+    actions:
+      add_material:
+        from: new
+        writes: [title, source_kind, medium, occurred_on, published_on, edition, source_url, identifier,
+          part_of, relation_to_parent, locator_kind, locator_start, locator_end]
+      import_file:
+        from: new
+        writes: [title, source_kind, medium, occurred_on, published_on, edition, source_url, identifier,
+          part_of, relation_to_parent, locator_kind, locator_start, locator_end,
+          file, file_name, media_type, byte_size, content_fingerprint,
+          embedded_title, embedded_author, embedded_created_at, embedded_modified_at,
+          page_count, sheet_count, image_width, image_height, taken_at]
+      edit_metadata:
+        writes: [title, source_kind, medium, occurred_on, published_on, edition, source_url, identifier,
+          part_of, relation_to_parent, locator_kind, locator_start, locator_end]
+
+  personal_tags:
+    per_user: true
+    properties:
+      tags: {type: tag, many: true, optional: true}
+    relationships:
+      material:
+        target: material
+        cardinality: many_to_one
+    actions:
+      add_tags:
+        from: new
+        writes: [material, tags]
+      edit_tags:
+        writes: [tags]
+
+roles:
+  reader:
+    permissions: [read, add_tags, edit_tags]
+  reviewer:
+    permissions: [read, quote]
+  searcher:
+    permissions: [read, quote, discover]
+  indexer:
+    permissions: [read, quote, discover, index]
+  contributor:
+    permissions: [read, add_material, import_file, add_tags, edit_tags]
+  curator:
+    permissions: [read, quote, discover, index, add_material, import_file, edit_metadata, add_tags, edit_tags]

@@ -1,0 +1,24 @@
+{
+  "masked": {
+    "iban": "[IBAN_1]",
+    "accountNumber": "[IBAN_2]",
+    "dob": "[FIELD_1]",
+    "password": "[SECRET]",
+    "client_secret": "[SECRET]",
+    "national_id": [
+      "[ID_1]",
+      "[ID_2]"
+    ],
+    "nested": {
+      "email": "[EMAIL_1]",
+      "phone": "[PHONE_1]"
+    },
+    "safeNote": "Quarterly covenant check"
+  },
+  "unmaskedPassword": "[SECRET]",
+  "unmaskedClientSecret": "[SECRET]",
+  "unmaskedDob": "1988-04-19",
+  "unmaskedIban": "INTERNAL-ACCT-88",
+  "unmaskedAccountNumber": "449102",
+  "secretStoredInVault": false
+}

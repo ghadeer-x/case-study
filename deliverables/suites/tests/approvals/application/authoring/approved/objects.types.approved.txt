@@ -1,0 +1,49 @@
+{
+  "current": true,
+  "concept": [
+    "  'classification.concept': {",
+    "    states: 'active' | 'retired'",
+    "    properties: {",
+    "      /** The one English label shown for the concept. It is unique within its scheme. */ label_en: string",
+    "      /** The one Arabic label shown for the concept. It is unique within its scheme. */ label_ar: string",
+    "      /** Other English words people use for the same concept. */ aliases_en: string[]",
+    "      /** Other Arabic words people use for the same concept. */ aliases_ar: string[]",
+    "      /** What the concept covers and leaves out, in English. */ definition_en: string | null",
+    "      /** What the concept covers and leaves out, in Arabic. */ definition_ar: string | null",
+    "    }",
+    "    links: {",
+    "      /** The one set of concepts this concept belongs to. */ scheme: { to: 'classification.scheme'; many: false }",
+    "      /** More general concepts that include this one. A concept can never include itself. */ broader: { to: 'classification.concept'; many: true }",
+    "      /** More specific concepts that this one includes. */ narrower: { to: 'classification.concept'; many: true }",
+    "      /** Concepts worth reading together that do not include one another. */ related: { to: 'classification.concept'; many: true }",
+    "      /** Every material classified under this concept. */ materials: { to: 'source_material.material'; many: true }",
+    "    }",
+    "    actions: {",
+    "      add_concept: { scheme: RecordId<'classification.scheme'>; label_en: string; label_ar: string; aliases_en?: string[] | null; aliases_ar?: string[] | null; definition_en?: string | null; definition_ar?: string | null; broader?: RecordId<'classification.concept'>[] | null; related?: RecordId<'classification.concept'>[] | null }",
+    "      edit_concept: { label_en?: string; label_ar?: string; aliases_en?: string[] | null; aliases_ar?: string[] | null; definition_en?: string | null; definition_ar?: string | null; broader?: RecordId<'classification.concept'>[] | null; related?: RecordId<'classification.concept'>[] | null }",
+    "      remove_related: { related?: RecordId<'classification.concept'>[] | null }",
+    "      retire_concept: Record<string, never>",
+    "    }",
+    "  }"
+  ],
+  "renamed": [
+    "  'classification.scheme': {",
+    "    states: never",
+    "    properties: {",
+    "      /** The scheme's name for English readers. No other scheme uses it. */ name_english: string",
+    "      /** The scheme's name for Arabic readers. No other scheme uses it. */ name_ar: string",
+    "    }",
+    "    links: {}",
+    "    actions: {",
+    "      add_scheme: { name_english: string; name_ar: string }",
+    "      edit_scheme: { name_english?: string; name_ar?: string }",
+    "    }",
+    "  }"
+  ],
+  "retyped": [
+    "      /** How many pages the file contains. */ page_count: string | null"
+  ],
+  "twoMeanings": [
+    "duplicate_field /relationships/title"
+  ]
+}

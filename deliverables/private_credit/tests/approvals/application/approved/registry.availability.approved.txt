@@ -1,0 +1,28 @@
+{
+  "permitted": {
+    "ids": {
+      "property:facilities.covenant.metric": "ae99d0a0-b33b-4ac4-9a9d-261e5d49feef",
+      "object:facilities.covenant": "f16979e9-47ac-4605-8d8f-80431d60c23e",
+      "property:facilities.covenant.operator": "2942fcf5-8aa4-4f29-be4f-f1929cc6c0a1",
+      "property:facilities.covenant_limit.threshold": "e5ecd341-24ac-4ea1-88f4-8cb64de4ec80",
+      "object:facilities.covenant_limit": "7478e764-6e55-4c8f-8345-011703d57643",
+      "relationship:facilities.covenant_limit.covenant": "b466624f-1ade-4759-83fd-bedb4895da03"
+    }
+  },
+  "notPermitted": {
+    "code": "document_extraction__errors__forbidden",
+    "path": "facilities"
+  },
+  "renamedMember": {
+    "code": "document_extraction__errors__unknown_target",
+    "path": "property:facilities.covenant.metrics"
+  },
+  "blueprintNotInstalled": {
+    "code": "document_extraction__errors__forbidden",
+    "path": "facilities"
+  },
+  "permittedButNotInstalled": {
+    "code": "document_extraction__errors__unknown_blueprint",
+    "path": "facilities"
+  }
+}

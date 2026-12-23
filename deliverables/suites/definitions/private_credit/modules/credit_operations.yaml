@@ -1,0 +1,50 @@
+# Financiers allocate facilities, then financing contracts, asset transactions, obligations, receipts and allocations are recorded against them.
+format: 1
+module: credit_operations
+blueprints: [facilities, directory, lender_commitments, financing_servicing]
+relationships:
+  commitment_facility:
+    object: lender_commitments.lender_commitment
+    target: facilities.facility
+    cardinality: many_to_one
+    actions: [lender_commitments.add_commitment]
+    write_permissions: [lender_commitments.add_commitment, facilities.read]
+  # A share belongs to one of the agreement's financiers: the party record itself, not a name that may disagree with it.
+  commitment_lender:
+    object: lender_commitments.lender_commitment
+    target: facilities.agreement_party
+    cardinality: many_to_one
+    actions: [lender_commitments.add_commitment]
+    write_permissions: [lender_commitments.add_commitment, facilities.read]
+  contract_facility:
+    object: financing_servicing.financing_contract
+    target: facilities.facility
+    cardinality: many_to_one
+    actions: [financing_servicing.request_contract, financing_servicing.ingest_contract]
+    write_permissions: [financing_servicing.request_contract, facilities.read]
+  supplier:
+    object: financing_servicing.asset_transaction
+    target: directory.organization
+    cardinality: many_to_one
+    optional: true
+    actions: [financing_servicing.record_asset_transaction, financing_servicing.ingest_asset_transaction]
+    write_permissions: [financing_servicing.record_asset_transaction, directory.read]
+  facilitator:
+    object: financing_servicing.asset_transaction
+    target: directory.organization
+    cardinality: many_to_one
+    optional: true
+    actions: [financing_servicing.record_asset_transaction, financing_servicing.ingest_asset_transaction]
+    write_permissions: [financing_servicing.record_asset_transaction, directory.read]
+  purchase_agent:
+    object: financing_servicing.asset_transaction
+    target: directory.organization
+    cardinality: many_to_one
+    optional: true
+    actions: [financing_servicing.record_asset_transaction, financing_servicing.ingest_asset_transaction]
+    write_permissions: [financing_servicing.record_asset_transaction, directory.read]
+profiles:
+  credit_operator:
+    roles: [directory.reader, facilities.operator, lender_commitments.operator, financing_servicing.operator]
+  credit_approver:
+    roles: [directory.reader, facilities.reader, lender_commitments.reader, financing_servicing.approver]

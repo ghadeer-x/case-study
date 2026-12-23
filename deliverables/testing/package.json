@@ -1,0 +1,23 @@
+{
+    "name": "@a27/testing",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "imports": {
+        "#testing/*.js": "./src/*.ts"
+    },
+    "scripts": {
+        "check": "tsc --noEmit",
+        "test": "node --test tests/*.test.ts"
+    },
+    "dependencies": {
+        "@approval-tests/approvals": "catalog:testing"
+    },
+    "devDependencies": {
+        "@types/node": "catalog:tooling",
+        "typescript": "catalog:tooling"
+    }
+}

@@ -1,0 +1,369 @@
+{
+  "mosaic": {
+    "records": {
+      "agreement agreement": {
+        "agreement_date": "\"2025-06-01\" ← “1 June 2025” · facilities.agreement@4",
+        "title": "\"FACILITY AGREEMENT dated 1 June 2025\" ← “FACILITY AGREEMENT dated 1 June 2025” · facilities.agreement@4"
+      },
+      "pricing_term agreement": {
+        "agreement": "→ agreement agreement"
+      }
+    },
+    "reviews": [
+      {
+        "record": "pricing_term agreement",
+        "field": "margin_bps",
+        "gap": "conflict",
+        "found": [
+          "\"310\" ← “310 bps” (0.96)",
+          "\"350\" ← “350 bps” (0.96)"
+        ]
+      },
+      {
+        "record": "pricing_term agreement",
+        "field": "benchmark",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "governing_law",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "agreement_party",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "facility",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "covenant",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "security",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "pricing_term agreement",
+        "field": "rate_type",
+        "gap": "missing",
+        "found": []
+      }
+    ],
+    "rejected": [],
+    "withdrawn": [],
+    "skipped": []
+  },
+  "candidateMetric": {
+    "records": {
+      "covenant leverage": {
+        "clause": "\"5(a)\" ← “(a)” · facilities.covenant@3",
+        "frequency": "\"quarterly\" ← “quarterly” · facilities.covenant@3",
+        "agreement": "→ agreement agreement"
+      },
+      "covenant_limit leverage": {
+        "covenant": "→ covenant leverage"
+      },
+      "covenant debt_service_cover": {
+        "clause": "\"5(b)\" ← “(b)” · facilities.covenant@3",
+        "frequency": "\"quarterly\" ← “quarterly” · facilities.covenant@3",
+        "agreement": "→ agreement agreement"
+      },
+      "covenant_limit debt_service_cover": {
+        "covenant": "→ covenant debt_service_cover"
+      },
+      "agreement agreement": {}
+    },
+    "reviews": [
+      {
+        "record": "covenant leverage",
+        "field": "metric",
+        "gap": "uncertain",
+        "found": [
+          "\"leverage\" ← “Net Debt to EBITDA” (0.6)"
+        ]
+      },
+      {
+        "record": "covenant leverage",
+        "field": "operator",
+        "gap": "uncertain",
+        "found": [
+          "\"lte\" ← “shall not exceed” (0.6)"
+        ]
+      },
+      {
+        "record": "covenant_limit leverage",
+        "field": "threshold",
+        "gap": "uncertain",
+        "found": [
+          "\"3.50\" ← “3.50:1” (0.6)"
+        ]
+      },
+      {
+        "record": "covenant debt_service_cover",
+        "field": "metric",
+        "gap": "uncertain",
+        "found": [
+          "\"debt_service_cover\" ← “Debt Servce Cover Ratio” (0.6)"
+        ]
+      },
+      {
+        "record": "covenant debt_service_cover",
+        "field": "operator",
+        "gap": "uncertain",
+        "found": [
+          "\"gte\" ← “shall not be less than” (0.6)"
+        ]
+      },
+      {
+        "record": "covenant_limit debt_service_cover",
+        "field": "threshold",
+        "gap": "uncertain",
+        "found": [
+          "\"1.20\" ← “1.20:1” (0.6)"
+        ]
+      },
+      {
+        "record": "covenant_limit leverage",
+        "field": "effective_date",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "covenant_limit debt_service_cover",
+        "field": "effective_date",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "covenant leverage",
+        "field": "basis",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "title",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "agreement_date",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "governing_law",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "agreement_party",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "facility",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "pricing_term",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "security",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "covenant debt_service_cover",
+        "field": "basis",
+        "gap": "missing",
+        "found": []
+      }
+    ],
+    "rejected": [],
+    "withdrawn": [],
+    "skipped": []
+  },
+  "unclearMoney": {
+    "records": {
+      "facility A": {
+        "facility_name": "\"Facility A\" ← “Facility A” · facilities.facility@4",
+        "draw_structure": "\"term\" ← “term loan” · facilities.facility@4",
+        "agreement": "→ agreement agreement"
+      },
+      "agreement agreement": {}
+    },
+    "reviews": [
+      {
+        "record": "facility A",
+        "field": "commitment_amount",
+        "gap": "uncertain",
+        "found": []
+      },
+      {
+        "record": "facility A",
+        "field": "currency",
+        "gap": "uncertain",
+        "found": []
+      },
+      {
+        "record": "facility A",
+        "field": "utilisation_date",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "facility A",
+        "field": "maturity_date",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "facility A",
+        "field": "repayment_profile",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "title",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "agreement_date",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "governing_law",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "agreement_party",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "pricing_term",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "covenant",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "security",
+        "gap": "missing",
+        "found": []
+      }
+    ],
+    "rejected": [],
+    "withdrawn": [],
+    "skipped": []
+  },
+  "conditionOnly": {
+    "records": {
+      "pricing_term agreement": {
+        "margin_bps": "\"200\" ← “2.00%” · facilities.pricing@2",
+        "agreement": "→ agreement agreement"
+      },
+      "margin_step agreement.1": {
+        "margin_bps": "\"175\" ← “1.75%” · facilities.pricing@2",
+        "condition": "\"after a Compliance Certificate showing Leverage below 2.5:1\" ← “after a Compliance Certificate showing Leverage below 2.5:1” · facilities.pricing@2",
+        "pricing_term": "→ pricing_term agreement"
+      },
+      "agreement agreement": {}
+    },
+    "reviews": [
+      {
+        "record": "pricing_term agreement",
+        "field": "benchmark",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "pricing_term agreement",
+        "field": "rate_type",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "title",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "agreement_date",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "governing_law",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "agreement_party",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "facility",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "covenant",
+        "gap": "missing",
+        "found": []
+      },
+      {
+        "record": "agreement agreement",
+        "field": "security",
+        "gap": "missing",
+        "found": []
+      }
+    ],
+    "rejected": [],
+    "withdrawn": [],
+    "skipped": []
+  }
+}

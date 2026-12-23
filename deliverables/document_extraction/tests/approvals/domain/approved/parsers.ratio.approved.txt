@@ -1,0 +1,29 @@
+{
+  "Leverage shall not exceed 3.50:1; and": {
+    "value": "3.50",
+    "from": "3.50:1"
+  },
+  "shall not be less than 1.25:1.": {
+    "value": "1.25",
+    "from": "1.25:1"
+  },
+  "must not exceed 3.50 to 1": {
+    "value": "3.50",
+    "from": "3.50 to 1"
+  },
+  "is 3.5x": {
+    "value": "3.5",
+    "from": "3.5x"
+  },
+  "at least 4 times": {
+    "value": "4",
+    "from": "4 times"
+  },
+  "below 2.5:1": {
+    "value": "2.5",
+    "from": "2.5:1"
+  },
+  "a ratio of 2:3": "document_extraction__errors__unsupported_ratio",
+  "at 10:30 on the Utilisation Date": "document_extraction__errors__unsupported_ratio",
+  "no ratio here": "document_extraction__errors__no_match"
+}

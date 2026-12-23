@@ -1,0 +1,8 @@
+{
+  "loop": {
+    "dx": 20,
+    "dy": 10
+  },
+  "separate": true,
+  "sameOrder": true
+}

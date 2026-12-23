@@ -1,0 +1,70 @@
+{
+  "text": "The Margin is 3.25%\nper annum.\nSchedule 2",
+  "boxes": [
+    [
+      "The Margin",
+      72,
+      100
+    ],
+    [
+      "is",
+      140,
+      100
+    ],
+    [
+      "3.25",
+      154,
+      100
+    ],
+    [
+      "%",
+      178,
+      100
+    ],
+    [
+      "per annum.",
+      72,
+      114
+    ],
+    [
+      "Schedule 2",
+      72,
+      140
+    ]
+  ],
+  "highlight": [
+    {
+      "page": 1,
+      "x": 154,
+      "y": 100,
+      "width": 24,
+      "height": 10
+    },
+    {
+      "page": 1,
+      "x": 178,
+      "y": 100,
+      "width": 6,
+      "height": 10
+    }
+  ],
+  "partial": [
+    {
+      "page": 1,
+      "x": 96,
+      "y": 100,
+      "width": 36,
+      "height": 10
+    }
+  ],
+  "rtl": [
+    {
+      "page": 1,
+      "x": 180,
+      "y": 0,
+      "width": 20,
+      "height": 10
+    }
+  ],
+  "otherPage": []
+}

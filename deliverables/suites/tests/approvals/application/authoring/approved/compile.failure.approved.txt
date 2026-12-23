@@ -1,0 +1,9 @@
+{
+  "artifact": false,
+  "errors": [
+    {
+      "code": "unknown_permission",
+      "pointer": "/roles/processor/permissions/6"
+    }
+  ]
+}

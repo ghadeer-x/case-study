@@ -1,0 +1,23 @@
+{
+  "assessed_facilities": [
+    "coast",
+    "wadi"
+  ],
+  "outstanding_amount": "100000000000000099.99",
+  "headroom": "-99999999999999999.99",
+  "outcome": "over_limit",
+  "version": 1,
+  "limit": "100",
+  "positions": [
+    {
+      "facility": "coast",
+      "amount": "99999999999999999.99"
+    },
+    {
+      "facility": "wadi",
+      "amount": "100.00"
+    }
+  ],
+  "settlement": "10",
+  "locked": true
+}

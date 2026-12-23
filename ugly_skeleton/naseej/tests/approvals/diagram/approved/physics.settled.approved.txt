@@ -1,0 +1,66 @@
+{
+  "radii": {
+    "pages": 11.4,
+    "changes": 8.4,
+    "blocks": 8.4,
+    "revisions": 8.4,
+    "comments": 8.4,
+    "outbox": 8.4,
+    "object_types": 9.4,
+    "records": 8.4,
+    "properties": 8.4,
+    "roles": 9.4,
+    "permissions": 8.4,
+    "settings": 6
+  },
+  "positions": {
+    "pages": [
+      99,
+      -41
+    ],
+    "changes": [
+      26,
+      6
+    ],
+    "blocks": [
+      101,
+      -129
+    ],
+    "revisions": [
+      131,
+      39
+    ],
+    "comments": [
+      26,
+      -90
+    ],
+    "outbox": [
+      183,
+      -59
+    ],
+    "object_types": [
+      -111,
+      142
+    ],
+    "records": [
+      -160,
+      74
+    ],
+    "properties": [
+      -30,
+      165
+    ],
+    "roles": [
+      -168,
+      -72
+    ],
+    "permissions": [
+      -121,
+      -142
+    ],
+    "settings": [
+      114,
+      180
+    ]
+  }
+}

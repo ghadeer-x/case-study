@@ -1,0 +1,21 @@
+{
+  "before_start": "inactive_facility",
+  "impossible_day": "invalid_date",
+  "malformed_date": "invalid_date",
+  "predates_commitment": "invalid_transfer",
+  "inconsistent_start": "invalid_allocation",
+  "wrong_facility": "invalid_allocation",
+  "empty_lender": "invalid_allocation",
+  "incomplete": "invalid_allocation",
+  "duplicate_commitment": "invalid_allocation",
+  "duplicate_transfer": "invalid_transfer",
+  "other_currency": "currency_mismatch",
+  "mixed_allocation": "currency_mismatch",
+  "zero": "invalid_amount",
+  "rounded": "invalid_amount",
+  "negative": "invalid_amount",
+  "unknown_target": "invalid_transfer",
+  "same_lender": "invalid_transfer",
+  "exceeds_source": "insufficient_commitment",
+  "insufficient_before_inflow": "insufficient_commitment"
+}

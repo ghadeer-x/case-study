@@ -1,0 +1,29 @@
+# Reading the agreed limits grants no authority to amend them.
+format: 1
+module: credit_monitoring
+blueprints: [covenant_monitoring, facilities, directory]
+relationships:
+  certificate_agreement:
+    object: covenant_monitoring.compliance_certificate
+    target: facilities.agreement
+    cardinality: many_to_one
+    actions: [covenant_monitoring.add_certificate]
+    write_permissions: [covenant_monitoring.add_certificate, facilities.read]
+  tested_covenant:
+    object: covenant_monitoring.covenant_test
+    target: facilities.covenant
+    cardinality: many_to_one
+    actions: [covenant_monitoring.add_test]
+    write_permissions: [covenant_monitoring.add_test, facilities.read]
+  applied_limit:
+    object: covenant_monitoring.covenant_test
+    target: facilities.covenant_limit
+    cardinality: many_to_one
+    actions: [covenant_monitoring.finalize_test, covenant_monitoring.refinalize_test]
+    optional: true
+    write_permissions: [covenant_monitoring.finalize_test, facilities.read]
+profiles:
+  monitoring_analyst:
+    roles: [covenant_monitoring.analyst, facilities.reader, directory.reader]
+  monitoring_reviewer:
+    roles: [covenant_monitoring.reviewer, facilities.reader, directory.reader]

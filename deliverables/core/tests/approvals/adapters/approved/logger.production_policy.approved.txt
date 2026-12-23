@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "level": "debug",
+      "categories": [
+        "a27",
+        "facilities"
+      ],
+      "message": "Rejected for [ORG]: {code} ([removed])",
+      "properties": {
+        "command": "facilities.save",
+        "authorization": "[SECRET]",
+        "code": "facilities__errors__conflict",
+        "note": "Email [EMAIL], IBAN [IBAN]"
+      }
+    },
+    {
+      "level": "error",
+      "categories": [
+        "a27",
+        "facilities"
+      ],
+      "message": "Save failed: {code}",
+      "properties": {
+        "command": "facilities.save",
+        "authorization": "[SECRET]",
+        "code": "persistence__errors__write_failed",
+        "facilityId": "FAC-001"
+      }
+    }
+  ],
+  "originalCauseUntouched": "Upstream failure for cfo@najd.example with Bearer sk_live_secret1234567890"
+}
